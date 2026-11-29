@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algorithmes gloutons et k plus proches voisins : cours de nsi (Première) – Wakey</title>
+<meta name="description" content="Deux familles d'algorithmes au programme de Première : les algorithmes gloutons, qui font à chaque étape le meilleur choix immédiat, et l'algorithme des…">
+<link rel="canonical" href="https://wakey-bot.fr/cours/nsi/algos-gloutons-knn.html">
+<meta property="og:site_name" content="Wakey">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Algorithmes gloutons et k plus proches voisins : cours de nsi (Première) – Wakey">
+<meta property="og:description" content="Deux familles d'algorithmes au programme de Première : les algorithmes gloutons, qui font à chaque étape le meilleur choix immédiat, et l'algorithme des…">
+<meta property="og:url" content="https://wakey-bot.fr/cours/nsi/algos-gloutons-knn.html">
+<meta property="og:image" content="https://wakey-bot.fr/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070a1f">
+<link rel="icon" type="image/png" sizes="48x48" href="../../favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../../favicon-192.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Figtree:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css?v=79309515">
+<!--ADSENSE--><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2828563373036478" crossorigin="anonymous"></script><!--/ADSENSE-->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Algorithmes gloutons et k plus proches voisins","description":"Deux familles d'algorithmes au programme de Première : les algorithmes gloutons, qui font à chaque étape le meilleur choix immédiat, et l'algorithme des k plus proches voisins, une première approche…","inLanguage":"fr","dateModified":"2026-11-26","image":"https://wakey-bot.fr/og-image.png","mainEntityOfPage":"https://wakey-bot.fr/cours/nsi/algos-gloutons-knn.html","articleSection":"NSI","keywords":"glouton, rendu de monnaie, sac a dos, knn, k plus proches voisins, classification, distance, apprentissage, optimisation","author":{"@type":"Organization","name":"Wakey","url":"https://wakey-bot.fr"},"publisher":{"@type":"Organization","name":"Wakey","logo":{"@type":"ImageObject","url":"https://wakey-bot.fr/logo.png"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://wakey-bot.fr/"},{"@type":"ListItem","position":2,"name":"Cours","item":"https://wakey-bot.fr/cours/"},{"@type":"ListItem","position":3,"name":"NSI","item":"https://wakey-bot.fr/cours/nsi/"},{"@type":"ListItem","position":4,"name":"Algorithmes gloutons et k plus proches voisins","item":"https://wakey-bot.fr/cours/nsi/algos-gloutons-knn.html"}]}</script>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="nav" id="nav">
+  <a href="../../#top" class="brand"><img class="logo-img" src="../../logo.png" alt="" width="36" height="36"><span data-bot-name>Wakey</span></a>
+  <nav class="links" id="links">
+    <a href="../../cours/">Cours</a>
+    <a href="../../guides/">Guides</a>
+    <a href="../../#features">Fonctionnalités</a>
+    <a href="../../#jeux">Jeux</a>
+    <a href="../../#commands">Commandes</a>
+    <button class="nav-search" type="button" data-palette aria-label="Rechercher sur le site"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Rechercher…</span></button>
+    <a href="#" class="btn ghost" data-support>Support</a>
+  </nav>
+  <a href="#" class="btn primary nav-cta" data-invite>Ajouter le bot</a>
+  <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</header>
+<main class="page">
+<div class="article" style="--sc:#7c3aed">
+  <article class="prose">
+    <nav class="crumbs" aria-label="Fil d'Ariane"><a href="../../">Accueil</a><span class="sep">›</span><a href="../../cours/">Cours</a><span class="sep">›</span><a href="../../cours/nsi/">NSI</a><span class="sep">›</span><span aria-current="page">Algorithmes gloutons et k plus proches voisins</span></nav>
+    <div class="meta"><span class="lvl">🐍 NSI</span><span class="lvl">📘 Première</span><span>⏱ 2 min de lecture</span><span>📂 🧩 Algorithmique</span></div>
+    <p class="kicker">🐍 NSI · Algorithmique</p>
+    <h1>Algorithmes gloutons et k plus proches voisins</h1>
+    <p class="lead2">Deux familles d'algorithmes au programme de Première : les <strong>algorithmes gloutons</strong>, qui font à chaque étape le <strong>meilleur choix immédiat</strong>, et l'algorithme des <strong>k plus proches voisins</strong>, une première approche de l'<strong>apprentissage automatique</strong>.</p>
+    
+    
+    
+    <section id="s1"><h2>Le principe glouton</h2>
+<p>Un algorithme <strong>glouton</strong> construit une solution pas à pas, en choisissant à chaque étape l'option qui semble <strong>la meilleure sur le moment</strong>, sans jamais revenir en arrière. Il est rapide et simple, mais il ne donne <strong>pas toujours</strong> la meilleure solution possible.</p></section>
+<section id="s2"><h2>Le rendu de monnaie</h2>
+<p>Pour rendre une somme avec le moins de pièces possible, on prend à chaque fois <strong>la plus grosse pièce</strong> possible :</p>
+<pre><code>def rendu(somme, pieces=[200, 100, 50, 20, 10, 5, 2, 1]):
+    rendu = []
+    for p in pieces:
+        while somme &gt;= p:
+            rendu.append(p)
+            somme -= p
+    return rendu</code></pre>
+<p>Avec les pièces en euros, c'est <strong>optimal</strong>. Avec un système <code>[4, 3, 1]</code>, pour rendre 6 : glouton → 4 + 1 + 1 (3 pièces), alors que 3 + 3 (2 pièces) est mieux.</p></section>
+<section id="s3"><h2>Le sac à dos</h2>
+<p>On veut remplir un sac de capacité limitée avec des objets de <strong>poids</strong> et de <strong>valeurs</strong> différents, pour une valeur totale maximale. Une stratégie gloutonne : prendre d'abord les objets au meilleur rapport <strong>valeur ÷ poids</strong>. Elle donne une bonne solution, mais pas toujours la meilleure.</p></section>
+<section id="s4"><h2>Les k plus proches voisins (kNN)</h2>
+<p>On veut deviner la <strong>classe</strong> d'un nouvel élément (par exemple l'espèce d'une fleur) à partir d'exemples déjà classés :</p>
+<ul><li>on calcule la <strong>distance</strong> entre le nouvel élément et tous les exemples ;</li><li>on garde les <strong>k plus proches</strong> ;</li><li>on choisit la classe <strong>la plus fréquente</strong> parmi eux.</li></ul>
+<p>Le choix de <strong>k</strong> compte : trop petit, on suit le bruit ; trop grand, on mélange les classes.</p></section>
+<section id="s5"><h2>La distance</h2>
+<p>On utilise souvent la <strong>distance euclidienne</strong> : pour deux points (x₁, y₁) et (x₂, y₂), <code>d = √((x₁ − x₂)² + (y₁ − y₂)²)</code>. Il faut parfois <strong>normaliser</strong> les données (mettre les colonnes à la même échelle), sinon une colonne en grands nombres écrase les autres.</p></section>
+    <div class="callout" id="exemple"><b class="t">💡 Exemple</b><p>Le jeu de données des <strong>iris</strong> : à partir de la longueur et de la largeur des pétales, kNN devine l'espèce d'une fleur en regardant les fleurs connues qui lui ressemblent le plus.</p></div>
+    <div class="callout tip" id="retenir"><b class="t">📌 À retenir</b><p>Pour prouver qu'un algorithme glouton n'est <strong>pas optimal</strong>, un seul <strong>contre-exemple</strong> suffit.</p></div>
+    
+    
+    <section><h2>Pour aller plus loin</h2><div class="topic-grid"><a class="topic-card" href="../../cours/nsi/tris-recherche.html"><b>Tris et recherche dichotomique</b><span class="muted">Trier une liste et y chercher un élément sont des problèmes classiques. On étudie leurs algorithmes, mais aussi leur…</span></a><a class="topic-card" href="../../cours/nsi/programmation-dynamique.html"><b>Programmation dynamique et recherche textuelle</b><span class="muted">La programmation dynamique résout un problème en mémorisant les solutions des sous-problèmes, pour ne jamais les…</span></a></div></section>
+    <nav class="pn" aria-label="Fiches voisines"><a href="../../cours/nsi/tris-recherche.html"><small>← Précédent</small><b>Tris et recherche dichotomique</b></a><a class="next" href="../../cours/nsi/web-ihm.html"><small>Suivant →</small><b>Le Web : HTML, CSS, JavaScript et HTTP</b></a></nav>
+    <p class="sm muted updated">Fiche de révision : vérifie les programmes et les épreuves officiels sur <a href="https://eduscol.education.fr" rel="noopener">eduscol</a> ou <a href="https://www.education.gouv.fr" rel="noopener">education.gouv.fr</a>. Fiche mise à jour le 26 novembre 2026. Une erreur, une précision à proposer ? <a href="../../contact.html">Écris-nous</a>.</p>
+  </article>
+  <aside class="side">
+    <div class="box"><h3>Dans cette fiche</h3><ul class="toc2"><li><a href="#s1">Le principe glouton</a></li><li><a href="#s2">Le rendu de monnaie</a></li><li><a href="#s3">Le sac à dos</a></li><li><a href="#s4">Les k plus proches voisins (kNN)</a></li><li><a href="#s5">La distance</a></li><li><a href="#exemple">Exemple</a></li><li><a href="#retenir">À retenir</a></li></ul></div>
+    <div class="box"><h3>🐍 NSI</h3><ul class="toc"><li><a href="../../cours/nsi/representation-nombres.html">Représenter les nombres en binaire</a></li><li><a href="../../cours/nsi/texte-booleens.html">Texte, booléens et logique</a></li><li><a href="../../cours/nsi/types-construits.html">Les types construits : tuples, listes, dictionnaires</a></li><li><a href="../../cours/nsi/donnees-en-table.html">Traiter des données en table (CSV)</a></li><li><a href="../../cours/nsi/fonctions-tests.html">Fonctions, spécification et tests</a></li><li><a href="../../cours/nsi/tris-recherche.html">Tris et recherche dichotomique</a></li><li><a href="../../cours/nsi/algos-gloutons-knn.html" aria-current="page">Algorithmes gloutons et k plus proches voisins</a></li><li><a href="../../cours/nsi/web-ihm.html">Le Web : HTML, CSS, JavaScript et HTTP</a></li><li><a href="../../cours/nsi/architecture-machine.html">L'architecture d'un ordinateur et le système d'exploitation</a></li><li><a href="../../cours/nsi/reseaux-protocoles.html">Réseaux : protocoles et routage</a></li><li><a href="../../cours/nsi/listes-piles-files.html">Structures de données : listes, piles et files</a></li><li><a href="../../cours/nsi/poo.html">La programmation orientée objet</a></li><li><a href="../../cours/nsi/recursivite.html">La récursivité</a></li><li><a href="../../cours/nsi/arbres.html">Les arbres et les arbres binaires de recherche</a></li><li><a href="../../cours/nsi/graphes.html">Les graphes et leurs parcours</a></li><li><a href="../../cours/nsi/bases-de-donnees-sql.html">Bases de données relationnelles et SQL</a></li><li><a href="../../cours/nsi/diviser-pour-regner.html">Diviser pour régner : le tri fusion</a></li><li><a href="../../cours/nsi/programmation-dynamique.html">Programmation dynamique et recherche textuelle</a></li><li><a href="../../cours/nsi/bac-nsi.html">L'épreuve de NSI au bac</a></li></ul></div>
+    <div class="box"><h3>Dans Discord</h3><p class="sm muted">Retrouve cette fiche avec Wakey, avec un bouton vers chaque sujet lié.</p><p><code>/nsi sujet:algos-gloutons-knn</code></p><a href="#" class="btn primary" data-invite>Ajouter Wakey</a></div>
+  </aside>
+</div>
+</main>
+<footer class="footer">
+  <div class="foot-inner">
+    <div class="foot-brand"><a href="../../#top" class="brand"><img class="logo-img" src="../../logo.png" alt="" width="36" height="36"><span data-bot-name>Wakey</span></a><p>Le bot Discord qui veille sur votre communauté, du réveil à minuit. Et des cours gratuits pour apprendre.</p></div>
+    <div class="foot-cols">
+      <div class="foot-col"><b>Wakey</b><a href="#" data-invite>Ajouter le bot</a><a href="#" data-support>Serveur de support</a><a href="../../#features">Fonctionnalités</a><a href="../../#jeux">Soirée jeux</a><a href="../../#commands">Commandes</a><a href="../../#backups">Backups</a><a href="../../#faq">FAQ</a></div>
+      <div class="foot-col"><b>Guides de jeux</b><a href="../../guides/call-of-duty/">Call of Duty</a><a href="../../guides/call-of-duty/zombies.html">Cartes Zombies</a><a href="../../guides/call-of-duty/black-ops-7/">Black Ops 7</a><a href="../../guides/minecraft/">Minecraft</a><a href="../../guides/minecraft/minecraft-dungeons-2/">Dungeons II</a><a href="../../guides/cyberpunk/">Cyberpunk</a><a href="../../guides/cyberpunk/cyberpunk-2077/fins.html">Les fins de 2077</a><a href="../../guides/valheim/">Valheim</a><a href="../../guides/satisfactory/">Satisfactory</a><a href="../../guides/gta/">GTA V et Online</a><a href="../../guides/fortnite/">Fortnite</a><a href="../../guides/green-hell/">Green Hell</a><a href="../../guides/sons-of-the-forest/">Sons of the Forest</a><a href="../../guides/saints-row/">Saints Row</a><a href="../../guides/house-flipper/">House Flipper</a><a href="../../guides/heartopia/">Heartopia</a><a href="../../guides/it-takes-two/">It Takes Two</a><a href="../../guides/supermarket-together/">Supermarket Together</a><a href="../../guides/outlast/">Outlast</a><a href="../../guides/once-human/">Once Human</a><a href="../../guides/les-sims/">Les Sims</a></div>
+      <div class="foot-col"><b>Cours de lycée</b><a href="../../cours/maths/">Mathématiques</a><a href="../../cours/physique/">Physique-chimie</a><a href="../../cours/svt/">SVT</a><a href="../../cours/francais/">Français</a><a href="../../cours/histgeo/">Histoire-géo</a><a href="../../cours/philo/">Philosophie</a><a href="../../cours/anglais/">Anglais</a><a href="../../cours/ses/">SES</a><a href="../../cours/methodes/">Méthodes &amp; Bac</a><a href="../../cours/ensci/">Enseignement scientifique</a><a href="../../cours/emc/">EMC</a></div>
+      <div class="foot-col"><b>Spécialités</b><a href="../../cours/nsi/">NSI</a><a href="../../cours/hggsp/">HGGSP</a><a href="../../cours/hlp/">HLP</a><a href="../../cours/si/">Sciences de l'ingénieur</a><a href="../../cours/arts/">Arts</a><a href="../../cours/eppcs/">EPPCS</a><a href="../../cours/lca/">Latin et grec</a></div>
+      <div class="foot-col"><b>Collège, bac techno, supérieur</b><a href="../../cours/colfrancais/">Français (collège)</a><a href="../../cours/colmaths/">Maths (collège)</a><a href="../../cours/colhistgeo/">Histoire-géo (collège)</a><a href="../../cours/colsciences/">Sciences (collège)</a><a href="../../cours/colanglais/">Anglais (collège)</a><a href="../../cours/brevet/">Brevet et orientation</a><a href="../../cours/stmg/">STMG</a><a href="../../cours/sti2d/">STI2D</a><a href="../../cours/st2s/">ST2S</a><a href="../../cours/stl/">STL</a><a href="../../cours/techno/">STD2A, STHR, STAV, S2TMD</a><a href="../../cours/etudessup/">Réussir le supérieur</a><a href="../../cours/supmaths/">Maths du supérieur</a><a href="../../cours/compta/">Comptabilité</a><a href="../../cours/droit/">Droit</a></div>
+      <div class="foot-col"><b>Langues et métiers</b><a href="../../cours/espagnol/">Espagnol</a><a href="../../cours/allemand/">Allemand</a><a href="../../cours/commerce/">Commerce</a><a href="../../cours/melec/">MELEC</a><a href="../../cours/pse/">PSE</a><a href="../../cours/ecogestion/">Éco-gestion</a><a href="../../cours/agora/">AGOrA</a><a href="../../cours/assp/">ASSP</a><a href="../../cours/cuisine/">Cuisine</a><a href="../../cours/auto/">Maintenance auto</a></div>
+      <div class="foot-col"><b>Informatique</b><a href="../../cours/reseau/">Réseau</a><a href="../../cours/systeme/">Système</a><a href="../../cours/securite/">Sécurité</a><a href="../../cours/dev/">Programmation</a><a href="../../cours/materiel/">Matériel</a></div>
+      <div class="foot-col"><b>Informations</b><a href="../../a-propos.html">À propos</a><a href="../../methode.html">Notre méthode</a><a href="../../contact.html">Contact</a><a href="../../privacy.html">Confidentialité</a><a href="../../terms.html">Conditions d'utilisation</a></div>
+    </div>
+  </div>
+  <p class="legal">© <span id="year"></span> <span data-bot-name>Wakey</span> · Non affilié à Discord Inc.</p>
+</footer>
+<button class="to-top" id="toTop" aria-label="Retour en haut" type="button">↑</button>
+<script src="../../script.js?v=79309515"></script>
+</body>
+</html>

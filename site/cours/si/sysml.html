@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Décrire un système : les diagrammes SysML : cours de sciences de l'ingénieur (Première) – Wakey</title>
+<meta name="description" content="Le langage SysML sert à décrire un système complexe avec des diagrammes normalisés. Chaque diagramme montre un point de vue différent : ce que le système…">
+<link rel="canonical" href="https://wakey-bot.fr/cours/si/sysml.html">
+<meta property="og:site_name" content="Wakey">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Décrire un système : les diagrammes SysML : cours de sciences de l'ingénieur (Première) – Wakey">
+<meta property="og:description" content="Le langage SysML sert à décrire un système complexe avec des diagrammes normalisés. Chaque diagramme montre un point de vue différent : ce que le système…">
+<meta property="og:url" content="https://wakey-bot.fr/cours/si/sysml.html">
+<meta property="og:image" content="https://wakey-bot.fr/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070a1f">
+<link rel="icon" type="image/png" sizes="48x48" href="../../favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../../favicon-192.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Figtree:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css?v=79309515">
+<!--ADSENSE--><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2828563373036478" crossorigin="anonymous"></script><!--/ADSENSE-->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Décrire un système : les diagrammes SysML","description":"Le langage SysML sert à décrire un système complexe avec des diagrammes normalisés. Chaque diagramme montre un point de vue différent : ce que le système doit faire, comment il est construit,…","inLanguage":"fr","dateModified":"2026-11-26","image":"https://wakey-bot.fr/og-image.png","mainEntityOfPage":"https://wakey-bot.fr/cours/si/sysml.html","articleSection":"Sciences de l'ingénieur","keywords":"sysml, diagramme, exigences, cas d utilisation, blocs, bdd, ibd, sequence, etats, modelisation, architecture","author":{"@type":"Organization","name":"Wakey","url":"https://wakey-bot.fr"},"publisher":{"@type":"Organization","name":"Wakey","logo":{"@type":"ImageObject","url":"https://wakey-bot.fr/logo.png"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://wakey-bot.fr/"},{"@type":"ListItem","position":2,"name":"Cours","item":"https://wakey-bot.fr/cours/"},{"@type":"ListItem","position":3,"name":"Sciences de l'ingénieur","item":"https://wakey-bot.fr/cours/si/"},{"@type":"ListItem","position":4,"name":"Décrire un système : les diagrammes SysML","item":"https://wakey-bot.fr/cours/si/sysml.html"}]}</script>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="nav" id="nav">
+  <a href="../../#top" class="brand"><img class="logo-img" src="../../logo.png" alt="" width="36" height="36"><span data-bot-name>Wakey</span></a>
+  <nav class="links" id="links">
+    <a href="../../cours/">Cours</a>
+    <a href="../../guides/">Guides</a>
+    <a href="../../#features">Fonctionnalités</a>
+    <a href="../../#jeux">Jeux</a>
+    <a href="../../#commands">Commandes</a>
+    <button class="nav-search" type="button" data-palette aria-label="Rechercher sur le site"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Rechercher…</span></button>
+    <a href="#" class="btn ghost" data-support>Support</a>
+  </nav>
+  <a href="#" class="btn primary nav-cta" data-invite>Ajouter le bot</a>
+  <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</header>
+<main class="page">
+<div class="article" style="--sc:#475569">
+  <article class="prose">
+    <nav class="crumbs" aria-label="Fil d'Ariane"><a href="../../">Accueil</a><span class="sep">›</span><a href="../../cours/">Cours</a><span class="sep">›</span><a href="../../cours/si/">Sciences de l'ingénieur</a><span class="sep">›</span><span aria-current="page">Décrire un système : les diagrammes SysML</span></nav>
+    <div class="meta"><span class="lvl">⚙️ Sciences de l'ingénieur</span><span class="lvl">📘 Première</span><span>⏱ 2 min de lecture</span><span>📂 🔍 Analyser un système</span></div>
+    <p class="kicker">⚙️ Sciences de l'ingénieur · Analyser un système</p>
+    <h1>Décrire un système : les diagrammes SysML</h1>
+    <p class="lead2">Le langage <strong>SysML</strong> sert à décrire un système complexe avec des <strong>diagrammes</strong> normalisés. Chaque diagramme montre un point de vue différent : ce que le système doit faire, comment il est construit, comment il se comporte.</p>
+    
+    
+    
+    <section id="s1"><h2>Le diagramme des exigences</h2>
+<p>Il liste les <strong>exigences</strong> du cahier des charges, avec leur identifiant, leur texte et leurs liens (une exigence peut en contenir d'autres). Exemple : « L'éclairage doit s'allumer en moins de 0,5 s » ; « L'autonomie doit être d'au moins 8 h ».</p></section>
+<section id="s2"><h2>Le diagramme de cas d'utilisation</h2>
+<p>Il montre <strong>qui</strong> utilise le système (les <strong>acteurs</strong> : l'utilisateur, un technicien, un autre système) et <strong>pour quoi faire</strong> (les <strong>cas d'utilisation</strong> : « ouvrir le portail », « régler la température »). Il répond à la question : à quoi sert le système ?</p></section>
+<section id="s3"><h2>Les diagrammes de blocs</h2>
+<ul><li>le diagramme de <strong>définition de blocs</strong> (bdd) montre de <strong>quoi</strong> est composé le système (ses blocs et sous-blocs : batterie, moteur, carte de commande…) ;</li><li>le diagramme de <strong>blocs internes</strong> (ibd) montre comment ces blocs sont <strong>reliés</strong> et ce qui circule entre eux (énergie, information, matière).</li></ul></section>
+<section id="s4"><h2>Les diagrammes de comportement</h2>
+<ul><li>le diagramme de <strong>séquence</strong> montre les <strong>échanges</strong> de messages entre acteurs et blocs, dans l'ordre chronologique ;</li><li>le diagramme d'<strong>états</strong> (machine à états) montre les <strong>états</strong> du système (veille, marche, défaut) et les <strong>événements</strong> qui le font passer de l'un à l'autre.</li></ul></section>
+<section id="s5"><h2>À quoi ça sert</h2>
+<p>SysML permet à une équipe (ingénieurs mécaniciens, électroniciens, informaticiens) de <strong>partager</strong> la même description du système, de vérifier qu'aucune exigence n'est oubliée, et de suivre le projet de la conception aux tests.</p></section>
+    <div class="callout" id="exemple"><b class="t">💡 Exemple</b><p>Pour un portail automatique : acteur « utilisateur » → cas d'utilisation « ouvrir le portail » ; diagramme d'états : fermé → en ouverture → ouvert → en fermeture → fermé, avec l'état « arrêt d'urgence » si un obstacle est détecté.</p></div>
+    <div class="callout tip" id="retenir"><b class="t">📌 À retenir</b><p>Retiens la logique : <strong>exigences</strong> et <strong>cas d'utilisation</strong> = le besoin ; <strong>blocs</strong> = la structure ; <strong>séquence</strong> et <strong>états</strong> = le comportement.</p></div>
+    
+    <section class="quiz" id="quiz"><h2>Teste-toi</h2><details><summary>Quel diagramme SysML montre les états d'un système et le passage de l'un à l'autre ?</summary><ol type="A" class="opts"><li>Le diagramme d'états</li><li>Le diagramme des exigences</li><li>Le diagramme de cas d'utilisation</li><li>Le diagramme de définition de blocs</li></ol><p class="ans"><strong>Réponse : A. Le diagramme d'états</strong></p><p>Le <strong>diagramme d'états</strong> décrit le comportement : états (veille, marche, défaut) et événements.</p></details><p class="sm muted">Plus de questions dans Discord avec <code>/qcm matiere:si</code>.</p></section>
+    <section><h2>Pour aller plus loin</h2><div class="topic-grid"><a class="topic-card" href="../../cours/si/demarche-ingenieur.html"><b>La démarche de l'ingénieur et les écarts de performance</b><span class="muted">Un ingénieur conçoit des produits qui répondent à un besoin, en respectant des contraintes (coût, sécurité,…</span></a><a class="topic-card" href="../../cours/si/chaines-puissance-information.html"><b>La chaîne de puissance et la chaîne d'information</b><span class="muted">Un système automatisé se décompose en deux chaînes. La chaîne d'information acquiert, traite et communique les…</span></a></div></section>
+    <nav class="pn" aria-label="Fiches voisines"><a href="../../cours/si/demarche-ingenieur.html"><small>← Précédent</small><b>La démarche de l'ingénieur et les écarts de performance</b></a><a class="next" href="../../cours/si/chaines-puissance-information.html"><small>Suivant →</small><b>La chaîne de puissance et la chaîne d'information</b></a></nav>
+    <p class="sm muted updated">Fiche de révision : vérifie les programmes et les épreuves officiels sur <a href="https://eduscol.education.fr" rel="noopener">eduscol</a> ou <a href="https://www.education.gouv.fr" rel="noopener">education.gouv.fr</a>. Fiche mise à jour le 26 novembre 2026. Une erreur, une précision à proposer ? <a href="../../contact.html">Écris-nous</a>.</p>
+  </article>
+  <aside class="side">
+    <div class="box"><h3>Dans cette fiche</h3><ul class="toc2"><li><a href="#s1">Le diagramme des exigences</a></li><li><a href="#s2">Le diagramme de cas d'utilisation</a></li><li><a href="#s3">Les diagrammes de blocs</a></li><li><a href="#s4">Les diagrammes de comportement</a></li><li><a href="#s5">À quoi ça sert</a></li><li><a href="#exemple">Exemple</a></li><li><a href="#retenir">À retenir</a></li><li><a href="#quiz">Teste-toi</a></li></ul></div>
+    <div class="box"><h3>⚙️ Sciences de l'ingénieur</h3><ul class="toc"><li><a href="../../cours/si/demarche-ingenieur.html">La démarche de l'ingénieur et les écarts de performance</a></li><li><a href="../../cours/si/sysml.html" aria-current="page">Décrire un système : les diagrammes SysML</a></li><li><a href="../../cours/si/chaines-puissance-information.html">La chaîne de puissance et la chaîne d'information</a></li><li><a href="../../cours/si/mecanique-statique-cinematique.html">Mécanique : liaisons, statique et cinématique</a></li><li><a href="../../cours/si/energie-puissance.html">Énergie, puissance et rendement</a></li><li><a href="../../cours/si/signaux-numeriques.html">Signaux, conversion et numérique</a></li><li><a href="../../cours/si/programmation-microcontroleur.html">Programmer un microcontrôleur</a></li><li><a href="../../cours/si/methode-si.html">L'épreuve de SI au bac</a></li></ul></div>
+    <div class="box"><h3>Dans Discord</h3><p class="sm muted">Retrouve cette fiche avec Wakey, avec un bouton vers chaque sujet lié.</p><p><code>/si sujet:sysml</code></p><a href="#" class="btn primary" data-invite>Ajouter Wakey</a></div>
+  </aside>
+</div>
+</main>
+<footer class="footer">
+  <div class="foot-inner">
+    <div class="foot-brand"><a href="../../#top" class="brand"><img class="logo-img" src="../../logo.png" alt="" width="36" height="36"><span data-bot-name>Wakey</span></a><p>Le bot Discord qui veille sur votre communauté, du réveil à minuit. Et des cours gratuits pour apprendre.</p></div>
+    <div class="foot-cols">
+      <div class="foot-col"><b>Wakey</b><a href="#" data-invite>Ajouter le bot</a><a href="#" data-support>Serveur de support</a><a href="../../#features">Fonctionnalités</a><a href="../../#jeux">Soirée jeux</a><a href="../../#commands">Commandes</a><a href="../../#backups">Backups</a><a href="../../#faq">FAQ</a></div>
+      <div class="foot-col"><b>Guides de jeux</b><a href="../../guides/call-of-duty/">Call of Duty</a><a href="../../guides/call-of-duty/zombies.html">Cartes Zombies</a><a href="../../guides/call-of-duty/black-ops-7/">Black Ops 7</a><a href="../../guides/minecraft/">Minecraft</a><a href="../../guides/minecraft/minecraft-dungeons-2/">Dungeons II</a><a href="../../guides/cyberpunk/">Cyberpunk</a><a href="../../guides/cyberpunk/cyberpunk-2077/fins.html">Les fins de 2077</a><a href="../../guides/valheim/">Valheim</a><a href="../../guides/satisfactory/">Satisfactory</a><a href="../../guides/gta/">GTA V et Online</a><a href="../../guides/fortnite/">Fortnite</a><a href="../../guides/green-hell/">Green Hell</a><a href="../../guides/sons-of-the-forest/">Sons of the Forest</a><a href="../../guides/saints-row/">Saints Row</a><a href="../../guides/house-flipper/">House Flipper</a><a href="../../guides/heartopia/">Heartopia</a><a href="../../guides/it-takes-two/">It Takes Two</a><a href="../../guides/supermarket-together/">Supermarket Together</a><a href="../../guides/outlast/">Outlast</a><a href="../../guides/once-human/">Once Human</a><a href="../../guides/les-sims/">Les Sims</a></div>
+      <div class="foot-col"><b>Cours de lycée</b><a href="../../cours/maths/">Mathématiques</a><a href="../../cours/physique/">Physique-chimie</a><a href="../../cours/svt/">SVT</a><a href="../../cours/francais/">Français</a><a href="../../cours/histgeo/">Histoire-géo</a><a href="../../cours/philo/">Philosophie</a><a href="../../cours/anglais/">Anglais</a><a href="../../cours/ses/">SES</a><a href="../../cours/methodes/">Méthodes &amp; Bac</a><a href="../../cours/ensci/">Enseignement scientifique</a><a href="../../cours/emc/">EMC</a></div>
+      <div class="foot-col"><b>Spécialités</b><a href="../../cours/nsi/">NSI</a><a href="../../cours/hggsp/">HGGSP</a><a href="../../cours/hlp/">HLP</a><a href="../../cours/si/">Sciences de l'ingénieur</a><a href="../../cours/arts/">Arts</a><a href="../../cours/eppcs/">EPPCS</a><a href="../../cours/lca/">Latin et grec</a></div>
+      <div class="foot-col"><b>Collège, bac techno, supérieur</b><a href="../../cours/colfrancais/">Français (collège)</a><a href="../../cours/colmaths/">Maths (collège)</a><a href="../../cours/colhistgeo/">Histoire-géo (collège)</a><a href="../../cours/colsciences/">Sciences (collège)</a><a href="../../cours/colanglais/">Anglais (collège)</a><a href="../../cours/brevet/">Brevet et orientation</a><a href="../../cours/stmg/">STMG</a><a href="../../cours/sti2d/">STI2D</a><a href="../../cours/st2s/">ST2S</a><a href="../../cours/stl/">STL</a><a href="../../cours/techno/">STD2A, STHR, STAV, S2TMD</a><a href="../../cours/etudessup/">Réussir le supérieur</a><a href="../../cours/supmaths/">Maths du supérieur</a><a href="../../cours/compta/">Comptabilité</a><a href="../../cours/droit/">Droit</a></div>
+      <div class="foot-col"><b>Langues et métiers</b><a href="../../cours/espagnol/">Espagnol</a><a href="../../cours/allemand/">Allemand</a><a href="../../cours/commerce/">Commerce</a><a href="../../cours/melec/">MELEC</a><a href="../../cours/pse/">PSE</a><a href="../../cours/ecogestion/">Éco-gestion</a><a href="../../cours/agora/">AGOrA</a><a href="../../cours/assp/">ASSP</a><a href="../../cours/cuisine/">Cuisine</a><a href="../../cours/auto/">Maintenance auto</a></div>
+      <div class="foot-col"><b>Informatique</b><a href="../../cours/reseau/">Réseau</a><a href="../../cours/systeme/">Système</a><a href="../../cours/securite/">Sécurité</a><a href="../../cours/dev/">Programmation</a><a href="../../cours/materiel/">Matériel</a></div>
+      <div class="foot-col"><b>Informations</b><a href="../../a-propos.html">À propos</a><a href="../../methode.html">Notre méthode</a><a href="../../contact.html">Contact</a><a href="../../privacy.html">Confidentialité</a><a href="../../terms.html">Conditions d'utilisation</a></div>
+    </div>
+  </div>
+  <p class="legal">© <span id="year"></span> <span data-bot-name>Wakey</span> · Non affilié à Discord Inc.</p>
+</footer>
+<button class="to-top" id="toTop" aria-label="Retour en haut" type="button">↑</button>
+<script src="../../script.js?v=79309515"></script>
+</body>
+</html>

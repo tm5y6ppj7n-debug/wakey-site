@@ -1,0 +1,58 @@
+# À chaque mise à jour (fichier VERSION modifié) : GitHub construit l'appli Windows (Wakey.exe) et l'APK Android depuis
+# ce code, puis publie une release avec les deux fichiers et leurs empreintes SHA-256.
+# Signature de l'APK (facultative) : secrets ANDROID_KEYSTORE_B64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS,
+# ANDROID_KEY_PASSWORD (Settings → Secrets and variables → Actions). Sans eux : APK de test (signature de débogage).
+name: Version
+on:
+  push:
+    branches: [main]
+    paths: [VERSION]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      KS_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: windows/go.mod
+          cache: false
+      - name: Appli Windows
+        run: VERSION="$(cat VERSION)" bash windows/build.sh
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14.3'
+      - name: Clé de signature Android
+        if: env.KS_B64 != ''
+        run: |
+          echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+          echo "WAKEY_KEYSTORE=$RUNNER_TEMP/upload.jks" >> "$GITHUB_ENV"
+      - name: Appli Android
+        env:
+          WAKEY_VERSION_CODE: ${{ github.run_number }}
+          WAKEY_VERSION_NAME: 1.0.${{ github.run_number }}
+          WAKEY_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          WAKEY_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          WAKEY_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: gradle -p android --no-daemon assembleDebug $( [ -n "$KS_B64" ] && echo assembleRelease )
+      - name: Publier la release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v=$(cat VERSION); mkdir out
+          cp windows/dist/Wakey.exe out/Wakey.exe
+          if ls android/app/build/outputs/apk/release/*.apk >/dev/null 2>&1; then cp android/app/build/outputs/apk/release/*.apk out/Wakey-android.apk; kind="signée"
+          else cp android/app/build/outputs/apk/debug/*.apk out/Wakey-android-test.apk; kind="de test (signature de débogage : désinstalle la version du Play Store avant)"; fi
+          (cd out && sha256sum * > SHA256SUMS.txt)
+          sums=$(sed 's/^/    /' out/SHA256SUMS.txt)
+          notes=$(printf 'Construit par GitHub depuis ce code (commit %s).\n\n- **Wakey.exe** : ouvre wakey-bot.fr dans sa propre fenêtre (Windows 10/11, Edge ou Chrome).\n- **APK Android** : appli %s.\n\nEmpreintes SHA-256 :\n\n%s\n\nVérifier sur Windows : `certutil -hashfile Wakey.exe SHA256`' "${GITHUB_SHA::7}" "$kind" "$sums")
+          gh release create "v$v" out/* --title "Wakey $v" --notes "$notes" --latest

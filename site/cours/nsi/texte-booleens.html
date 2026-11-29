@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Texte, booléens et logique : cours de nsi (Première) – Wakey</title>
+<meta name="description" content="Le texte et les valeurs logiques (vrai / faux) sont eux aussi codés en binaire. Il faut connaître les principaux encodages de caractères et savoir…">
+<link rel="canonical" href="https://wakey-bot.fr/cours/nsi/texte-booleens.html">
+<meta property="og:site_name" content="Wakey">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Texte, booléens et logique : cours de nsi (Première) – Wakey">
+<meta property="og:description" content="Le texte et les valeurs logiques (vrai / faux) sont eux aussi codés en binaire. Il faut connaître les principaux encodages de caractères et savoir…">
+<meta property="og:url" content="https://wakey-bot.fr/cours/nsi/texte-booleens.html">
+<meta property="og:image" content="https://wakey-bot.fr/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070a1f">
+<link rel="icon" type="image/png" sizes="48x48" href="../../favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../../favicon-192.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Figtree:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css?v=79309515">
+<!--ADSENSE--><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2828563373036478" crossorigin="anonymous"></script><!--/ADSENSE-->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Texte, booléens et logique","description":"Le texte et les valeurs logiques (vrai / faux) sont eux aussi codés en binaire. Il faut connaître les principaux encodages de caractères et savoir utiliser les opérateurs booléens.","inLanguage":"fr","dateModified":"2026-11-26","image":"https://wakey-bot.fr/og-image.png","mainEntityOfPage":"https://wakey-bot.fr/cours/nsi/texte-booleens.html","articleSection":"NSI","keywords":"ascii, unicode, utf-8, encodage, caracteres, booleens, et, ou, non, xor, table de verite, portes logiques","author":{"@type":"Organization","name":"Wakey","url":"https://wakey-bot.fr"},"publisher":{"@type":"Organization","name":"Wakey","logo":{"@type":"ImageObject","url":"https://wakey-bot.fr/logo.png"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://wakey-bot.fr/"},{"@type":"ListItem","position":2,"name":"Cours","item":"https://wakey-bot.fr/cours/"},{"@type":"ListItem","position":3,"name":"NSI","item":"https://wakey-bot.fr/cours/nsi/"},{"@type":"ListItem","position":4,"name":"Texte, booléens et logique","item":"https://wakey-bot.fr/cours/nsi/texte-booleens.html"}]}</script>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="nav" id="nav">
+  <a href="../../#top" class="brand"><img class="logo-img" src="../../logo.png" alt="" width="36" height="36"><span data-bot-name>Wakey</span></a>
+  <nav class="links" id="links">
+    <a href="../../cours/">Cours</a>
+    <a href="../../guides/">Guides</a>
+    <a href="../../#features">Fonctionnalités</a>
+    <a href="../../#jeux">Jeux</a>
+    <a href="../../#commands">Commandes</a>
+    <button class="nav-search" type="button" data-palette aria-label="Rechercher sur le site"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Rechercher…</span></button>
+    <a href="#" class="btn ghost" data-support>Support</a>
+  </nav>
+  <a href="#" class="btn primary nav-cta" data-invite>Ajouter le bot</a>
+  <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</header>
+<main class="page">
+<div class="article" style="--sc:#7c3aed">
+  <article class="prose">
+    <nav class="crumbs" aria-label="Fil d'Ariane"><a href="../../">Accueil</a><span class="sep">›</span><a href="../../cours/">Cours</a><span class="sep">›</span><a href="../../cours/nsi/">NSI</a><span class="sep">›</span><span aria-current="page">Texte, booléens et logique</span></nav>
+    <div class="meta"><span class="lvl">🐍 NSI</span><span class="lvl">📘 Première</span><span>⏱ 1 min de lecture</span><span>📂 🔢 Données et types</span></div>
+    <p class="kicker">🐍 NSI · Données et types</p>
+    <h1>Texte, booléens et logique</h1>
+    <p class="lead2">Le texte et les valeurs logiques (vrai / faux) sont eux aussi codés en binaire. Il faut connaître les principaux <strong>encodages</strong> de caractères et savoir utiliser les <strong>opérateurs booléens</strong>.</p>
+    
+    
+    
+    <section id="s1"><h2>ASCII</h2>
+<p>La table <strong>ASCII</strong> (1963) code 128 caractères sur <strong>7 bits</strong> : lettres non accentuées, chiffres, ponctuation et caractères de contrôle. <code>'A'</code> = 65, <code>'a'</code> = 97, <code>'0'</code> = 48. En Python : <code>ord('A')</code> donne 65 et <code>chr(97)</code> donne <code>'a'</code>.</p></section>
+<section id="s2"><h2>Unicode et UTF-8</h2>
+<p>L'ASCII ne contient pas les accents ni les autres alphabets. La norme <strong>Unicode</strong> donne un numéro unique à chaque caractère du monde (plus de 150 000, emojis compris). L'encodage <strong>UTF-8</strong> les écrit sur <strong>1 à 4 octets</strong> : les caractères ASCII gardent un seul octet, les accents en prennent deux. Un texte mal décodé affiche des caractères bizarres (<code>Ã©</code> au lieu de <code>é</code>).</p></section>
+<section id="s3"><h2>Les opérateurs booléens</h2>
+<p>Un <strong>booléen</strong> vaut <code>True</code> ou <code>False</code>. Trois opérateurs de base :</p>
+<ul><li><strong>non</strong> (<code>not</code>) inverse la valeur ;</li><li><strong>et</strong> (<code>and</code>) est vrai seulement si <strong>les deux</strong> sont vrais ;</li><li><strong>ou</strong> (<code>or</code>) est vrai si <strong>au moins un</strong> est vrai.</li></ul>
+<p>Le <strong>ou exclusif</strong> (XOR) est vrai si <strong>un seul</strong> des deux est vrai.</p></section>
+<section id="s4"><h2>Les tables de vérité</h2>
+<p>Une table de vérité donne le résultat pour toutes les combinaisons d'entrées.</p>
+<pre><code>a  b | a et b | a ou b | a xor b
+0  0 |   0    |   0    |    0
+0  1 |   0    |   1    |    1
+1  0 |   0    |   1    |    1
+1  1 |   1    |   1    |    0</code></pre>
+<p>Avec n entrées, la table a <strong>2ⁿ lignes</strong>.</p></section>
+<section id="s5"><h2>L'évaluation paresseuse</h2>
+<p>En Python, <code>and</code> et <code>or</code> s'arrêtent dès que le résultat est connu. Dans <code>x != 0 and 10 / x &gt; 1</code>, si <code>x</code> vaut 0, la division n'est <strong>jamais</strong> calculée : pas d'erreur. Cela permet d'écrire des conditions sûres.</p></section>
+    <div class="callout" id="exemple"><b class="t">💡 Exemple</b><p><code>'é'.encode('utf-8')</code> donne <code>b'\xc3\xa9'</code> : deux octets pour un seul caractère accentué.</p></div>
+    <div class="callout tip" id="retenir"><b class="t">📌 À retenir</b><p>Les <strong>lois de De Morgan</strong> sont très utiles : <code>non (a et b)</code> = <code>(non a) ou (non b)</code>, et <code>non (a ou b)</code> = <code>(non a) et (non b)</code>.</p></div>
+    
+    
+    <section><h2>Pour aller plus loin</h2><div class="topic-grid"><a class="topic-card" href="../../cours/nsi/representation-nombres.html"><b>Représenter les nombres en binaire</b><span class="muted">Un ordinateur ne manipule que des 0 et des 1 (des bits). Il faut donc savoir écrire les nombres en binaire (base 2),…</span></a><a class="topic-card" href="../../cours/nsi/architecture-machine.html"><b>L'architecture d'un ordinateur et le système d'exploitation</b><span class="muted">Presque tous les ordinateurs suivent le modèle de von Neumann (1945) : un processeur qui exécute des instructions…</span></a></div></section>
+    <nav class="pn" aria-label="Fiches voisines"><a href="../../cours/nsi/representation-nombres.html"><small>← Précédent</small><b>Représenter les nombres en binaire</b></a><a class="next" href="../../cours/nsi/types-construits.html"><small>Suivant →</small><b>Les types construits : tuples, listes, dictionnaires</b></a></nav>
+    <p class="sm muted updated">Fiche de révision : vérifie les programmes et les épreuves officiels sur <a href="https://eduscol.education.fr" rel="noopener">eduscol</a> ou <a href="https://www.education.gouv.fr" rel="noopener">education.gouv.fr</a>. Fiche mise à jour le 26 novembre 2026. Une erreur, une précision à proposer ? <a href="../../contact.html">Écris-nous</a>.</p>
+  </article>
+  <aside class="side">
+    <div class="box"><h3>Dans cette fiche</h3><ul class="toc2"><li><a href="#s1">ASCII</a></li><li><a href="#s2">Unicode et UTF-8</a></li><li><a href="#s3">Les opérateurs booléens</a></li><li><a href="#s4">Les tables de vérité</a></li><li><a href="#s5">L'évaluation paresseuse</a></li><li><a href="#exemple">Exemple</a></li><li><a href="#retenir">À retenir</a></li></ul></div>
+    <div class="box"><h3>🐍 NSI</h3><ul class="toc"><li><a href="../../cours/nsi/representation-nombres.html">Représenter les nombres en binaire</a></li><li><a href="../../cours/nsi/texte-booleens.html" aria-current="page">Texte, booléens et logique</a></li><li><a href="../../cours/nsi/types-construits.html">Les types construits : tuples, listes, dictionnaires</a></li><li><a href="../../cours/nsi/donnees-en-table.html">Traiter des données en table (CSV)</a></li><li><a href="../../cours/nsi/fonctions-tests.html">Fonctions, spécification et tests</a></li><li><a href="../../cours/nsi/tris-recherche.html">Tris et recherche dichotomique</a></li><li><a href="../../cours/nsi/algos-gloutons-knn.html">Algorithmes gloutons et k plus proches voisins</a></li><li><a href="../../cours/nsi/web-ihm.html">Le Web : HTML, CSS, JavaScript et HTTP</a></li><li><a href="../../cours/nsi/architecture-machine.html">L'architecture d'un ordinateur et le système d'exploitation</a></li><li><a href="../../cours/nsi/reseaux-protocoles.html">Réseaux : protocoles et routage</a></li><li><a href="../../cours/nsi/listes-piles-files.html">Structures de données : listes, piles et files</a></li><li><a href="../../cours/nsi/poo.html">La programmation orientée objet</a></li><li><a href="../../cours/nsi/recursivite.html">La récursivité</a></li><li><a href="../../cours/nsi/arbres.html">Les arbres et les arbres binaires de recherche</a></li><li><a href="../../cours/nsi/graphes.html">Les graphes et leurs parcours</a></li><li><a href="../../cours/nsi/bases-de-donnees-sql.html">Bases de données relationnelles et SQL</a></li><li><a href="../../cours/nsi/diviser-pour-regner.html">Diviser pour régner : le tri fusion</a></li><li><a href="../../cours/nsi/programmation-dynamique.html">Programmation dynamique et recherche textuelle</a></li><li><a href="../../cours/nsi/bac-nsi.html">L'épreuve de NSI au bac</a></li></ul></div>
+    <div class="box"><h3>Dans Discord</h3><p class="sm muted">Retrouve cette fiche avec Wakey, avec un bouton vers chaque sujet lié.</p><p><code>/nsi sujet:texte-booleens</code></p><a href="#" class="btn primary" data-invite>Ajouter Wakey</a></div>
+  </aside>
+</div>
+</main>
+<footer class="footer">
+  <div class="foot-inner">
+    <div class="foot-brand"><a href="../../#top" class="brand"><img class="logo-img" src="../../logo.png" alt="" width="36" height="36"><span data-bot-name>Wakey</span></a><p>Le bot Discord qui veille sur votre communauté, du réveil à minuit. Et des cours gratuits pour apprendre.</p></div>
+    <div class="foot-cols">
+      <div class="foot-col"><b>Wakey</b><a href="#" data-invite>Ajouter le bot</a><a href="#" data-support>Serveur de support</a><a href="../../#features">Fonctionnalités</a><a href="../../#jeux">Soirée jeux</a><a href="../../#commands">Commandes</a><a href="../../#backups">Backups</a><a href="../../#faq">FAQ</a></div>
+      <div class="foot-col"><b>Guides de jeux</b><a href="../../guides/call-of-duty/">Call of Duty</a><a href="../../guides/call-of-duty/zombies.html">Cartes Zombies</a><a href="../../guides/call-of-duty/black-ops-7/">Black Ops 7</a><a href="../../guides/minecraft/">Minecraft</a><a href="../../guides/minecraft/minecraft-dungeons-2/">Dungeons II</a><a href="../../guides/cyberpunk/">Cyberpunk</a><a href="../../guides/cyberpunk/cyberpunk-2077/fins.html">Les fins de 2077</a><a href="../../guides/valheim/">Valheim</a><a href="../../guides/satisfactory/">Satisfactory</a><a href="../../guides/gta/">GTA V et Online</a><a href="../../guides/fortnite/">Fortnite</a><a href="../../guides/green-hell/">Green Hell</a><a href="../../guides/sons-of-the-forest/">Sons of the Forest</a><a href="../../guides/saints-row/">Saints Row</a><a href="../../guides/house-flipper/">House Flipper</a><a href="../../guides/heartopia/">Heartopia</a><a href="../../guides/it-takes-two/">It Takes Two</a><a href="../../guides/supermarket-together/">Supermarket Together</a><a href="../../guides/outlast/">Outlast</a><a href="../../guides/once-human/">Once Human</a><a href="../../guides/les-sims/">Les Sims</a></div>
+      <div class="foot-col"><b>Cours de lycée</b><a href="../../cours/maths/">Mathématiques</a><a href="../../cours/physique/">Physique-chimie</a><a href="../../cours/svt/">SVT</a><a href="../../cours/francais/">Français</a><a href="../../cours/histgeo/">Histoire-géo</a><a href="../../cours/philo/">Philosophie</a><a href="../../cours/anglais/">Anglais</a><a href="../../cours/ses/">SES</a><a href="../../cours/methodes/">Méthodes &amp; Bac</a><a href="../../cours/ensci/">Enseignement scientifique</a><a href="../../cours/emc/">EMC</a></div>
+      <div class="foot-col"><b>Spécialités</b><a href="../../cours/nsi/">NSI</a><a href="../../cours/hggsp/">HGGSP</a><a href="../../cours/hlp/">HLP</a><a href="../../cours/si/">Sciences de l'ingénieur</a><a href="../../cours/arts/">Arts</a><a href="../../cours/eppcs/">EPPCS</a><a href="../../cours/lca/">Latin et grec</a></div>
+      <div class="foot-col"><b>Collège, bac techno, supérieur</b><a href="../../cours/colfrancais/">Français (collège)</a><a href="../../cours/colmaths/">Maths (collège)</a><a href="../../cours/colhistgeo/">Histoire-géo (collège)</a><a href="../../cours/colsciences/">Sciences (collège)</a><a href="../../cours/colanglais/">Anglais (collège)</a><a href="../../cours/brevet/">Brevet et orientation</a><a href="../../cours/stmg/">STMG</a><a href="../../cours/sti2d/">STI2D</a><a href="../../cours/st2s/">ST2S</a><a href="../../cours/stl/">STL</a><a href="../../cours/techno/">STD2A, STHR, STAV, S2TMD</a><a href="../../cours/etudessup/">Réussir le supérieur</a><a href="../../cours/supmaths/">Maths du supérieur</a><a href="../../cours/compta/">Comptabilité</a><a href="../../cours/droit/">Droit</a></div>
+      <div class="foot-col"><b>Langues et métiers</b><a href="../../cours/espagnol/">Espagnol</a><a href="../../cours/allemand/">Allemand</a><a href="../../cours/commerce/">Commerce</a><a href="../../cours/melec/">MELEC</a><a href="../../cours/pse/">PSE</a><a href="../../cours/ecogestion/">Éco-gestion</a><a href="../../cours/agora/">AGOrA</a><a href="../../cours/assp/">ASSP</a><a href="../../cours/cuisine/">Cuisine</a><a href="../../cours/auto/">Maintenance auto</a></div>
+      <div class="foot-col"><b>Informatique</b><a href="../../cours/reseau/">Réseau</a><a href="../../cours/systeme/">Système</a><a href="../../cours/securite/">Sécurité</a><a href="../../cours/dev/">Programmation</a><a href="../../cours/materiel/">Matériel</a></div>
+      <div class="foot-col"><b>Informations</b><a href="../../a-propos.html">À propos</a><a href="../../methode.html">Notre méthode</a><a href="../../contact.html">Contact</a><a href="../../privacy.html">Confidentialité</a><a href="../../terms.html">Conditions d'utilisation</a></div>
+    </div>
+  </div>
+  <p class="legal">© <span id="year"></span> <span data-bot-name>Wakey</span> · Non affilié à Discord Inc.</p>
+</footer>
+<button class="to-top" id="toTop" aria-label="Retour en haut" type="button">↑</button>
+<script src="../../script.js?v=79309515"></script>
+</body>
+</html>
