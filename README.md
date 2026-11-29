@@ -1,5 +1,11 @@
 # Wakey : le site, l'appli Android et l'appli Windows
 
+<p align="center">
+  <a href="https://discord.gg/xCFaXAQp8H"><img alt="Rejoindre le serveur Discord" src="https://img.shields.io/badge/Discord-Rejoindre%20le%20serveur-5865F2?style=for-the-badge&logo=discord&logoColor=white"></a>
+  <a href="https://wakey-bot.fr"><img alt="Le site : wakey-bot.fr" src="https://img.shields.io/badge/Site-wakey--bot.fr-FFB43A?style=for-the-badge&logo=googlechrome&logoColor=white"></a>
+  <a href="../../releases/latest"><img alt="Télécharger la dernière version" src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger-Windows%20et%20Android-2EE6FF?style=for-the-badge&logo=github&logoColor=white"></a>
+</p>
+
 Code public de **[wakey-bot.fr](https://wakey-bot.fr)** (guides de jeux, cours, outils) et des applis qui l'affichent.
 Il est publié pour que chacun puisse vérifier ce qu'il contient : rien de caché, rien qui collecte en douce.
 
