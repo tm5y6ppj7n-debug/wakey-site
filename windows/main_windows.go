@@ -76,6 +76,7 @@ var (
 
 	pShellExecuteW         = shell32.NewProc("ShellExecuteW")
 	pDwmSetWindowAttribute = dwmapi.NewProc("DwmSetWindowAttribute")
+	pDwmFlush              = dwmapi.NewProc("DwmFlush")
 )
 
 const (
@@ -99,10 +100,11 @@ const (
 	WM_MOUSELEAVE    = 0x02A3
 	WM_DPICHANGED    = 0x02E0
 	WM_APP           = 0x8000
+	WM_FRAME         = WM_APP + 2 // une image d'animation, calée sur le rafraîchissement de l'écran
 
 	tClock  = 1
 	tCaret  = 2
-	tAnim   = 3
+	_       = 3 // ancien minuteur d'animation (remplacé par WM_FRAME)
 	tUpdate = 4
 )
 
@@ -150,6 +152,8 @@ type winHost struct {
 	hwnd         uintptr
 	memDC, bmp   uintptr
 	bw, bh       int
+	bgDC, bgBmp  uintptr // le fond en cache (redessiné seulement quand la taille ou l'échelle change)
+	bgKey        [3]int
 	queue        chan func()
 	animating    bool
 	hot          Rect
@@ -176,10 +180,31 @@ func (h *winHost) Post(f func()) {
 func (h *winHost) OpenURL(u string) {
 	pShellExecuteW.Call(0, uintptr(unsafe.Pointer(u16("open"))), uintptr(unsafe.Pointer(u16(u))), 0, 0, 1)
 }
+
+/*
+Animation : une image par rafraîchissement de l'écran. DwmFlush attend la prochaine image de l'écran (60, 120, 144 Hz…),
+
+	puis on avance l'animation et on dessine tout de suite (UpdateWindow), au lieu d'un minuteur Windows (~15 ms au mieux, irrégulier).
+*/
 func (h *winHost) Animate() {
 	if !h.animating {
 		h.animating = true
-		pSetTimer.Call(h.hwnd, tAnim, 15, 0)
+		pPostMessageW.Call(h.hwnd, WM_FRAME, 0, 0)
+	}
+}
+func (h *winHost) frame(hwnd uintptr) {
+	if !h.animating {
+		return
+	}
+	if r, _, _ := pDwmFlush.Call(); r != 0 {
+		time.Sleep(8 * time.Millisecond) // composition indisponible : on vise ~120 images/s
+	}
+	more := app.Step()
+	pUpdateWindow.Call(hwnd)
+	if more {
+		pPostMessageW.Call(hwnd, WM_FRAME, 0, 0)
+	} else {
+		h.animating = false
 	}
 }
 func (h *winHost) Paste() string {
@@ -228,7 +253,22 @@ func (h *winHost) paint(hwnd uintptr) {
 			pSelectObject.Call(h.memDC, h.bmp)
 			h.bw, h.bh = w, hh
 		}
+		if key := app.BackgroundKey(w, hh); h.bgDC == 0 || key != h.bgKey {
+			if h.bgDC != 0 {
+				pDeleteObject.Call(h.bgBmp)
+				pDeleteDC.Call(h.bgDC)
+			}
+			h.bgDC, _, _ = pCreateCompatibleDC.Call(hdc)
+			h.bgBmp, _, _ = pCreateCompatibleBitmap.Call(hdc, uintptr(w), uintptr(hh))
+			pSelectObject.Call(h.bgDC, h.bgBmp)
+			gp.begin(h.bgDC)
+			app.RenderBackground(gp, w, hh)
+			gp.end()
+			h.bgKey = key
+		}
+		pBitBlt.Call(h.memDC, 0, 0, uintptr(w), uintptr(hh), h.bgDC, 0, 0, 0x00CC0020) // le fond en cache
 		gp.begin(h.memDC)
+		app.SkipBackground = true
 		app.Render(gp, w, hh)
 		gp.end()
 		pBitBlt.Call(hdc, 0, 0, uintptr(w), uintptr(hh), h.memDC, 0, 0, 0x00CC0020) // SRCCOPY
@@ -358,14 +398,12 @@ func wndProc(hwnd uintptr, msg uint32, wp, lp uintptr) uintptr {
 				pKillTimer.Call(hwnd, tCaret)
 				host.caretRunning = false
 			}
-		case tAnim:
-			if !app.Step() {
-				pKillTimer.Call(hwnd, tAnim)
-				host.animating = false
-			}
 		case tUpdate:
 			app.Refresh(dir)
 		}
+		return 0
+	case WM_FRAME:
+		host.frame(hwnd)
 		return 0
 	case WM_APP:
 		for {

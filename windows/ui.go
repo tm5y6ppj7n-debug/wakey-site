@@ -116,10 +116,12 @@ type quizState struct {
 }
 
 type App struct {
-	host  Host
-	dpi   int
-	data  *Content
-	prefs *Prefs
+	SkipBackground bool      // le fond (lueurs, grille) est déjà posé : la fenêtre le garde en cache, il ne change qu'avec la taille
+	lastStep       time.Time // pour une animation qui va à la même vitesse quel que soit le nombre d'images par seconde
+	host           Host
+	dpi            int
+	data           *Content
+	prefs          *Prefs
 
 	stack  []route
 	hits   []hit
@@ -425,7 +427,9 @@ func (a *App) Render(c Canvas, w, h int) {
 	a.w, a.h = w, h
 	a.hits = a.hits[:0]
 	a.clip = Rect{}
-	a.background(c, w, h)
+	if !a.SkipBackground {
+		a.background(c, w, h)
+	}
 	side := a.s(248)
 	a.sidebar(c, Rect{0, 0, side, h})
 	a.topbar(c, Rect{side, 0, w - side, a.s(72)})
@@ -769,16 +773,30 @@ func (a *App) scrollBy(dy float64) {
 
 func (a *App) Wheel(delta int) { a.scrollBy(-float64(delta) / 120 * float64(a.s(110))) }
 
-// Step : une image de l'animation du défilement ; faux quand c'est fini
+// RenderBackground : le fond seul (mis en cache par la fenêtre)
+func (a *App) RenderBackground(c Canvas, w, h int) { a.background(c, w, h) }
+
+// BackgroundKey : ce dont dépend le fond (taille et échelle) ; le cache est refait quand ça change
+func (a *App) BackgroundKey(w, h int) [3]int { return [3]int{w, h, a.s(1000)} }
+
+// Step : une image de l'animation du défilement ; faux quand c'est fini.
+// L'avancée dépend du temps écoulé (et pas du nombre d'images) : aussi douce à 60 qu'à 144 images par seconde.
 func (a *App) Step() bool {
 	r := a.top()
+	now := time.Now()
+	dt := now.Sub(a.lastStep).Seconds()
+	if a.lastStep.IsZero() || dt > 0.1 {
+		dt = 1.0 / 60
+	}
+	a.lastStep = now
 	d := a.target - r.scroll
-	if math.Abs(d) < 0.6 {
+	if math.Abs(d) < 0.5 {
 		r.scroll = a.target
+		a.lastStep = time.Time{}
 		a.host.Invalidate()
 		return false
 	}
-	r.scroll += d * 0.3
+	r.scroll += d * (1 - math.Exp(-dt*20))
 	a.host.Invalidate()
 	return true
 }
