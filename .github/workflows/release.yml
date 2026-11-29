@@ -54,5 +54,5 @@ jobs:
           else cp android/app/build/outputs/apk/debug/*.apk out/Wakey-android-test.apk; kind="de test (signature de débogage : désinstalle la version du Play Store avant)"; fi
           (cd out && sha256sum * > SHA256SUMS.txt)
           sums=$(sed 's/^/    /' out/SHA256SUMS.txt)
-          notes=$(printf 'Construit par GitHub depuis ce code (commit %s).\n\n- **Wakey.exe** : ouvre wakey-bot.fr dans sa propre fenêtre (Windows 10/11, Edge ou Chrome).\n- **APK Android** : appli %s.\n\nEmpreintes SHA-256 :\n\n%s\n\nVérifier sur Windows : `certutil -hashfile Wakey.exe SHA256`' "${GITHUB_SHA::7}" "$kind" "$sums")
+          notes=$(printf 'Construit par GitHub depuis ce code (commit %s).\n\n- **Wakey.exe** : appli Windows 10/11 (cours, guides de jeux, QCM, hors ligne compris), rien à installer.\n- **APK Android** : appli %s.\n\nEmpreintes SHA-256 :\n\n%s\n\nVérifier sur Windows : `certutil -hashfile Wakey.exe SHA256`' "${GITHUB_SHA::7}" "$kind" "$sums")
           gh release create "v$v" out/* --title "Wakey $v" --notes "$notes" --latest

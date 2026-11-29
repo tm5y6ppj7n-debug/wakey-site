@@ -1,0 +1,947 @@
+// Interface de l'appli, dessinée à la main (aucune bibliothèque) : la fenêtre Windows (main_windows.go) fournit
+// un Canvas GDI+ et transmet la souris et le clavier ; tout le reste est ici, testable sans Windows (preview_test.go).
+package main
+
+import (
+	"math"
+	"strings"
+	"time"
+)
+
+type Rect struct{ X, Y, W, H int }
+
+func (r Rect) In(x, y int) bool { return x >= r.X && y >= r.Y && x < r.X+r.W && y < r.Y+r.H }
+func (r Rect) Inter(o Rect) Rect {
+	x0, y0 := max(r.X, o.X), max(r.Y, o.Y)
+	x1, y1 := min(r.X+r.W, o.X+o.W), min(r.Y+r.H, o.Y+o.H)
+	if x1 <= x0 || y1 <= y0 {
+		return Rect{}
+	}
+	return Rect{x0, y0, x1 - x0, y1 - y0}
+}
+
+type Color uint32 // 0xAARRGGBB
+
+func (c Color) A(alpha uint8) Color { return Color(uint32(c)&0x00FFFFFF | uint32(alpha)<<24) }
+
+// mix : mélange deux couleurs opaques (t = 0 → a, 1 → b)
+func mix(a, b Color, t float64) Color {
+	ch := func(sh uint) uint32 {
+		x, y := float64(uint32(a)>>sh&255), float64(uint32(b)>>sh&255)
+		return uint32(math.Round(x+(y-x)*t)) << sh
+	}
+	return Color(0xFF000000 | ch(16) | ch(8) | ch(0))
+}
+
+// Les couleurs du site (site/style.css) : nuit bleue, soleil, néon
+var th = struct{ Bg, Night, Night2, Night3, Line, Line2, Text, Body, Muted, Faint, Cyan, Rose, Sun, Orange, Violet, OK, Bad, Ink Color }{
+	Bg: 0xFF060818, Night: 0xFF0A0D26, Night2: 0xFF0F1435, Night3: 0xFF19215C,
+	Line: 0x2984AAFF, Line2: 0x5284AAFF,
+	Text: 0xFFF2F5FF, Body: 0xFFDDE3FA, Muted: 0xFFB0B9DF, Faint: 0xFF8790BF,
+	Cyan: 0xFF2EE6FF, Rose: 0xFFFF3EA5, Sun: 0xFFFFB43A, Orange: 0xFFFF8A3D, Violet: 0xFF9B7BFF, OK: 0xFF3CF0A0, Bad: 0xFFFF6B8A,
+	Ink: 0xFF16080F,
+}
+
+// Font : Display = titres (Bahnschrift, la police de secours du site), sinon Segoe UI ; Mono = Cascadia Mono
+type Font struct {
+	Size                              float64
+	Bold, Mono, Display, Italic, Icon bool
+}
+
+const (
+	Left = iota
+	Center
+	Right
+)
+
+type Canvas interface {
+	Fill(r Rect, rad int, c Color)
+	Stroke(r Rect, rad int, c Color, w float64)
+	Circle(cx, cy, rad int, c Color)
+	Text(r Rect, s string, f Font, c Color, al int) // une ligne, centrée verticalement dans r, « … » si trop longue
+	Measure(s string, f Font) int
+	Lines(p []int, c Color, w float64)
+	Poly(p []int, c Color)
+	GradPoly(p []int, c1, c2 Color) // dégradé horizontal (gauche → droite)
+	Logo(r Rect)
+	Clip(r Rect)
+	Unclip()
+}
+
+type Host interface {
+	Invalidate()
+	Post(f func())
+	OpenURL(u string)
+	Paste() string
+	Animate() // demande des images tant que App.Step() renvoie vrai
+}
+
+// icônes (Segoe Fluent Icons / Segoe MDL2 Assets, livrées avec Windows)
+const (
+	icHome    = ""
+	icCours   = ""
+	icGame    = ""
+	icQuiz    = ""
+	icStar    = ""
+	icStarOn  = ""
+	icSearch  = ""
+	icBack    = ""
+	icOpen    = ""
+	icNext    = ""
+	icDown    = ""
+	icUp      = ""
+	icUpdate  = ""
+	icClose   = ""
+	icCheck   = ""
+	icRefresh = ""
+)
+
+type route struct {
+	page    string // home, cours, subject, topic, guides, guide, game, mode, map, qcm, quiz, favs
+	a, b, c string
+	scroll  float64
+}
+
+type hit struct {
+	r  Rect
+	fn func()
+}
+
+type quizState struct {
+	subj   string
+	order  []int
+	i      int
+	score  int
+	chosen int
+}
+
+type App struct {
+	host  Host
+	dpi   int
+	data  *Content
+	prefs *Prefs
+
+	stack  []route
+	hits   []hit
+	mx, my int
+	clip   Rect // zone où les clics comptent (le contenu qui défile)
+	w, h   int
+
+	search      string
+	searchFocus bool
+	caretOn     bool
+
+	target    float64 // défilement visé (animation douce)
+	maxScroll float64
+	viewH     int
+
+	open   map[string]bool // blocs repliés ouverts
+	filter map[string]string
+	quiz   *quizState
+
+	toastText  string
+	toastBad   bool
+	toastUntil time.Time
+
+	status   string // ligne d'état en bas de la barre latérale
+	update   *release
+	updating bool
+
+	measure map[mkey]int
+	idx     []hitEntry
+	idxFor  *Content
+	now     func() time.Time
+}
+
+type mkey struct {
+	s string
+	f Font
+}
+
+func NewApp(h Host, dpi int, data *Content, prefs *Prefs) *App {
+	a := &App{host: h, dpi: dpi, data: data, prefs: prefs, open: map[string]bool{}, filter: map[string]string{}, measure: map[mkey]int{}, now: time.Now}
+	a.stack = []route{{page: "home"}}
+	return a
+}
+
+func (a *App) s(v int) int { return int(math.Round(float64(v) * float64(a.dpi) / 96)) }
+func (a *App) px(size float64) float64 {
+	return size * float64(a.dpi) / 96
+}
+func (a *App) f(size float64) Font  { return Font{Size: a.px(size)} }
+func (a *App) fb(size float64) Font { return Font{Size: a.px(size), Bold: true} }
+func (a *App) fd(size float64) Font { return Font{Size: a.px(size), Display: true} }
+func (a *App) fi(size float64) Font { return Font{Size: a.px(size), Icon: true} }
+func (a *App) fm(size float64) Font { return Font{Size: a.px(size), Mono: true} }
+
+func (a *App) SetDPI(dpi int) {
+	a.dpi = dpi
+	a.measure = map[mkey]int{}
+}
+
+func (a *App) mw(c Canvas, s string, f Font) int {
+	k := mkey{s, f}
+	if v, ok := a.measure[k]; ok {
+		return v
+	}
+	v := c.Measure(s, f)
+	if len(a.measure) > 200000 {
+		a.measure = map[mkey]int{}
+	}
+	a.measure[k] = v
+	return v
+}
+
+func (a *App) top() *route { return &a.stack[len(a.stack)-1] }
+
+func (a *App) Go(r route) {
+	a.search, a.searchFocus = "", false
+	a.top().scroll = a.target
+	a.stack = append(a.stack, r)
+	if len(a.stack) > 60 {
+		a.stack = append([]route{a.stack[0]}, a.stack[len(a.stack)-59:]...)
+	}
+	a.target = 0
+	if r.page == "topic" {
+		a.prefs.addRecent(r.a + "/" + r.b)
+	}
+	a.host.Invalidate()
+}
+
+// Nav : une rubrique de la barre latérale (repart de zéro)
+func (a *App) Nav(page string) {
+	a.search, a.searchFocus = "", false
+	a.stack = []route{{page: "home"}}
+	if page != "home" {
+		a.stack = append(a.stack, route{page: page})
+	}
+	a.target = 0
+	a.top().scroll = 0
+	a.host.Invalidate()
+}
+
+func (a *App) Back() bool {
+	if a.search != "" || a.searchFocus {
+		a.search, a.searchFocus = "", false
+		a.host.Invalidate()
+		return true
+	}
+	if len(a.stack) <= 1 {
+		return false
+	}
+	a.stack = a.stack[:len(a.stack)-1]
+	a.target = a.top().scroll
+	a.host.Invalidate()
+	return true
+}
+
+func (a *App) Toast(text string, bad bool) {
+	a.toastText, a.toastBad, a.toastUntil = text, bad, a.now().Add(4*time.Second)
+	a.host.Invalidate()
+}
+
+func (a *App) addHit(r Rect, fn func()) {
+	if a.clip.W > 0 {
+		r = r.Inter(a.clip)
+	}
+	if r.W > 0 && r.H > 0 {
+		a.hits = append(a.hits, hit{r, fn})
+	}
+}
+
+func (a *App) hover(r Rect) bool {
+	if a.clip.W > 0 && !a.clip.In(a.mx, a.my) {
+		return false
+	}
+	return r.In(a.mx, a.my)
+}
+
+/* ---------- formes du site ---------- */
+
+// chamfer : rectangle aux coins coupés (en haut à gauche et en bas à droite), comme les boutons du site
+func chamfer(r Rect, cut int) []int {
+	return []int{r.X + cut, r.Y, r.X + r.W, r.Y, r.X + r.W, r.Y + r.H - cut, r.X + r.W - cut, r.Y + r.H, r.X, r.Y + r.H, r.X, r.Y + cut, r.X + cut, r.Y}
+}
+
+// hud : les quatre équerres lumineuses des panneaux du site
+func (a *App) hud(c Canvas, r Rect, col Color) {
+	l, t := a.s(16), max(2, a.s(2))
+	for _, p := range [][2]int{{r.X, r.Y}, {r.X + r.W - l, r.Y}, {r.X, r.Y + r.H - t}, {r.X + r.W - l, r.Y + r.H - t}} {
+		c.Fill(Rect{p[0], p[1], l, t}, 0, col)
+	}
+	for _, p := range [][2]int{{r.X, r.Y}, {r.X + r.W - t, r.Y}, {r.X, r.Y + r.H - l}, {r.X + r.W - t, r.Y + r.H - l}} {
+		c.Fill(Rect{p[0], p[1], t, l}, 0, col)
+	}
+}
+
+func (a *App) panel(c Canvas, r Rect, rad int, hot bool) {
+	fill, line := th.Night.A(0xE6), th.Line
+	if hot {
+		fill, line = th.Night2.A(0xF0), th.Line2
+	}
+	c.Fill(r, rad, fill)
+	c.Stroke(r, rad, line, 1)
+}
+
+type btnKind int
+
+const (
+	btnPrimary btnKind = iota
+	btnLine
+	btnQuiet
+)
+
+func (a *App) btnW(c Canvas, icon, label string) int {
+	w := a.mw(c, label, a.fb(14)) + a.s(36)
+	if icon != "" {
+		w += a.s(24)
+	}
+	return w
+}
+
+func (a *App) button(c Canvas, r Rect, icon, label string, k btnKind, fn func()) {
+	hot := fn != nil && a.hover(r)
+	cut := a.s(8)
+	col := th.Text
+	switch k {
+	case btnPrimary:
+		c1, c2 := Color(0xFFFFC53D), th.Rose
+		if hot {
+			c1, c2 = Color(0xFFFFD36B), Color(0xFFFF5CB4)
+		}
+		c.GradPoly(chamfer(r, cut), c1, c2)
+		col = th.Ink
+	case btnLine:
+		if hot {
+			c.Poly(chamfer(r, cut), th.Cyan.A(0x1C))
+		}
+		c.Lines(chamfer(r, cut), map[bool]Color{false: th.Line2, true: th.Cyan.A(0xB0)}[hot], 1)
+	case btnQuiet:
+		if hot {
+			c.Fill(r, a.s(8), th.Night3.A(0x90))
+		}
+		col = th.Muted
+		if hot {
+			col = th.Text
+		}
+	}
+	tw := a.mw(c, label, a.fb(14))
+	x := r.X + (r.W-tw)/2
+	if icon != "" {
+		x = r.X + (r.W-tw-a.s(24))/2
+		c.Text(Rect{x, r.Y, a.s(18), r.H}, icon, a.fi(13), col, Left)
+		x += a.s(24)
+	}
+	c.Text(Rect{x, r.Y, tw + a.s(4), r.H}, label, a.fb(14), col, Left)
+	if fn != nil {
+		a.addHit(r, fn)
+	}
+}
+
+func (a *App) pill(c Canvas, x, y int, text string, col Color) int {
+	f := a.fb(12)
+	w := a.mw(c, text, f) + a.s(18)
+	r := Rect{x, y, w, a.s(24)}
+	c.Fill(r, a.s(12), col.A(0x24))
+	c.Stroke(r, a.s(12), col.A(0x50), 1)
+	c.Text(Rect{x + a.s(9), y, w, r.H}, text, f, col, Left)
+	return w
+}
+
+func levelColor(l int) Color {
+	switch l {
+	case 1:
+		return th.OK
+	case 2:
+		return th.Sun
+	case 3:
+		return th.Bad
+	}
+	return th.Cyan
+}
+
+/* ---------- l'afficheur 7 segments (le réveil du site) ---------- */
+
+var segDigits = [10]uint8{0x3F, 0x06, 0x5B, 0x4F, 0x66, 0x6D, 0x7D, 0x07, 0x7F, 0x6F}
+
+// segment : polygones des 7 segments d'un chiffre (a en haut, puis b, c… dans le sens horaire, g au milieu)
+func segPolys(x, y, w, h int) [7][]int {
+	t := max(2, w/5) // épaisseur
+	m := y + h/2
+	hs := func(x0, x1, yc int) []int { // horizontal, bouts en pointe
+		return []int{x0, yc, x0 + t/2, yc - t/2, x1 - t/2, yc - t/2, x1, yc, x1 - t/2, yc + t/2, x0 + t/2, yc + t/2}
+	}
+	vs := func(xc, y0, y1 int) []int {
+		return []int{xc, y0, xc + t/2, y0 + t/2, xc + t/2, y1 - t/2, xc, y1, xc - t/2, y1 - t/2, xc - t/2, y0 + t/2}
+	}
+	g := 1
+	return [7][]int{
+		hs(x+t/2+g, x+w-t/2-g, y+t/2),
+		vs(x+w-t/2, y+t/2+g, m-g),
+		vs(x+w-t/2, m+g, y+h-t/2-g),
+		hs(x+t/2+g, x+w-t/2-g, y+h-t/2),
+		vs(x+t/2, m+g, y+h-t/2-g),
+		vs(x+t/2, y+t/2+g, m-g),
+		hs(x+t/2+g, x+w-t/2-g, m),
+	}
+}
+
+func (a *App) seg(c Canvas, x, y, h int, text string, col Color, colon bool) int {
+	w := h * 52 / 100
+	gap := h * 22 / 100
+	for _, ch := range text {
+		if ch == ':' {
+			d := max(2, h/9)
+			if colon {
+				c.Fill(Rect{x + gap/2 - d/2, y + h*30/100 - d/2, d, d}, 0, col)
+				c.Fill(Rect{x + gap/2 - d/2, y + h*70/100 - d/2, d, d}, 0, col)
+			} else {
+				c.Fill(Rect{x + gap/2 - d/2, y + h*30/100 - d/2, d, d}, 0, col.A(0x26))
+				c.Fill(Rect{x + gap/2 - d/2, y + h*70/100 - d/2, d, d}, 0, col.A(0x26))
+			}
+			x += gap
+			continue
+		}
+		on := uint8(0)
+		if ch >= '0' && ch <= '9' {
+			on = segDigits[ch-'0']
+		}
+		ps := segPolys(x, y, w, h)
+		for i, p := range ps {
+			if on&(1<<i) != 0 {
+				c.Poly(p, col)
+			} else {
+				c.Poly(p, col.A(0x1A))
+			}
+		}
+		x += w + gap
+	}
+	return x
+}
+
+/* ---------- rendu ---------- */
+
+func (a *App) Render(c Canvas, w, h int) {
+	a.w, a.h = w, h
+	a.hits = a.hits[:0]
+	a.clip = Rect{}
+	a.background(c, w, h)
+	side := a.s(248)
+	a.sidebar(c, Rect{0, 0, side, h})
+	a.topbar(c, Rect{side, 0, w - side, a.s(72)})
+	area := Rect{side, a.s(72), w - side, h - a.s(72)}
+	a.content(c, area)
+	a.toast(c)
+}
+
+func (a *App) background(c Canvas, w, h int) {
+	c.Fill(Rect{0, 0, w, h}, 0, th.Bg)
+	// lueurs (cyan en haut à gauche, rose en haut à droite, violet en bas) : des disques très transparents
+	glow := func(cx, cy, r int, col Color) {
+		for i := 12; i >= 1; i-- {
+			c.Circle(cx, cy, r*i/12, col.A(3))
+		}
+	}
+	glow(a.s(320), -a.s(80), a.s(620), th.Cyan)
+	glow(w+a.s(40), a.s(40), a.s(560), th.Rose)
+	glow(w/2, h+a.s(160), a.s(640), th.Violet)
+	// grille de HUD qui s'efface vers le bas
+	g := a.s(56)
+	for y := a.s(72); y < h*2/3; y += g {
+		al := uint8(14 * (1 - float64(y)/float64(h*2/3)))
+		if al > 0 {
+			c.Fill(Rect{a.s(248), y, w - a.s(248), 1}, 0, Color(0xFF84AAFF).A(al))
+		}
+	}
+	for x := a.s(248) + g; x < w; x += g {
+		for y := a.s(72); y < h*2/3; y += g {
+			al := uint8(14 * (1 - float64(y)/float64(h*2/3)))
+			if al > 0 {
+				c.Fill(Rect{x, y, 1, g}, 0, Color(0xFF84AAFF).A(al))
+			}
+		}
+	}
+}
+
+var frDays = []string{"dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"}
+var frMonths = []string{"janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"}
+
+func frDate(t time.Time) string {
+	return frDays[t.Weekday()] + " " + itoa(t.Day()) + " " + frMonths[t.Month()-1]
+}
+
+func (a *App) sidebar(c Canvas, r Rect) {
+	c.Fill(r, 0, th.Night.A(0xF2))
+	c.Fill(Rect{r.X + r.W - 1, 0, 1, r.H}, 0, th.Line)
+	x := r.X + a.s(22)
+	y := a.s(22)
+	c.Logo(Rect{x, y, a.s(34), a.s(34)})
+	c.Text(Rect{x + a.s(44), y, a.s(160), a.s(34)}, "Wakey", a.fd(22), th.Text, Left)
+	y += a.s(58)
+
+	// le réveil : l'heure en 7 segments, couleur soleil
+	t := a.now()
+	hhmm := t.Format("15:04")
+	a.seg(c, x+a.s(2), y, a.s(38), hhmm, th.Sun, t.Second()%2 == 0)
+	y += a.s(48)
+	c.Text(Rect{x, y, r.W - a.s(44), a.s(20)}, capFirst(frDate(t)), a.f(13), th.Muted, Left)
+	y += a.s(40)
+
+	nav := []struct{ page, icon, label string }{
+		{"home", icHome, "Accueil"}, {"cours", icCours, "Cours"}, {"guides", icGame, "Guides de jeux"}, {"qcm", icQuiz, "QCM"}, {"favs", icStar, "Favoris"},
+	}
+	cur := a.section()
+	for _, n := range nav {
+		row := Rect{r.X + a.s(12), y, r.W - a.s(24), a.s(42)}
+		active := a.search == "" && cur == n.page
+		hot := a.hover(row)
+		if active {
+			c.Fill(row, a.s(10), th.Night3.A(0xB0))
+			c.GradPoly([]int{row.X, row.Y + a.s(10), row.X + a.s(3), row.Y + a.s(10), row.X + a.s(3), row.Y + row.H - a.s(10), row.X, row.Y + row.H - a.s(10)}, th.Sun, th.Rose)
+		} else if hot {
+			c.Fill(row, a.s(10), th.Night2)
+		}
+		col := th.Muted
+		if active || hot {
+			col = th.Text
+		}
+		ic := n.icon
+		if n.page == "favs" && len(a.prefs.Fav) > 0 {
+			ic = icStarOn
+		}
+		icol := col
+		if active {
+			icol = th.Sun
+		}
+		c.Text(Rect{row.X + a.s(16), row.Y, a.s(22), row.H}, ic, a.fi(15), icol, Left)
+		c.Text(Rect{row.X + a.s(48), row.Y, row.W - a.s(90), row.H}, n.label, a.fb(14.5), col, Left)
+		if n.page == "favs" && len(a.prefs.Fav) > 0 {
+			c.Text(Rect{row.X, row.Y, row.W - a.s(14), row.H}, itoa(len(a.prefs.Fav)), a.f(12.5), th.Faint, Right)
+		}
+		page := n.page
+		a.addHit(row, func() { a.Nav(page) })
+		y += a.s(46)
+	}
+
+	// en bas : mise à jour de l'appli, le site, l'état du contenu
+	by := r.H - a.s(22)
+	by -= a.s(36)
+	c.Text(Rect{x, by, r.W - a.s(44), a.s(18)}, a.status, a.f(12), th.Faint, Left)
+	c.Text(Rect{x, by + a.s(18), r.W - a.s(44), a.s(18)}, "Appli "+versionLabel(), a.f(12), th.Faint, Left)
+	by -= a.s(48)
+	site := Rect{r.X + a.s(12), by, r.W - a.s(24), a.s(40)}
+	hot := a.hover(site)
+	if hot {
+		c.Fill(site, a.s(10), th.Night2)
+	}
+	col := th.Muted
+	if hot {
+		col = th.Text
+	}
+	c.Text(Rect{site.X + a.s(16), site.Y, a.s(22), site.H}, icOpen, a.fi(14), col, Left)
+	c.Text(Rect{site.X + a.s(48), site.Y, site.W - a.s(56), site.H}, "wakey-bot.fr", a.fb(14), col, Left)
+	a.addHit(site, func() { a.host.OpenURL(siteURL) })
+	if a.update != nil {
+		by -= a.s(58)
+		br := Rect{r.X + a.s(18), by, r.W - a.s(36), a.s(44)}
+		label := "Installer la mise à jour"
+		var fn func()
+		if a.updating {
+			label = "Téléchargement…"
+		} else {
+			fn = a.installUpdate
+		}
+		a.button(c, br, icUpdate, label, btnPrimary, fn)
+		c.Text(Rect{br.X, by - a.s(24), br.W, a.s(20)}, "Nouvelle version disponible", a.f(12.5), th.Sun, Left)
+	}
+}
+
+func capFirst(s string) string {
+	for i, r := range s {
+		return strings.ToUpper(string(r)) + s[i+len(string(r)):]
+	}
+	return s
+}
+
+// section : la rubrique de la barre latérale qui contient la page actuelle
+func (a *App) section() string {
+	if len(a.stack) > 1 {
+		switch a.stack[1].page {
+		case "cours", "subject", "topic":
+			return "cours"
+		case "guides", "guide", "game", "mode", "map":
+			return "guides"
+		case "qcm", "quiz":
+			return "qcm"
+		case "favs":
+			return "favs"
+		}
+	}
+	return "home"
+}
+
+func (a *App) topbar(c Canvas, r Rect) {
+	y := r.Y + a.s(18)
+	x := r.X + a.s(28)
+	if len(a.stack) > 1 || a.search != "" {
+		b := Rect{x, y, a.s(36), a.s(36)}
+		hot := a.hover(b)
+		c.Lines(chamfer(b, a.s(7)), map[bool]Color{false: th.Line2, true: th.Cyan.A(0xB0)}[hot], 1)
+		c.Text(b, icBack, a.fi(13), map[bool]Color{false: th.Muted, true: th.Text}[hot], Center)
+		a.addHit(b, func() { a.Back() })
+		x += a.s(50)
+	}
+	// fil d'Ariane
+	sw := min(a.s(360), r.W/2-a.s(20))
+	crumbs := a.crumbs()
+	if a.search != "" {
+		crumbs = []string{"Recherche"}
+	}
+	cx := x
+	maxX := r.X + r.W - sw - a.s(48)
+	for i, s := range crumbs {
+		f, col := a.f(13.5), th.Faint
+		if i == len(crumbs)-1 {
+			f, col = a.fb(13.5), th.Text
+		}
+		tw := min(a.mw(c, s, f), max(0, maxX-cx))
+		if tw <= 0 {
+			break
+		}
+		c.Text(Rect{cx, y, tw + a.s(2), a.s(36)}, s, f, col, Left)
+		cx += tw
+		if i < len(crumbs)-1 {
+			c.Text(Rect{cx + a.s(6), y, a.s(16), a.s(36)}, icNext, a.fi(9), th.Faint, Left)
+			cx += a.s(24)
+		}
+	}
+	// recherche
+	sr := Rect{r.X + r.W - sw - a.s(28), y, sw, a.s(38)}
+	hot := a.hover(sr)
+	c.Fill(sr, a.s(19), th.Night.A(0xF0))
+	bc := th.Line
+	if a.searchFocus {
+		bc = th.Cyan.A(0xC0)
+	} else if hot {
+		bc = th.Line2
+	}
+	c.Stroke(sr, a.s(19), bc, 1)
+	c.Text(Rect{sr.X + a.s(15), sr.Y, a.s(20), sr.H}, icSearch, a.fi(13), th.Faint, Left)
+	tx := sr.X + a.s(42)
+	tw := sr.W - a.s(42) - a.s(56)
+	if a.search == "" {
+		c.Text(Rect{tx, sr.Y, tw - a.s(14), sr.H}, "Rechercher une fiche, un jeu…", a.f(13.5), th.Faint, Left)
+	} else {
+		s := trimFront(a.search, func(x string) bool { return a.mw(c, x, a.f(13.5)) <= tw })
+		c.Text(Rect{tx, sr.Y, tw + a.s(4), sr.H}, s, a.f(13.5), th.Text, Left)
+		if a.searchFocus && a.caretOn {
+			cxp := tx + a.mw(c, s, a.f(13.5)) + 1
+			c.Fill(Rect{cxp, sr.Y + a.s(10), max(1, a.s(1)), sr.H - a.s(20)}, 0, th.Cyan)
+		}
+	}
+	if a.search != "" {
+		xr := Rect{sr.X + sr.W - a.s(40), sr.Y + a.s(5), a.s(28), a.s(28)}
+		if a.hover(xr) {
+			c.Fill(xr, a.s(14), th.Night3)
+		}
+		c.Text(xr, icClose, a.fi(10), th.Muted, Center)
+		a.addHit(xr, func() { a.search = ""; a.searchFocus = false; a.host.Invalidate() })
+	} else if !a.searchFocus {
+		k := Rect{sr.X + sr.W - a.s(58), sr.Y + a.s(9), a.s(46), sr.H - a.s(18)}
+		c.Stroke(k, a.s(5), th.Line, 1)
+		c.Text(k, "Ctrl F", a.f(11), th.Faint, Center)
+	} else if a.searchFocus && a.caretOn {
+		c.Fill(Rect{tx, sr.Y + a.s(10), max(1, a.s(1)), sr.H - a.s(20)}, 0, th.Cyan)
+	}
+	a.hits = append(a.hits, hit{sr, func() { a.searchFocus = true; a.caretOn = true; a.host.Invalidate() }})
+	c.Fill(Rect{r.X, r.Y + r.H - 1, r.W, 1}, 0, th.Line)
+}
+
+func trimFront(s string, ok func(string) bool) string {
+	for len(s) > 0 && !ok(s) {
+		_, n := firstRune(s)
+		s = s[n:]
+	}
+	return s
+}
+func firstRune(s string) (rune, int) {
+	for i, r := range s {
+		if i == 0 {
+			return r, len(string(r))
+		}
+	}
+	return 0, 1
+}
+func lastRune(s string) (rune, int) {
+	for i := len(s) - 1; i >= 0; i-- {
+		if s[i]&0xC0 != 0x80 {
+			return []rune(s[i:])[0], len(s) - i
+		}
+	}
+	return 0, 1
+}
+
+func (a *App) content(c Canvas, area Rect) {
+	r := a.top()
+	pad := a.s(44)
+	cw := min(area.W-2*pad, a.s(920))
+	d := &Doc{a: a, c: c, X: area.X + pad, W: cw, top: area.Y, bottom: area.Y + area.H}
+	d.Y = area.Y + a.s(34) - int(math.Round(r.scroll))
+	y0 := d.Y
+	c.Clip(area)
+	a.clip = area
+	if a.search != "" {
+		a.pageSearch(d)
+	} else {
+		a.page(d, r)
+	}
+	a.clip = Rect{}
+	c.Unclip()
+	total := d.Y - y0 + a.s(60)
+	a.viewH = area.H
+	a.maxScroll = math.Max(0, float64(total-area.H))
+	if a.target > a.maxScroll {
+		a.target = a.maxScroll
+	}
+	if r.scroll > a.maxScroll { // fenêtre agrandie, bloc replié : on remonte (et on redessine)
+		r.scroll = a.maxScroll
+		a.host.Invalidate()
+	}
+	// barre de défilement
+	if a.maxScroll > 0 {
+		th0 := max(a.s(40), area.H*area.H/total)
+		ty := area.Y + int(float64(area.H-th0)*r.scroll/a.maxScroll)
+		c.Fill(Rect{area.X + area.W - a.s(8), ty + a.s(4), a.s(4), th0 - a.s(8)}, a.s(2), th.Line2)
+	}
+}
+
+func (a *App) toast(c Canvas) {
+	if a.toastText == "" || a.now().After(a.toastUntil) {
+		return
+	}
+	f := a.fb(13.5)
+	w := a.mw(c, a.toastText, f) + a.s(48)
+	r := Rect{a.s(248) + (a.w-a.s(248)-w)/2, a.h - a.s(76), w, a.s(44)}
+	c.Fill(r, a.s(10), th.Night3)
+	col := th.Cyan
+	if a.toastBad {
+		col = th.Bad
+	}
+	c.Stroke(r, a.s(10), col.A(0x90), 1)
+	c.Text(Rect{r.X + a.s(24), r.Y, w, r.H}, a.toastText, f, th.Text, Left)
+}
+
+/* ---------- événements ---------- */
+
+func (a *App) Move(x, y int) { a.mx, a.my = x, y }
+
+// HotRect : la zone cliquable sous la souris (la fenêtre ne redessine que si elle change)
+func (a *App) HotRect() Rect {
+	for i := len(a.hits) - 1; i >= 0; i-- {
+		if a.hits[i].r.In(a.mx, a.my) {
+			return a.hits[i].r
+		}
+	}
+	return Rect{}
+}
+
+func (a *App) Click(x, y int) {
+	a.mx, a.my = x, y
+	focus := a.searchFocus
+	for i := len(a.hits) - 1; i >= 0; i-- {
+		if a.hits[i].r.In(x, y) {
+			a.searchFocus = false
+			a.hits[i].fn()
+			a.host.Invalidate()
+			return
+		}
+	}
+	if focus {
+		a.searchFocus = false
+		a.host.Invalidate()
+	}
+}
+
+func (a *App) scrollBy(dy float64) {
+	a.target = math.Max(0, math.Min(a.maxScroll, a.target+dy))
+	a.host.Animate()
+}
+
+func (a *App) Wheel(delta int) { a.scrollBy(-float64(delta) / 120 * float64(a.s(110))) }
+
+// Step : une image de l'animation du défilement ; faux quand c'est fini
+func (a *App) Step() bool {
+	r := a.top()
+	d := a.target - r.scroll
+	if math.Abs(d) < 0.6 {
+		r.scroll = a.target
+		a.host.Invalidate()
+		return false
+	}
+	r.scroll += d * 0.3
+	a.host.Invalidate()
+	return true
+}
+
+func (a *App) Blink() bool {
+	if !a.searchFocus {
+		return false
+	}
+	a.caretOn = !a.caretOn
+	a.host.Invalidate()
+	return true
+}
+
+func (a *App) Char(r rune) {
+	if r < 32 || r == 127 {
+		return
+	}
+	if !a.searchFocus {
+		if a.top().page == "quiz" && a.quizKey(r) {
+			return
+		}
+		if r == ' ' {
+			a.scrollBy(float64(a.viewH) * 0.85)
+			return
+		}
+		a.searchFocus = true
+	}
+	if len(a.search) < 120 {
+		a.search += string(r)
+	}
+	a.target = 0
+	a.top().scroll = 0
+	a.caretOn = true
+	a.host.Invalidate()
+}
+
+const (
+	kBack = iota
+	kEnter
+	kEscape
+	kUp
+	kDown
+	kPageUp
+	kPageDown
+	kHome
+	kEnd
+	kFind
+	kPaste
+	kDeleteWord
+	kAltLeft
+)
+
+func (a *App) Key(k int) bool {
+	switch k {
+	case kFind:
+		a.searchFocus, a.caretOn = true, true
+	case kPaste:
+		if !a.searchFocus {
+			return false
+		}
+		s := strings.Join(strings.Fields(a.host.Paste()), " ")
+		if len(a.search)+len(s) <= 120 {
+			a.search += s
+		}
+	case kBack:
+		if a.searchFocus {
+			if a.search != "" {
+				_, n := lastRune(a.search)
+				a.search = a.search[:len(a.search)-n]
+			}
+		} else {
+			return a.Back()
+		}
+	case kDeleteWord:
+		if !a.searchFocus {
+			return false
+		}
+		s := strings.TrimRight(a.search, " ")
+		if i := strings.LastIndexByte(s, ' '); i >= 0 {
+			a.search = s[:i+1]
+		} else {
+			a.search = ""
+		}
+	case kAltLeft:
+		return a.Back()
+	case kEscape:
+		if a.searchFocus || a.search != "" {
+			a.search, a.searchFocus = "", false
+		} else {
+			return a.Back()
+		}
+	case kEnter:
+		if a.top().page == "quiz" && !a.searchFocus {
+			a.quizNext()
+			return true
+		}
+		a.searchFocus = false
+	case kUp:
+		a.scrollBy(-float64(a.s(60)))
+	case kDown:
+		a.scrollBy(float64(a.s(60)))
+	case kPageUp:
+		a.scrollBy(-float64(a.viewH) * 0.85)
+	case kPageDown:
+		a.scrollBy(float64(a.viewH) * 0.85)
+	case kHome:
+		if a.searchFocus {
+			return false
+		}
+		a.scrollBy(-a.target)
+	case kEnd:
+		if a.searchFocus {
+			return false
+		}
+		a.scrollBy(a.maxScroll)
+	default:
+		return false
+	}
+	a.host.Invalidate()
+	return true
+}
+
+func itoa(n int) string {
+	if n == 0 {
+		return "0"
+	}
+	neg := n < 0
+	if neg {
+		n = -n
+	}
+	var b [20]byte
+	i := len(b)
+	for n > 0 {
+		i--
+		b[i] = byte('0' + n%10)
+		n /= 10
+	}
+	if neg {
+		i--
+		b[i] = '-'
+	}
+	return string(b[i:])
+}
+
+// nombre avec espace des milliers (« 1 234 »)
+func num(n int) string {
+	s := itoa(n)
+	if len(s) <= 3 {
+		return s
+	}
+	var out []byte
+	for i := range s {
+		if i > 0 && (len(s)-i)%3 == 0 {
+			out = append(out, " "...)
+		}
+		out = append(out, s[i])
+	}
+	return string(out)
+}
+
+func plural(n int, one, many string) string {
+	if n > 1 {
+		return num(n) + " " + many
+	}
+	return num(n) + " " + one
+}
