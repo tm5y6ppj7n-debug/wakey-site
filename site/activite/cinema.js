@@ -34,10 +34,9 @@
     if (m.t === "full") { closedByUs = true; return closed("La salle est pleine."); }
     if (m.t !== "state") return;
     offset = m.now - Date.now();
-    const srcChanged = !st || (st.video && st.video.src) !== (m.video && m.video.src);
-    const listChanged = !st || JSON.stringify(st.files || null) !== JSON.stringify(m.files || null) || st.pilot !== m.pilot;
+    const srcChanged = !st || (st.video && st.video.src) !== (m.video && m.video.src) || st.pilot !== m.pilot;
     st = m;
-    if (srcChanged || listChanged || !video) render(); else { renderInfo(); }
+    if (srcChanged || !document.getElementById("cine-root")) render(); else { renderPanel(); renderInfo(); }
     sync();
   }
   const target = () => (st ? st.pos + (st.playing ? (Date.now() + offset - st.now) / 1000 : 0) : 0);
@@ -57,15 +56,16 @@
 
   function render() {
     const v = st.video;
-    ui.innerHTML = `<div class="screen cine ${st.pilot ? "pilot" : ""}">
+    ui.innerHTML = `<div class="screen cine ${st.pilot ? "pilot" : ""}" id="cine-root">
       <header class="qz-head"><button class="back" data-act="menu" aria-label="Retour au menu">←</button><h1>🎬 Cinéma</h1><span class="cine-who" id="who"></span></header>
+      <div id="party"></div>
       <div class="cine-body">
         <div class="cine-stage">
           ${v ? `<video id="vid" playsinline preload="auto" src="${esc(W.API + "/" + v.src)}">${v.subs ? `<track kind="subtitles" srclang="fr" label="Français" src="${esc(W.API + "/" + v.subs)}" default>` : ""}</video>
             <button class="go unmute" id="unmute" hidden>🔊 Activer le son</button>`
-          : `<div class="cine-empty"><p>${st.pilot ? "Choisis une vidéo dans la liste pour lancer la séance." : "L'organisateur choisit une vidéo…"}</p></div>`}
+          : `<div class="cine-empty"><p>${st.pilot ? "Choisis une vidéo dans la liste, ou colle un lien YouTube." : "L'organisateur choisit une vidéo…"}</p><p class="muted" id="dlv"></p></div>`}
         </div>
-        ${st.pilot ? pilotPanel() : ""}
+        ${st.pilot ? `<aside class="cine-list" id="panel"></aside>` : ""}
       </div>
       ${v ? `<div class="cine-ctrl">
         ${st.pilot ? `<button class="go sm" id="pp">${st.playing ? "⏸ Pause" : "▶ Lecture"}</button><button class="ghost sm" data-skip="-10">−10 s</button><button class="ghost sm" data-skip="30">+30 s</button>` : `<span class="muted">Lecture pilotée par l'organisateur</span>`}
@@ -93,21 +93,44 @@
         seek.onchange = () => { pending = false; if (Number.isFinite(video.duration)) send({ t: "seek", pos: video.duration * seek.value / 1000 }); };
       }
     }
-    if (st.pilot) {
-      ui.querySelectorAll("[data-file]").forEach(b => b.onclick = () => send({ t: "load", file: b.dataset.file }));
-      const ej = ui.querySelector('[data-act="eject"]'); if (ej) ej.onclick = () => send({ t: "eject" });
-    }
+    renderPanel();
     renderInfo();
+  }
+  /* le panneau du pilote et la bannière « soirée Netflix / Prime » : mis à jour sans toucher à la vidéo en cours */
+  function renderPanel() {
+    const party = document.getElementById("party");
+    if (party) {
+      party.innerHTML = st.link ? `<div class="cine-party"><span>🍿 Soirée streaming : ouvre le lien partagé par l'organisateur (Teleparty, avec ton propre abonnement).</span><button class="go sm" id="openparty">Ouvrir</button></div>` : "";
+      const b = document.getElementById("openparty"); if (b) b.onclick = () => W.openLink(st.link);
+    }
+    const dlv = document.getElementById("dlv"); if (dlv) dlv.textContent = st.dl ? `Récupération de la vidéo YouTube… ${st.dl.pct} %` : "";
+    const panel = document.getElementById("panel");
+    if (!panel || !st.pilot) return;
+    const keep = document.activeElement && panel.contains(document.activeElement) && document.activeElement.tagName === "INPUT";
+    if (keep) { const n = panel.querySelector(".cine-dl"); if (n) n.textContent = st.dl ? `Récupération… ${st.dl.pct} %` : ""; return; }
+    panel.innerHTML = pilotPanel();
+    panel.querySelectorAll("[data-file]").forEach(b => b.onclick = () => send({ t: "load", file: b.dataset.file }));
+    const ej = panel.querySelector('[data-act="eject"]'); if (ej) ej.onclick = () => send({ t: "eject" });
+    const yf = panel.querySelector("#ytform"); if (yf) yf.onsubmit = e => { e.preventDefault(); const v = yf.querySelector("input").value.trim(); if (v) { send({ t: "youtube", url: v }); yf.querySelector("input").value = ""; yf.querySelector("input").blur(); } };
+    const lf = panel.querySelector("#linkform"); if (lf) lf.onsubmit = e => { e.preventDefault(); send({ t: "link", url: lf.querySelector("input").value.trim() }); lf.querySelector("input").blur(); };
+    const lc = panel.querySelector('[data-act="unlink"]'); if (lc) lc.onclick = () => send({ t: "link", url: null });
   }
   function pilotPanel() {
     const files = st.files || [];
-    return `<aside class="cine-list">
+    return `
+      <h2>YouTube</h2>
+      ${st.youtube ? `<form id="ytform" class="cine-form"><input type="url" placeholder="Colle un lien YouTube" aria-label="Lien YouTube" autocomplete="off"><button class="go sm" ${st.dl ? "disabled" : ""}>Charger</button></form>
+        <p class="cine-dl muted">${st.dl ? `Récupération… ${st.dl.pct} %` : "La vidéo est récupérée par le serveur, puis lancée pour tout le salon."}</p>`
+        : `<p class="muted">YouTube n'est pas encore activé : il faut installer yt-dlp sur le serveur.</p>`}
+      ${st.notice ? `<p class="cine-notice">${esc(st.notice)}</p>` : ""}
       <h2>Tes vidéos</h2>
       ${files.length ? `<ul>${files.map(f => `<li><button data-file="${esc(f.name)}" class="${st.video && st.video.title === f.title ? "on" : ""}"><b>${esc(f.title)}</b><span>${size(f.size)}${f.subs ? " · sous-titres" : ""}</span></button></li>`).join("")}</ul>`
         : `<p class="muted">Aucune vidéo pour l'instant. Dépose des fichiers .mp4 ou .webm dans le dossier <code>data/cinema</code> du bot (et un .vtt du même nom pour les sous-titres).</p>`}
       ${st.video ? `<button class="ghost sm" data-act="eject">Arrêter la vidéo</button>` : ""}
-      <details class="cine-note"><summary>Et Netflix, Prime Video ?</summary><p>Ils ne peuvent pas s'afficher dans une Activité Discord : leurs pages refusent d'être intégrées dans une autre application et leurs vidéos sont protégées contre la copie (DRM). Pour eux, utilise le partage d'écran de Discord, ou leur fonction officielle de visionnage à plusieurs quand elle existe.</p></details>
-    </aside>`;
+      <h2>Netflix, Prime Video, Disney+</h2>
+      <p class="muted">Leurs vidéos sont protégées : impossible de les afficher ici ou de les récupérer. Lance une soirée <b>Teleparty</b> (extension gratuite pour Chrome ou Edge, chacun avec son abonnement), puis partage son lien : un bouton l'ouvre chez tout le salon.</p>
+      <form id="linkform" class="cine-form"><input type="url" placeholder="Lien Teleparty" aria-label="Lien Teleparty" autocomplete="off" value="${esc(st.link || "")}"><button class="go sm">Partager</button></form>
+      ${st.link ? `<button class="ghost sm" data-act="unlink">Retirer le lien</button>` : ""}`;
   }
   function renderInfo() {
     const who = document.getElementById("who");
