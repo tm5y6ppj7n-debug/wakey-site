@@ -38,9 +38,9 @@ jobs:
         run: |
           # accepte aussi la sortie de « certutil -encode » (lignes « -----BEGIN/END … ----- ») et les retours à la ligne
           printf '%s' "$KS_B64" | sed 's/-----[A-Z ]*-----//g' | tr -d ' \r\n\t' | base64 -d > "$RUNNER_TEMP/upload.jks" \
-            || { echo "::error::ANDROID_KEYSTORE_B64 n'est pas du base64 valide"; exit 1; }
+            || { echo "::warning::ANDROID_KEYSTORE_B64 n'est pas du base64 valide : APK de test pour cette version"; exit 0; }
           keytool -list -keystore "$RUNNER_TEMP/upload.jks" -storepass "$KS_PASS" >/dev/null \
-            || { echo "::error::keystore illisible : vérifie ANDROID_KEYSTORE_B64 et ANDROID_KEYSTORE_PASSWORD"; exit 1; }
+            || { echo "::warning::keystore illisible (ANDROID_KEYSTORE_B64 ou ANDROID_KEYSTORE_PASSWORD) : APK de test pour cette version"; exit 0; }
           echo "WAKEY_KEYSTORE=$RUNNER_TEMP/upload.jks" >> "$GITHUB_ENV"
       - name: Appli Android
         env:
@@ -49,7 +49,7 @@ jobs:
           WAKEY_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           WAKEY_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           WAKEY_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-        run: gradle -p android --no-daemon assembleDebug $( [ -n "$KS_B64" ] && echo assembleRelease )
+        run: gradle -p android --no-daemon assembleDebug $( [ -n "${WAKEY_KEYSTORE:-}" ] && echo assembleRelease )
       - name: Publier la release
         env:
           GH_TOKEN: ${{ github.token }}
