@@ -31,6 +31,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
@@ -63,15 +68,31 @@ private fun groupOf(s: Subject) = if (s.group == "lycee" && s.sub == "spe") "spe
 /* ---------- Accueil : les matières ---------- */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun HomeScreen(c: Content, nav: Nav) {
+fun HomeScreen(c: Content, nav: Nav, news: News? = null, open: (String) -> Unit = {}) {
     Page(null, nav) {
-        item {
-            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = 8.dp)) {
-                Image(painterResource(R.mipmap.ic_launcher_fg), contentDescription = null, modifier = Modifier.size(56.dp).background(W.night, RoundedCornerShape(14.dp)))
-                Column(Modifier.padding(start = 12.dp)) {
-                    Text("Wakey", style = W.h1)
-                    Text("${c.topics.size} fiches de cours, des QCM et des guides de jeux", style = W.small)
+        item { Hero(c) }
+        if (news != null) {
+            item { SectionTitle("Wakey en direct") }
+            item {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        StatTile(fmt(news.discordMembers), "Membres sur le Discord", if (news.discordOnline > 0) "${fmt(news.discordOnline)} en ligne" else "Le serveur de Wakey", Color(0xFF8C9BFF), Modifier.weight(1f)) { open(news.invite) }
+                        StatTile(fmt(news.servers), "Serveurs avec Wakey", "Ajoute-le au tien", W.sun, Modifier.weight(1f)) { if (news.add.isNotEmpty()) open(news.add) }
+                    }
+                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        StatTile(fmt(news.users), "Membres touchés", "Sur tous ces serveurs", W.rose, Modifier.weight(1f), null)
+                        StatTile(fmt(news.commands), "Commandes", "Cours, jeux, musique…", W.cyan, Modifier.weight(1f), null)
+                    }
+                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        GradientButton("Rejoindre le Discord", Modifier.weight(1f)) { open(news.invite) }
+                        OutlineButton("Tableau de bord", Modifier.weight(1f)) { open(news.dashboard) }
+                    }
                 }
+            }
+            if (news.items.isNotEmpty()) {
+                item { SectionTitle("Les nouveautés") }
+                val marks = listOf(W.sun, W.rose, W.cyan, W.violet, W.ok)
+                news.items.take(5).forEachIndexed { i, n -> item { NewsCard(n, marks[i % marks.size]) { open(n.url ?: news.invite) } } }
             }
         }
         for ((g, label) in GROUPS) {
@@ -84,6 +105,74 @@ fun HomeScreen(c: Content, nav: Nav) {
                     if (list.size % 2 == 1) Spacer(Modifier.weight(1f))
                 }
             }
+        }
+    }
+}
+
+private fun fmt(n: Int): String = java.text.NumberFormat.getIntegerInstance(java.util.Locale.FRANCE).format(n).replace('\u202F', ' ').replace('\u00A0', ' ')
+
+/* l'en-tête de l'accueil : lever de soleil sur la nuit, comme le site */
+@Composable
+private fun Hero(c: Content) {
+    val shape = RoundedCornerShape(22.dp)
+    Box(
+        Modifier.fillMaxWidth().clip(shape)
+            .background(Brush.linearGradient(listOf(Color(0xFF1B1F5E), Color(0xFF0F1435), Color(0xFF3A1240))))
+            .border(1.dp, W.cyan.copy(alpha = 0.35f), shape),
+    ) {
+        Box(Modifier.size(180.dp).align(Alignment.TopEnd).offset(x = 60.dp, y = (-60).dp).background(Brush.radialGradient(listOf(W.rose.copy(alpha = 0.45f), Color.Transparent)), CircleShape))
+        Box(Modifier.size(160.dp).align(Alignment.BottomStart).offset(x = (-50).dp, y = 60.dp).background(Brush.radialGradient(listOf(W.cyan.copy(alpha = 0.30f), Color.Transparent)), CircleShape))
+        Column(Modifier.padding(20.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Image(painterResource(R.mipmap.ic_launcher_fg), contentDescription = null, modifier = Modifier.size(54.dp).background(W.bg.copy(alpha = 0.6f), RoundedCornerShape(16.dp)))
+                Column(Modifier.padding(start = 12.dp)) {
+                    Text("Wakey", style = W.h1.copy(fontSize = 30.sp, brush = Brush.horizontalGradient(listOf(Color(0xFFFFC53D), Color(0xFFFF8A3D), W.rose))))
+                    Text("Réviser, jouer, gérer ton serveur", style = W.small.copy(color = W.text.copy(alpha = 0.8f)))
+                }
+            }
+            Text("${c.topics.size} fiches de cours, des QCM et des guides de jeux, même sans connexion.", style = W.body.copy(color = W.muted), modifier = Modifier.padding(top = 14.dp))
+            Box(Modifier.padding(top = 14.dp).fillMaxWidth().height(3.dp).background(Brush.horizontalGradient(listOf(Color(0xFFFFC53D), W.rose, Color.Transparent)), RoundedCornerShape(2.dp)))
+        }
+    }
+}
+
+@Composable
+private fun StatTile(value: String, label: String, sub: String, col: Color, modifier: Modifier, onClick: (() -> Unit)?) {
+    val shape = RoundedCornerShape(18.dp)
+    var m = modifier.clip(shape).background(Brush.verticalGradient(listOf(col.copy(alpha = 0.16f), W.night)), shape).border(1.dp, col.copy(alpha = 0.35f), shape)
+    if (onClick != null) m = m.clickable { onClick() }
+    Column(m.padding(14.dp)) {
+        Text(value, style = W.h1.copy(fontSize = 28.sp, color = col))
+        Text(label, style = W.h3.copy(fontSize = 14.sp), modifier = Modifier.padding(top = 2.dp), maxLines = 1)
+        Text(sub, style = W.small.copy(fontSize = 12.sp), maxLines = 1)
+    }
+}
+
+@Composable
+private fun GradientButton(text: String, modifier: Modifier, onClick: () -> Unit) {
+    val shape = RoundedCornerShape(14.dp)
+    Box(modifier.clip(shape).background(Brush.horizontalGradient(listOf(Color(0xFFFFC53D), Color(0xFFFF8A3D), W.rose)), shape).clickable { onClick() }.padding(vertical = 13.dp), contentAlignment = Alignment.Center) {
+        Text(text, style = W.h3.copy(color = Color(0xFF16080F), fontSize = 15.sp))
+    }
+}
+
+@Composable
+private fun OutlineButton(text: String, modifier: Modifier, onClick: () -> Unit) {
+    val shape = RoundedCornerShape(14.dp)
+    Box(modifier.clip(shape).background(W.night, shape).border(1.dp, W.cyan.copy(alpha = 0.5f), shape).clickable { onClick() }.padding(vertical = 13.dp), contentAlignment = Alignment.Center) {
+        Text(text, style = W.h3.copy(fontSize = 15.sp))
+    }
+}
+
+@Composable
+private fun NewsCard(n: NewsItem, col: Color, onClick: () -> Unit) {
+    val shape = RoundedCornerShape(16.dp)
+    Row(Modifier.fillMaxWidth().clip(shape).background(W.night, shape).border(1.dp, W.line, shape).clickable { onClick() }.padding(14.dp)) {
+        Box(Modifier.width(4.dp).height(64.dp).background(col, RoundedCornerShape(2.dp)))
+        Column(Modifier.padding(start = 12.dp)) {
+            Text(n.title, style = W.h3, maxLines = 2)
+            if (n.text.isNotBlank()) Text(n.text, style = W.small, maxLines = 4, modifier = Modifier.padding(top = 4.dp))
+            if (n.date > 0) Text(java.text.SimpleDateFormat("d MMMM yyyy", java.util.Locale.FRANCE).format(java.util.Date(n.date)), style = W.small.copy(color = col, fontSize = 12.sp), modifier = Modifier.padding(top = 6.dp))
         }
     }
 }

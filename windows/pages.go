@@ -204,6 +204,7 @@ func (a *App) pageHome(d *Doc) {
 		a.hud(cc, r, th.Cyan.A(0xCC))
 	}
 	inner()
+	a.homeNews(d)
 
 	if t := a.dayTopic(); t != nil {
 		d.H2("La fiche du jour")
@@ -222,6 +223,51 @@ func (a *App) pageHome(d *Doc) {
 		chips = append(chips, Chip{Label: string(g.Name), Col: guideColor(g), Fn: func() { a.Go(route{page: "guide", a: key}) }})
 	}
 	d.Chips(chips)
+}
+
+// L'accueil, en direct : le serveur Discord de Wakey, ses chiffres et les dernières nouveautés (store.go : RefreshNews)
+func (a *App) homeNews(d *Doc) {
+	n := a.news
+	if n == nil {
+		return
+	}
+	invite := firstNonEmpty(n.Links.Support, n.Discord.Invite)
+	d.H2("Wakey en direct")
+	online := ""
+	if n.Discord.Online > 0 {
+		online = num(n.Discord.Online) + " en ligne en ce moment"
+	}
+	stats := []Stat{
+		{Value: num(n.Discord.Members), Label: "Membres sur le Discord", Sub: firstNonEmpty(online, "Le serveur de Wakey"), Col: 0xFF8C9BFF, Fn: func() { a.host.OpenURL(invite) }},
+		{Value: num(n.Bot.Servers), Label: "Serveurs avec Wakey", Sub: "Ajoute-le au tien", Col: th.Sun, Fn: func() { a.host.OpenURL(n.Links.Add) }},
+		{Value: num(n.Bot.Users), Label: "Membres touchés", Sub: "Sur tous ces serveurs", Col: th.Rose},
+		{Value: num(n.Bot.Commands), Label: "Commandes", Sub: "Cours, jeux, musique…", Col: th.Cyan, Fn: func() { a.host.OpenURL(siteURL + "#commands") }},
+	}
+	if n.Discord.Members == 0 {
+		stats = stats[1:]
+	}
+	d.Stats(stats, 4)
+	d.Buttons(
+		btnItem{icOpen, "Rejoindre le Discord", btnPrimary, func() { a.host.OpenURL(invite) }},
+		btnItem{icOpen, "Tableau de bord", btnLine, func() { a.host.OpenURL(firstNonEmpty(n.Links.Dashboard, "https://dashboard.wakey-bot.fr")) }},
+	)
+	if len(n.Items) == 0 {
+		return
+	}
+	d.H2("Les nouveautés")
+	marks := []Color{th.Sun, th.Rose, th.Cyan, th.Violet, th.OK}
+	for i, it := range n.Items {
+		if i >= 4 {
+			break
+		}
+		meta := ""
+		if it.Date > 0 {
+			t := time.UnixMilli(it.Date).Local()
+			meta = itoa(t.Day()) + " " + frMonths[t.Month()-1] + " " + itoa(t.Year())
+		}
+		link := firstNonEmpty(it.URL, invite)
+		d.Row(Row{Title: noIcon(it.Title), Sub: it.Text, Lines: 3, Mark: marks[i%len(marks)], Meta: meta}, func() { a.host.OpenURL(link) })
+	}
 }
 
 /* ---------- cours ---------- */

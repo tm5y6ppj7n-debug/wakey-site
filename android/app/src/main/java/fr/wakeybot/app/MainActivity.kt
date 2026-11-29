@@ -42,6 +42,7 @@ import coil3.compose.setSingletonImageLoaderFactory
 import coil3.request.crossfade
 import coil3.svg.SvgDecoder
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 
 // Les écrans de l'app (comme les pages du site)
@@ -86,12 +87,20 @@ class MainActivity : ComponentActivity() {
 fun App() {
     val ctx = LocalContext.current
     var content by remember { mutableStateOf<Content?>(null) }
+    var news by remember { mutableStateOf<News?>(null) }
     val prefs = remember { Prefs(ctx) }
     val nav = remember { Nav() }
     LaunchedEffect(Unit) {
         val c = withContext(Dispatchers.IO) { Repo.load(ctx) }
         content = c
         withContext(Dispatchers.IO) { Repo.update(ctx, c.hash) }?.let { content = it } // nouvelles fiches : en arrière-plan
+    }
+    LaunchedEffect(Unit) {                                // actualités : celles gardées, puis les fraîches toutes les 10 min
+        news = withContext(Dispatchers.IO) { NewsRepo.cached(ctx) }
+        while (true) {
+            withContext(Dispatchers.IO) { NewsRepo.fetch(ctx) }?.let { news = it }
+            delay(10 * 60 * 1000L)
+        }
     }
     BackHandler(enabled = nav.stack.size > 1) { nav.back() }
     val c = content
@@ -118,16 +127,16 @@ fun App() {
                 CircularProgressIndicator(Modifier.align(Alignment.Center), color = W.sun)
             } else {
                 val open: (String) -> Unit = { url -> runCatching { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) } }
-                Screens(c, nav, prefs, open)
+                Screens(c, nav, prefs, open, news)
             }
         }
     }
 }
 
 @Composable
-fun Screens(c: Content, nav: Nav, prefs: Prefs, open: (String) -> Unit) {
+fun Screens(c: Content, nav: Nav, prefs: Prefs, open: (String) -> Unit, news: News? = null) {
     when (val s = nav.top) {
-        Screen.Home -> HomeScreen(c, nav)
+        Screen.Home -> HomeScreen(c, nav, news, open)
         Screen.Guides -> GuidesScreen(c, nav)
         Screen.Qcm -> QcmHome(c, nav, prefs)
         Screen.Favorites -> FavoritesScreen(c, nav, prefs)

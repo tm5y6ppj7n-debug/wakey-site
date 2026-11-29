@@ -106,6 +106,7 @@ const (
 	tCaret  = 2
 	_       = 3 // ancien minuteur d'animation (remplacé par WM_FRAME)
 	tUpdate = 4
+	tNews   = 5
 )
 
 type WNDCLASSEXW struct {
@@ -400,6 +401,8 @@ func wndProc(hwnd uintptr, msg uint32, wp, lp uintptr) uintptr {
 			}
 		case tUpdate:
 			app.Refresh(dir)
+		case tNews:
+			app.RefreshNews(dir)
 		}
 		return 0
 	case WM_FRAME:
@@ -544,6 +547,9 @@ func main() {
 	pUpdateWindow.Call(hwnd)
 	pSetTimer.Call(hwnd, tClock, 1000, 0)
 	pSetTimer.Call(hwnd, tUpdate, 6*3600*1000, 0)
+	pSetTimer.Call(hwnd, tNews, 10*60*1000, 0)
+	app.news = loadNews(dir)
+	app.RefreshNews(dir)
 	if updated {
 		app.Toast("Wakey est à jour (version "+versionLabel()+")", false)
 	}

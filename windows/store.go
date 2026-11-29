@@ -1,8 +1,10 @@
 // Ce que l'appli garde sur le PC (%APPDATA%\Wakey) et ce qu'elle demande à Internet :
 //   - content.json : la dernière version du contenu (wakey-bot.fr/app/content.json), sinon celle livrée dans le .exe ;
 //   - prefs.json : favoris, fiches récentes, records des QCM, position de la fenêtre (rien d'autre, rien n'est envoyé) ;
-//   - deux lectures publiques, sans compte ni identifiant : wakey-bot.fr/app/version.json (le contenu a-t-il changé ?) et
-//     la dernière release GitHub du dépôt public (une nouvelle version de l'appli ?).
+//   - news.json : les dernières actualités de Wakey, pour les afficher hors ligne ;
+//   - trois lectures publiques, sans compte ni identifiant : wakey-bot.fr/app/version.json (le contenu a-t-il changé ?),
+//     wakey-bot.fr/api/actualites (nouveautés, serveur Discord, chiffres) et la dernière release GitHub du dépôt public
+//     (une nouvelle version de l'appli ?).
 package main
 
 import (
@@ -27,6 +29,7 @@ var version = "dev" // remplacé à la compilation (build.sh : -X main.version=A
 const (
 	contentURL = siteURL + "app/content.json"
 	versionURL = siteURL + "app/version.json"
+	newsURL    = siteURL + "api/actualites"
 	repo       = "tm5y6ppj7n-debug/wakey-site"
 	releaseAPI = "https://api.github.com/repos/" + repo + "/releases/latest"
 	releasesUI = "https://github.com/" + repo + "/releases/latest"
@@ -367,6 +370,74 @@ func (a *App) installUpdate() {
 				a.Toast("Mise à jour impossible ("+err.Error()+") : la page de téléchargement s'ouvre", true)
 				a.host.OpenURL(firstNonEmpty(rel.Page, releasesUI))
 			}
+			a.host.Invalidate()
+		})
+	}()
+}
+
+/* ---------- actualités (nouveautés, serveur Discord, chiffres de Wakey) ---------- */
+
+type NewsItem struct {
+	Title string `json:"title"`
+	Text  string `json:"text"`
+	Date  int64  `json:"date"`
+	URL   string `json:"url"`
+}
+type News struct {
+	Discord struct {
+		Name    string `json:"name"`
+		Invite  string `json:"invite"`
+		Members int    `json:"members"`
+		Online  int    `json:"online"`
+	} `json:"discord"`
+	Bot struct {
+		Servers  int `json:"servers"`
+		Users    int `json:"users"`
+		Commands int `json:"commands"`
+	} `json:"bot"`
+	Links struct {
+		Site      string `json:"site"`
+		Dashboard string `json:"dashboard"`
+		Add       string `json:"add"`
+		Support   string `json:"support"`
+	} `json:"links"`
+	Items   []NewsItem `json:"news"`
+	Updated int64      `json:"updated"`
+}
+
+func parseNews(b []byte) *News {
+	var n News
+	if json.Unmarshal(b, &n) != nil || n.Updated == 0 {
+		return nil
+	}
+	if len(n.Items) > 8 {
+		n.Items = n.Items[:8]
+	}
+	return &n
+}
+
+func loadNews(dir string) *News {
+	b, err := os.ReadFile(filepath.Join(dir, "news.json"))
+	if err != nil {
+		return nil
+	}
+	return parseNews(b)
+}
+
+// RefreshNews : relit les actualités (au démarrage, puis toutes les 10 minutes) ; gardées sur le PC pour le hors ligne
+func (a *App) RefreshNews(dir string) {
+	go func() {
+		b, err := fetch(newsURL, 256<<10)
+		if err != nil {
+			return
+		}
+		n := parseNews(b)
+		if n == nil {
+			return
+		}
+		_ = writeAtomic(filepath.Join(dir, "news.json"), b)
+		a.host.Post(func() {
+			a.news = n
 			a.host.Invalidate()
 		})
 	}()

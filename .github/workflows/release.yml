@@ -65,6 +65,7 @@ jobs:
             || { echo "::warning::keystore illisible (ANDROID_KEYSTORE_B64 ou ANDROID_KEYSTORE_PASSWORD) : APK de test pour cette version"; exit 0; }
           echo "WAKEY_KEYSTORE=$RUNNER_TEMP/upload.jks" >> "$GITHUB_ENV"
       - name: Appli Android
+        continue-on-error: true
         env:
           WAKEY_VERSION_CODE: ${{ github.run_number }}
           WAKEY_VERSION_NAME: 1.0.${{ github.run_number }}
@@ -84,7 +85,8 @@ jobs:
           v=$(cat VERSION); mkdir out
           cp windows/dist/Wakey.exe out/Wakey.exe
           if ls android/app/build/outputs/apk/release/*.apk >/dev/null 2>&1; then cp android/app/build/outputs/apk/release/*.apk out/Wakey-android.apk; kind="signée"
-          else cp android/app/build/outputs/apk/debug/*.apk out/Wakey-android-test.apk; kind="de test (signature de débogage : désinstalle la version du Play Store avant)"; fi
+          elif ls android/app/build/outputs/apk/debug/*.apk >/dev/null 2>&1; then cp android/app/build/outputs/apk/debug/*.apk out/Wakey-android-test.apk; kind="de test (signature de débogage : désinstalle la version du Play Store avant)"
+          else kind="absente de cette version (la construction a échoué : voir l'onglet Actions)"; echo "::warning::APK non construite"; fi
           ipa=""; if [ -f ios-out/Wakey-ios.ipa ]; then cp ios-out/Wakey-ios.ipa out/Wakey-ios.ipa; ipa=$'\n- **IPA iPhone / iPad** : non signée ; installe-la avec Sideloadly ou AltStore et ton identifiant Apple (à refaire tous les 7 jours avec un compte gratuit).'; fi
           (cd out && sha256sum * > SHA256SUMS.txt)
           sums=$(sed 's/^/    /' out/SHA256SUMS.txt)

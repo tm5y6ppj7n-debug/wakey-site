@@ -53,6 +53,50 @@ object Repo {
     }.getOrNull()
 }
 
+// Actualités de Wakey (nouveautés, serveur Discord, chiffres) : wakey-bot.fr/api/actualites, gardées pour le hors ligne
+data class NewsItem(val title: String, val text: String, val date: Long, val url: String?)
+data class News(
+    val discordMembers: Int, val discordOnline: Int, val invite: String,
+    val servers: Int, val users: Int, val commands: Int,
+    val dashboard: String, val add: String, val items: List<NewsItem>,
+)
+
+object NewsRepo {
+    private const val URL_NEWS = "https://wakey-bot.fr/api/actualites"
+    private fun file(ctx: Context) = File(ctx.filesDir, "news.json")
+
+    private fun parse(text: String): News? = runCatching {
+        val o = JSONObject(text)
+        val d = o.optJSONObject("discord") ?: JSONObject()
+        val b = o.optJSONObject("bot") ?: JSONObject()
+        val l = o.optJSONObject("links") ?: JSONObject()
+        val arr = o.optJSONArray("news")
+        val items = (0 until (arr?.length() ?: 0)).mapNotNull { i ->
+            val n = arr!!.optJSONObject(i) ?: return@mapNotNull null
+            NewsItem(n.optString("title"), n.optString("text"), n.optLong("date"), n.optString("url").takeIf { it.startsWith("https://") })
+        }.take(8)
+        val invite = l.optString("support").ifEmpty { d.optString("invite") }
+        News(d.optInt("members"), d.optInt("online"), invite, b.optInt("servers"), b.optInt("users"), b.optInt("commands"),
+            l.optString("dashboard").ifEmpty { "https://dashboard.wakey-bot.fr" }, l.optString("add"), items)
+    }.getOrNull()
+
+    fun cached(ctx: Context): News? = file(ctx).takeIf { it.exists() }?.let { parse(it.readText()) }
+
+    /** À appeler hors du fil principal : les actualités fraîches, ou null sans réseau. */
+    fun fetch(ctx: Context): News? = runCatching {
+        val c = java.net.URL(URL_NEWS).openConnection() as HttpURLConnection
+        c.connectTimeout = 8000; c.readTimeout = 15000
+        c.setRequestProperty("User-Agent", "WakeyAndroid/1")
+        val text = try {
+            if (c.responseCode != 200) error("HTTP ${c.responseCode}")
+            c.inputStream.use { it.readBytes() }.also { if (it.size > 256 * 1024) error("trop gros") }.toString(Charsets.UTF_8)
+        } finally { c.disconnect() }
+        val n = parse(text) ?: return null
+        file(ctx).writeText(text)
+        n
+    }.getOrNull()
+}
+
 // Favoris et dernières fiches ouvertes (sur le téléphone seulement)
 class Prefs(ctx: Context) {
     private val p = ctx.getSharedPreferences("wakey", Context.MODE_PRIVATE)

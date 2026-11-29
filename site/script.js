@@ -917,3 +917,25 @@ if (FINE) {
 })();
 
 if (DAY) { DAY.measure(); tickDay(); }
+
+/* ---------- Actualités : serveur Discord en direct et dernières nouveautés (API du bot : /api/actualites) ---------- */
+(() => {
+  const sec = document.getElementById("actualites");
+  if (!sec || !CONFIG.statsApi) return;
+  const url = CONFIG.statsApi.replace(/stats$/, "actualites");
+  const fr = n => (typeof n === "number" && n > 0 ? n.toLocaleString("fr-FR") : "…");
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const load = () => fetch(url, { cache: "no-store" }).then(r => { if (!r.ok) throw 0; return r.json(); }).then(v => {
+    document.getElementById("nlMembers").textContent = fr(v.discord && v.discord.members);
+    document.getElementById("nlOnline").textContent = fr(v.discord && v.discord.online);
+    document.getElementById("nlServers").textContent = fr(v.bot && v.bot.servers);
+    const list = document.getElementById("newsList");
+    list.innerHTML = (v.news || []).slice(0, 4).map((n, i) => {
+      const d = n.date ? new Date(n.date).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }) : "";
+      const tag = n.url ? "a" : "div", href = n.url && /^https:\/\//.test(n.url) ? ` href="${esc(n.url)}"` : "";
+      return `<${tag} class="news-card n${i % 4}"${href}><span class="nc-date">${esc(d)}</span><h3>${esc(n.title)}</h3><p>${esc(n.text)}</p></${tag}>`;
+    }).join("") || '<p class="muted">Pas encore d\'annonce.</p>';
+  }).catch(() => {});
+  load();
+  setInterval(() => { if (!document.hidden) load(); }, 120000);
+})();

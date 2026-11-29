@@ -558,3 +558,51 @@ func (d *Doc) Empty(text string) {
 	}
 	d.Y += h
 }
+
+// Stats : grands chiffres en tuiles (accueil : le serveur Discord et Wakey en direct)
+type Stat struct {
+	Value, Label, Sub string
+	Col               Color
+	Fn                func()
+}
+
+func (d *Doc) Stats(ss []Stat, cols int) {
+	a, c := d.a, d.c
+	gap := d.s(14)
+	if d.W < d.s(620) {
+		cols = 2
+	}
+	tw := (d.W - gap*(cols-1)) / cols
+	th0 := d.s(118)
+	for i, st := range ss {
+		col := i % cols
+		if col == 0 && i > 0 {
+			d.Y += th0 + gap
+		}
+		r := Rect{d.X + col*(tw+gap), d.Y, tw, th0}
+		if !d.vis(r.Y, r.H) {
+			continue
+		}
+		hot := st.Fn != nil && a.hover(r)
+		a.panel(c, r, d.s(14), hot)
+		// lueur de la couleur de la tuile, en haut à gauche, et filet dégradé
+		c.Circle(r.X+r.W-d.s(52), r.Y+d.s(52), d.s(40), st.Col.A(0x12))
+		c.Circle(r.X+r.W-d.s(52), r.Y+d.s(52), d.s(24), st.Col.A(0x12))
+		c.GradPoly([]int{r.X + d.s(14), r.Y, r.X + r.W - d.s(14), r.Y, r.X + r.W - d.s(14), r.Y + max(2, d.s(3)), r.X + d.s(14), r.Y + max(2, d.s(3))}, st.Col, st.Col.A(0x10))
+		x, w := r.X+d.s(18), tw-d.s(36)
+		c.Text(Rect{x, r.Y + d.s(16), w, d.s(44)}, st.Value, a.fd(30), st.Col, Left)
+		c.Text(Rect{x, r.Y + d.s(62), w, d.s(22)}, st.Label, a.fb(14), th.Text, Left)
+		if st.Sub != "" {
+			c.Text(Rect{x, r.Y + d.s(84), w, d.s(20)}, st.Sub, a.f(12.5), th.Muted, Left)
+		}
+		if hot {
+			c.Stroke(r, d.s(14), st.Col.A(0x80), 1)
+		}
+		if st.Fn != nil {
+			a.addHit(r, st.Fn)
+		}
+	}
+	if len(ss) > 0 {
+		d.Y += th0 + gap
+	}
+}

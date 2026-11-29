@@ -217,6 +217,9 @@ func TestPreview(t *testing.T) {
 	}
 	shots := []shot{
 		{name: "accueil", w: 1320, h: 880, dpi: 96, setup: func(a *App) { a.prefs.Recent = []string{"reseau/osi", "maths/pourcentages"} }},
+		{name: "accueil-actus", w: 1320, h: 1300, dpi: 96, scroll: 300, setup: func(a *App) {
+			a.news = parseNews([]byte(`{"discord":{"name":"Wakey","invite":"https://discord.gg/x","members":1284,"online":312},"bot":{"servers":57,"users":18342,"commands":85},"links":{"support":"https://discord.gg/x","add":"https://x","dashboard":"https://dashboard.wakey-bot.fr"},"updated":1,"news":[{"title":"🖥️ Nouveau : le tableau de bord de Wakey","text":"Règle Wakey sur tes serveurs depuis ton navigateur, sans taper une seule commande : réglages, salons, rôles à boutons, et bientôt des modèles de serveur.","date":1795990000000,"url":"https://dashboard.wakey-bot.fr"},{"title":"🚀 L'Activité Wakey devient un menu","text":"FPS Wakey et le quiz « Debout les neurones ! » : rejoins un salon vocal et clique sur la fusée.","date":1795980000000}]}`))
+		}},
 		{name: "cours", w: 1320, h: 880, dpi: 96, setup: nav(route{page: "cours"})},
 		{name: "cours-125", w: 1400, h: 900, dpi: 120, setup: nav(route{page: "cours"}), scroll: 900},
 		{name: "matiere", w: 1320, h: 880, dpi: 96, setup: nav(route{page: "cours"}, route{page: "subject", a: "reseau"})},

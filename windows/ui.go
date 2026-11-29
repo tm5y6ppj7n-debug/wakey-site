@@ -145,6 +145,7 @@ type App struct {
 	toastBad   bool
 	toastUntil time.Time
 
+	news     *News  // actualités de Wakey (store.go), nil tant qu'elles n'ont jamais été lues
 	status   string // ligne d'état en bas de la barre latérale
 	update   *release
 	updating bool
