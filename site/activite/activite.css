@@ -139,7 +139,7 @@ button:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* ---------- menu de l'Activité (hub.js) ---------- */
-body[data-jeu=quiz] #view,body[data-jeu=quiz] #hud,body[data-jeu=cinema] #view,body[data-jeu=cinema] #hud{display:none}
+body[data-jeu=quiz] #view,body[data-jeu=quiz] #hud{display:none}
 .ghost{padding:12px 16px;border-radius:12px;background:var(--slate);border:1px solid var(--line);font:700 15px var(--ui)}
 .ghost:hover{border-color:rgba(255,255,255,.3)}
 .sm{padding:8px 12px;font-size:14px;width:auto;margin:0;position:static;box-shadow:none}
@@ -162,7 +162,6 @@ body[data-jeu=quiz] #view,body[data-jeu=quiz] #hud,body[data-jeu=cinema] #view,b
 .game em{font-style:normal;font-weight:700;margin-top:6px;padding:8px 14px;border-radius:10px;color:#140a00}
 .game.fps{box-shadow:inset 0 3px 0 var(--red)}.game.fps em{background:var(--red);color:#fff}.game.fps:hover{border-color:var(--red)}
 .game.quiz{box-shadow:inset 0 3px 0 var(--amber)}.game.quiz em{background:var(--amber)}.game.quiz:hover{border-color:var(--amber)}
-.game.cine{box-shadow:inset 0 3px 0 #2ee6ff}.game.cine em{background:#2ee6ff}.game.cine:hover{border-color:#2ee6ff}
 .hub-foot{color:var(--muted);font-size:12.5px;position:relative}
 
 /* ---------- quiz « Debout les neurones ! » ---------- */
@@ -222,36 +221,4 @@ body[data-jeu=quiz] #view,body[data-jeu=quiz] #hud,body[data-jeu=cinema] #view,b
 .qz-side .go{position:static}
 @media (max-width:700px){.qz-lobby{grid-template-columns:1fr}.qz-side{position:static}.qz-answers{grid-template-columns:1fr}.ans{min-height:56px}}
 
-/* ---------- cinéma ---------- */
-.cine{display:flex;flex-direction:column;background:#05070d;padding-bottom:var(--safe-b)}
-.cine .qz-head{margin-bottom:10px}
-.cine-who{margin-left:auto;color:var(--muted);font-size:13px}
-.cine-body{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
-.cine.pilot .cine-body{grid-template-columns:minmax(0,1fr) minmax(220px,300px)}
-.cine-stage{position:relative;min-height:0;display:grid;place-items:center;background:#000;border-radius:12px;overflow:hidden}
-.cine-stage video{width:100%;height:100%;max-height:calc(100vh - 160px);object-fit:contain;background:#000}
-.cine-stage .unmute{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);width:auto}
-.cine-empty{padding:40px;color:var(--muted);text-align:center}
-.cine-list{min-height:0;overflow:auto;padding:14px;border-radius:12px;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
-.cine-list h2{font:700 15px var(--ui);margin:0}
-.cine-list ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
-.cine-list li button{width:100%;text-align:left;display:grid;gap:2px;padding:9px 11px;border-radius:10px;background:var(--slate);border:1px solid transparent}
-.cine-list li button.on{border-color:#2ee6ff}
-.cine-list li span{color:var(--muted);font-size:12px}
-.cine-list code{font-size:12px;color:var(--amber)}
-.cine-note{font-size:12.5px;color:var(--muted)}
-.cine-note summary{cursor:pointer;color:var(--paper);font-weight:700}
-.cine-ctrl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
-.cine-ctrl #seek{flex:1;min-width:160px;accent-color:#ff3ea5}
-.cine-ctrl #vol{width:90px;accent-color:#2ee6ff}
-.cine-ctrl #clock{font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px}
-@media (max-width:760px){.cine.pilot .cine-body{grid-template-columns:1fr}.cine-list{max-height:30vh}}
 @media (prefers-reduced-motion:reduce){.game,.ans{transition:none}}
-.cine-form{display:flex;gap:6px}
-.cine-form input{flex:1;min-width:0;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:#0a0f1a;color:var(--paper);font:500 14px var(--ui);-webkit-user-select:text;user-select:text}
-.cine-form input:focus{outline:2px solid #2ee6ff;outline-offset:0}
-.cine-form .go{white-space:nowrap}
-.cine-notice{color:#ffb4ab;font-size:13px;margin:0}
-.cine-list p{margin:0;font-size:12.5px}
-.cine-party{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px;padding:10px 14px;border-radius:12px;background:rgba(255,62,165,.14);border:1px solid rgba(255,62,165,.45)}
-.cine-party span{flex:1;min-width:200px}

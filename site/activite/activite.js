@@ -1,5 +1,5 @@
 /*
- * FPS Wakey : le FPS 5 contre 5 de l'Activité Discord (choisi dans le menu de hub.js, avec le quiz et le cinéma). Cette page s'ouvre dans un salon vocal, pour tous les participants.
+ * FPS Wakey : le FPS 5 contre 5 de l'Activité Discord (choisi dans le menu de hub.js, avec le quiz). Cette page s'ouvre dans un salon vocal, pour tous les participants.
  * 1. Poignée de main avec Discord (le protocole du SDK officiel, en quelques lignes : messages postMessage avec le client Discord).
  * 2. Connexion : Discord donne un code, le bot l'échange et ouvre une session de jeu.
  * 3. Partie : une WebSocket avec le bot (src/activity/fps.js), qui fait autorité. Ici : l'affichage (lancer de rayons, comme les FPS
@@ -587,7 +587,6 @@
   let fpsStarted = false;
   window.Wakey = {
     login, API, instance, inDiscord, esc, ui, show, audio, tone, store,
-    openLink(url) { if (inDiscord) command("OPEN_EXTERNAL_LINK", { url }).catch(() => {}); else window.open(url, "_blank", "noopener"); },
     startFPS(session) { if (fpsStarted) return; fpsStarted = true; document.body.dataset.jeu = "fps"; S.sid = session.sid; ui.innerHTML = '<div class="screen center"><div class="spin" aria-hidden="true"></div><p>Connexion à la partie…</p></div>'; connect(); requestAnimationFrame(frame); },
   };
 })();
