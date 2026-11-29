@@ -1,0 +1,26 @@
+# Appli iPhone / iPad de Wakey : le site wakey-bot.fr dans une vraie appli (WKWebView).
+# Le projet Xcode est fabriqué par XcodeGen sur GitHub (macOS) : xcodegen generate, puis xcodebuild (voir .github/workflows).
+name: Wakey
+options:
+  bundleIdPrefix: fr.wakeybot
+  deploymentTarget:
+    iOS: "15.0"
+settings:
+  base:
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+targets:
+  Wakey:
+    type: application
+    platform: iOS
+    scheme: {}
+    sources: [Wakey]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: fr.wakeybot.app
+        INFOPLIST_FILE: Wakey/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        GENERATE_INFOPLIST_FILE: NO

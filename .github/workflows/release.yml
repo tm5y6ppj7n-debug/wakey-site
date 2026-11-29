@@ -1,5 +1,6 @@
-# À chaque mise à jour (fichier VERSION modifié) : GitHub construit l'appli Windows (Wakey.exe) et l'APK Android depuis
-# ce code, puis publie une release avec les deux fichiers et leurs empreintes SHA-256.
+# À chaque mise à jour (fichier VERSION modifié) : GitHub construit l'appli Windows (Wakey.exe), l'APK Android et l'IPA
+# iPhone/iPad (non signée, à installer avec Sideloadly ou AltStore) depuis ce code, puis publie une release avec les
+# fichiers et leurs empreintes SHA-256. Si l'IPA échoue, la release part quand même sans elle.
 # Signature de l'APK (facultative) : secrets ANDROID_KEYSTORE_B64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS,
 # ANDROID_KEY_PASSWORD (Settings → Secrets and variables → Actions). Sans eux : APK de test (signature de débogage).
 name: Version
@@ -11,7 +12,28 @@ on:
 permissions:
   contents: write
 jobs:
+  ios:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Appli iPhone / iPad (IPA non signée)
+        run: |
+          brew install xcodegen
+          cd ios && xcodegen generate
+          xcodebuild -project Wakey.xcodeproj -scheme Wakey -configuration Release -sdk iphoneos -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            MARKETING_VERSION="1.0.${{ github.run_number }}" CURRENT_PROJECT_VERSION="${{ github.run_number }}" build
+          mkdir Payload && cp -R build/Build/Products/Release-iphoneos/Wakey.app Payload/
+          zip -qry Wakey-ios.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ipa
+          path: ios/Wakey-ios.ipa
   release:
+    needs: ios
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
     env:
@@ -50,6 +72,11 @@ jobs:
           WAKEY_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           WAKEY_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: gradle -p android --no-daemon assembleDebug $( [ -n "${WAKEY_KEYSTORE:-}" ] && echo assembleRelease )
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: ipa
+          path: ios-out
       - name: Publier la release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -58,7 +85,8 @@ jobs:
           cp windows/dist/Wakey.exe out/Wakey.exe
           if ls android/app/build/outputs/apk/release/*.apk >/dev/null 2>&1; then cp android/app/build/outputs/apk/release/*.apk out/Wakey-android.apk; kind="signée"
           else cp android/app/build/outputs/apk/debug/*.apk out/Wakey-android-test.apk; kind="de test (signature de débogage : désinstalle la version du Play Store avant)"; fi
+          ipa=""; if [ -f ios-out/Wakey-ios.ipa ]; then cp ios-out/Wakey-ios.ipa out/Wakey-ios.ipa; ipa=$'\n- **IPA iPhone / iPad** : non signée ; installe-la avec Sideloadly ou AltStore et ton identifiant Apple (à refaire tous les 7 jours avec un compte gratuit).'; fi
           (cd out && sha256sum * > SHA256SUMS.txt)
           sums=$(sed 's/^/    /' out/SHA256SUMS.txt)
-          notes=$(printf 'Construit par GitHub depuis ce code (commit %s).\n\n- **Wakey.exe** : appli Windows 10/11 (cours, guides de jeux, QCM, hors ligne compris), rien à installer.\n- **APK Android** : appli %s.\n\nEmpreintes SHA-256 :\n\n%s\n\nVérifier sur Windows : `certutil -hashfile Wakey.exe SHA256`' "${GITHUB_SHA::7}" "$kind" "$sums")
+          notes=$(printf 'Construit par GitHub depuis ce code (commit %s).\n\n- **Wakey.exe** : appli Windows 10/11 (cours, guides de jeux, QCM, hors ligne compris), rien à installer.\n- **APK Android** : appli %s.%s\n\nEmpreintes SHA-256 :\n\n%s\n\nVérifier sur Windows : `certutil -hashfile Wakey.exe SHA256`' "${GITHUB_SHA::7}" "$kind" "$ipa" "$sums")
           gh release create "v$v" out/* --title "Wakey $v" --notes "$notes" --latest
