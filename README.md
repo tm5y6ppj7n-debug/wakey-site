@@ -22,6 +22,79 @@ Chaque version est dans les **[Releases](../../releases)** : `Wakey.exe` (Window
 empreintes SHA-256. Ils sont **construits par GitHub depuis ce code** (Actions → « Version ») : tu peux lire
 exactement ce qu'ils font. L'appli Android se met à jour par le Play Store ou par une nouvelle release.
 
+Sommaire : [Android](#installer-sur-android) · [iPhone / iPad](#installer-sur-iphone--ipad) · [Windows](#installer-sur-windows)
+
+## Installer sur Android
+
+Il te faut un téléphone Android 8 ou plus récent. Compte 2 minutes.
+
+![Installer l'APK sur Android en 3 étapes](docs/installation/android.svg)
+
+1. **Télécharge l'APK.** Sur ton téléphone, ouvre la **[dernière release](../../releases/latest)**, descends jusqu'à
+   « Assets » et touche `Wakey-android.apk` (ou `Wakey-android-test.apk` tant que l'appli n'est pas signée). Quand le
+   téléchargement est fini, touche **Ouvrir** (ou ouvre le fichier depuis l'appli **Fichiers**, dossier
+   *Téléchargements*).
+2. **Autorise l'installation.** La première fois, Android bloque l'installation d'une appli qui ne vient pas du Play Store.
+   Touche **Paramètres**, active **Autoriser cette source** pour l'appli qui ouvre le fichier (Chrome ou Fichiers),
+   puis reviens en arrière.
+3. **Installe.** Touche **Installer**. Si Google Play Protect affiche « appli non vérifiée » ou « bloquée », touche
+   **Plus de détails**, puis **Installer quand même** : c'est normal pour une appli qui ne vient pas du Play Store, et
+   tu peux vérifier son code ici même.
+
+Ensuite, Wakey est dans tes applis. Tu peux désactiver « Autoriser cette source » pour Chrome si tu préfères.
+
+> **Mise à jour :** installe simplement le nouvel APK par-dessus, tes favoris sont gardés. Si Android dit que
+> « l'application n'est pas compatible » ou « en conflit », c'est que l'ancienne version a une autre signature (par
+> exemple la version de test et celle du Play Store) : désinstalle-la d'abord, puis réinstalle.
+
+## Installer sur iPhone / iPad
+
+Tant que Wakey n'est pas sur l'App Store, l'IPA est **non signée** : c'est ton ordinateur qui la signe avec **ton**
+identifiant Apple (un compte gratuit suffit) et l'installe sur ton iPhone par câble, avec **Sideloadly**.
+
+Il te faut :
+
+- un PC Windows (ou un Mac) et le câble de l'iPhone ;
+- sur Windows : **iTunes** et **iCloud** téléchargés **sur le site d'Apple**, pas ceux du Microsoft Store (ils ne
+  marchent pas avec Sideloadly). Sur Mac, rien à ajouter ;
+- **Sideloadly** (gratuit) : [sideloadly.io](https://sideloadly.io) ;
+- le fichier `Wakey-ios.ipa` de la **[dernière release](../../releases/latest)**, téléchargé sur l'ordinateur.
+
+### Sur l'ordinateur
+
+![Installer l'IPA avec Sideloadly](docs/installation/ios-pc.svg)
+
+1. Branche l'iPhone en USB, déverrouille-le et touche **Se fier** quand il demande s'il doit faire confiance à cet
+   ordinateur. Dans Sideloadly, ton iPhone apparaît dans la liste en haut.
+2. Glisse `Wakey-ios.ipa` dans la grande zone de gauche.
+3. Écris ton identifiant Apple dans le champ du compte.
+4. Clique sur **Start**. Entre ton mot de passe Apple, puis le code à 6 chiffres qui s'affiche sur ton iPhone. Attends
+   le message **Done** (une minute environ).
+
+Ton identifiant et ton mot de passe ne servent qu'à demander à Apple le certificat de signature : Wakey ne les voit
+jamais.
+
+### Sur l'iPhone (la première fois seulement)
+
+![Faire confiance à l'appli et activer le mode développeur](docs/installation/ios-iphone.svg)
+
+5. Ouvre **Réglages → Général → VPN et gestion de l'appareil**, puis touche ton identifiant Apple sous « App de
+   développeur ».
+6. Touche **Faire confiance à « ton identifiant »**, puis **Se fier**.
+7. Sur iOS 16 ou plus récent : **Réglages → Confidentialité et sécurité → Mode développeur**, active-le. L'iPhone
+   redémarre ; au réveil, touche **Activer**.
+
+Wakey est maintenant sur ton écran d'accueil.
+
+> **Avec un identifiant Apple gratuit, l'appli fonctionne 7 jours.** Après, elle ne s'ouvre plus : rebranche l'iPhone
+> et refais l'étape 4 avec la même IPA (sans supprimer l'appli). Apple limite aussi un compte gratuit à 3 applis
+> installées de cette façon. Ces limites disparaîtront quand Wakey sera signée avec un compte Apple Developer
+> (TestFlight ou App Store).
+
+**Sur Mac**, tu peux aussi utiliser [AltStore](https://altstore.io), qui renouvelle l'appli tout seul en Wi-Fi.
+
+## Installer sur Windows
+
 L'appli Windows n'a rien à installer : lance `Wakey.exe`. Elle garde le contenu sur le PC (`%APPDATA%\Wakey`) avec tes
 favoris et tes records de QCM, et ne lit que deux adresses publiques : `wakey-bot.fr/app/version.json` (le contenu
 a-t-il changé ?) et la dernière release de ce dépôt (une nouvelle version ?). Elle propose alors de se mettre à jour :
