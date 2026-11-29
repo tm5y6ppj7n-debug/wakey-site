@@ -2,9 +2,12 @@
 
 package main
 
-import "fmt"
+import (
+	"errors"
+	"fmt"
+)
 
-var version = "dev"
+// L'appli ne s'ouvre que sous Windows ; ailleurs, le même contenu est sur https://wakey-bot.fr
+func main() { fmt.Println("Wakey", version, ": appli Windows. Le même contenu est sur", siteURL) }
 
-// Wakey (Windows) ne sert que sous Windows : ailleurs, ouvre simplement https://wakey-bot.fr
-func main() { fmt.Println("Wakey", version, ": ouvre https://wakey-bot.fr dans ton navigateur.") }
+func applyUpdate(*release) error { return errors.New("Windows seulement") }

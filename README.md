@@ -7,14 +7,19 @@ Il est publié pour que chacun puisse vérifier ce qu'il contient : rien de cach
 |---|---|
 | `site/` | Le site tel qu'il est en ligne : pages HTML, styles, scripts, guides, cours. |
 | `android/` | L'appli Android : elle affiche le contenu du site (`site/app`), hors ligne compris. |
-| `windows/` | L'appli Windows (`Wakey.exe`) : ouvre wakey-bot.fr dans sa propre fenêtre avec Edge (ou Chrome). Une soixantaine de lignes de Go, rien d'autre. |
+| `windows/` | L'appli Windows (`Wakey.exe`) : une appli native (Go, fenêtre Win32 dessinée avec GDI+, aucune dépendance) qui affiche les cours, les guides de jeux et les QCM du site, hors ligne compris. |
 
 ## Télécharger
 
 Chaque version est dans les **[Releases](../../releases)** : `Wakey.exe` (Windows) et l'APK Android, avec leurs
 empreintes SHA-256. Ils sont **construits par GitHub depuis ce code** (Actions → « Version ») : tu peux lire
-exactement ce qu'ils font. L'appli Windows ne fait qu'ouvrir le site, qui se met à jour tout seul ; l'appli Android
-se met à jour par le Play Store ou par une nouvelle release.
+exactement ce qu'ils font. L'appli Android se met à jour par le Play Store ou par une nouvelle release.
+
+L'appli Windows n'a rien à installer : lance `Wakey.exe`. Elle garde le contenu sur le PC (`%APPDATA%\Wakey`) avec tes
+favoris et tes records de QCM, et ne lit que deux adresses publiques : `wakey-bot.fr/app/version.json` (le contenu
+a-t-il changé ?) et la dernière release de ce dépôt (une nouvelle version ?). Elle propose alors de se mettre à jour :
+le nouveau `Wakey.exe` n'est installé que si son empreinte SHA-256 correspond à celle de la release. Aucun compte,
+aucune statistique, rien n'est envoyé.
 
 Vérifier un fichier sur Windows :
 
