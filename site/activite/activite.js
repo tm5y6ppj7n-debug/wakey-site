@@ -587,6 +587,7 @@
   let fpsStarted = false;
   window.Wakey = {
     login, API, instance, inDiscord, esc, ui, show, audio, tone, store,
+    openLink(url) { if (inDiscord) command("OPEN_EXTERNAL_LINK", { url }).catch(() => {}); else window.open(url, "_blank", "noopener"); },
     startFPS(session) { if (fpsStarted) return; fpsStarted = true; document.body.dataset.jeu = "fps"; S.sid = session.sid; ui.innerHTML = '<div class="screen center"><div class="spin" aria-hidden="true"></div><p>Connexion à la partie…</p></div>'; connect(); requestAnimationFrame(frame); },
   };
 })();
