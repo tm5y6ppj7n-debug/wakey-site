@@ -1,5 +1,5 @@
 /*
- * Wakey Strike : le FPS 5 contre 5 de l'Activité Discord. Cette page s'ouvre dans un salon vocal, pour tous les participants.
+ * FPS Wakey : le FPS 5 contre 5 de l'Activité Discord (choisi dans le menu de hub.js, avec le quiz et le cinéma). Cette page s'ouvre dans un salon vocal, pour tous les participants.
  * 1. Poignée de main avec Discord (le protocole du SDK officiel, en quelques lignes : messages postMessage avec le client Discord).
  * 2. Connexion : Discord donne un code, le bot l'échange et ouvre une session de jeu.
  * 3. Partie : une WebSocket avec le bot (src/activity/fps.js), qui fait autorité. Ici : l'affichage (lancer de rayons, comme les FPS
@@ -171,7 +171,7 @@
   /* ---------- réseau ---------- */
   function connect() {
     const proto = location.protocol === "https:" ? "wss:" : "ws:";
-    const url = `${proto}//${location.host}${API}/ws?sid=${encodeURIComponent(S.sid)}&i=${encodeURIComponent(instance)}`;
+    const url = `${proto}//${location.host}${API}/ws?sid=${encodeURIComponent(S.sid)}&i=${encodeURIComponent(instance)}&jeu=fps`;
     const ws = new WebSocket(url); S.sock = ws;
     ws.onmessage = e => { let m; try { m = JSON.parse(e.data); } catch { return; } onMsg(m); };
     ws.onclose = ev => { if (S.sock !== ws) return; S.sock = null; if (ev.code === 4001) return show("full"); if (ev.code === 4000) return; setTimeout(connect, 1500); if (S.phase !== "lobby") toast("Connexion perdue, reconnexion…"); };
@@ -481,7 +481,7 @@
     };
     const team = t => `<div class="team ${t}"><h3>${t === "blue" ? "🔵" : "🔴"} ${teamName(t)}</h3>${slots(t)}${me && me.team !== t ? `<button class="join" data-team="${t}">Rejoindre les ${teamName(t)}</button>` : ""}</div>`;
     for (const m of H.maps) if (!thumbs[m.id]) thumbs[m.id] = minimap(m);
-    return `<div class="screen"><div class="brand"><h1>Wakey <span>Strike</span></h1><span class="sub">5 contre 5 · les places vides sont prises par des bots</span><span class="sp"></span><button class="iconbtn" data-act="mute" aria-label="${muted ? "Activer le son" : "Couper le son"}">${muted ? "🔇" : "🔊"}</button></div>
+    return `<div class="screen"><div class="brand"><h1>FPS <span>Wakey</span></h1><span class="sub">5 contre 5 · les places vides sont prises par des bots</span><span class="sp"></span><button class="iconbtn" data-act="mute" aria-label="${muted ? "Activer le son" : "Couper le son"}">${muted ? "🔇" : "🔊"}</button></div>
       <div class="lobby">
         <div>
           <div class="card"><h2>LES ÉQUIPES</h2><div class="teams">${team("blue")}${team("red")}</div></div>
@@ -576,15 +576,17 @@
   /* ---------- écrans d'erreur ---------- */
   function show(kind) {
     const T = {
-      outside: ["Lance Wakey Strike depuis Discord", "Rejoins un salon vocal, clique sur l'icône de fusée (Activités) et choisis Wakey. Tout le salon peut jouer ensemble, 5 contre 5."],
+      outside: ["Lance l'Activité Wakey depuis Discord", "Rejoins un salon vocal, clique sur l'icône de fusée (Activités) et choisis Wakey. Tout le salon peut jouer ensemble, 5 contre 5."],
       full: ["La partie est complète", "12 joueurs au maximum par salon vocal. Réessaie un peu plus tard."],
       error: ["Connexion impossible", "Ferme l'Activité et relance-la. Si ça continue, le bot est peut-être en cours de mise à jour."],
     }[kind] || ["Oups", ""];
-    ui.innerHTML = `<div class="screen center"><div class="brand"><h1>Wakey <span>Strike</span></h1></div><h2>${esc(T[0])}</h2><p class="help" style="max-width:520px">${esc(T[1])}</p></div>`;
+    ui.innerHTML = `<div class="screen center"><div class="brand"><h1>FPS <span>Wakey</span></h1></div><h2>${esc(T[0])}</h2><p class="help" style="max-width:520px">${esc(T[1])}</p></div>`;
   }
 
-  (async () => {
-    try { const s = await login(); S.sid = s.sid; if (!instance) throw { show: "outside" }; connect(); requestAnimationFrame(frame); }
-    catch (e) { show(e && e.show ? e.show : "error"); }
-  })();
+  /* le menu (hub.js) se connecte une fois, puis lance le jeu choisi */
+  let fpsStarted = false;
+  window.Wakey = {
+    login, API, instance, inDiscord, esc, ui, show, audio, tone, store,
+    startFPS(session) { if (fpsStarted) return; fpsStarted = true; document.body.dataset.jeu = "fps"; S.sid = session.sid; ui.innerHTML = '<div class="screen center"><div class="spin" aria-hidden="true"></div><p>Connexion à la partie…</p></div>'; connect(); requestAnimationFrame(frame); },
+  };
 })();
