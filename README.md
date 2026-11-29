@@ -95,7 +95,10 @@ Wakey est maintenant sur ton écran d'accueil.
 
 ## Installer sur Windows
 
-L'appli Windows n'a rien à installer : lance `Wakey.exe`. Elle garde le contenu sur le PC (`%APPDATA%\Wakey`) avec tes
+L'appli Windows n'a rien à installer : lance `Wakey.exe`. Range-le d'abord où tu veux le garder (par exemple
+`Documents\Wakey`) : au premier lancement, Wakey se met dans le **menu Démarrer**, et tu le retrouves ensuite en
+tapant « Wakey » dans la **recherche Windows** (tu peux aussi l'épingler à la barre des tâches avec un clic droit). Si tu
+déplaces `Wakey.exe`, relance-le une fois depuis son nouvel endroit : le raccourci suit. Elle garde le contenu sur le PC (`%APPDATA%\Wakey`) avec tes
 favoris et tes records de QCM, et ne lit que deux adresses publiques : `wakey-bot.fr/app/version.json` (le contenu
 a-t-il changé ?) et la dernière release de ce dépôt (une nouvelle version ?). Elle propose alors de se mettre à jour :
 le nouveau `Wakey.exe` n'est installé que si son empreinte SHA-256 correspond à celle de la release. Aucun compte,

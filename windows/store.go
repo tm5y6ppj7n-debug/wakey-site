@@ -2,6 +2,7 @@
 //   - content.json : la dernière version du contenu (wakey-bot.fr/app/content.json), sinon celle livrée dans le .exe ;
 //   - prefs.json : favoris, fiches récentes, records des QCM, position de la fenêtre (rien d'autre, rien n'est envoyé) ;
 //   - news.json : les dernières actualités de Wakey, pour les afficher hors ligne ;
+//   - raccourci.txt : où était Wakey.exe quand le raccourci du menu Démarrer a été fait (shortcut_windows.go) ;
 //   - trois lectures publiques, sans compte ni identifiant : wakey-bot.fr/app/version.json (le contenu a-t-il changé ?),
 //     wakey-bot.fr/api/actualites (nouveautés, serveur Discord, chiffres) et la dernière release GitHub du dépôt public
 //     (une nouvelle version de l'appli ?).

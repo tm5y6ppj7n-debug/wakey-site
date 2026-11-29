@@ -550,6 +550,13 @@ func main() {
 	pSetTimer.Call(hwnd, tNews, 10*60*1000, 0)
 	app.news = loadNews(dir)
 	app.RefreshNews(dir)
+	go func() { // raccourci du menu Démarrer : Wakey dans la recherche Windows
+		if ensureStartMenu(dir) {
+			app.host.Post(func() {
+				app.Toast("Wakey est dans le menu Démarrer : tape « Wakey » dans la recherche Windows", false)
+			})
+		}
+	}()
 	if updated {
 		app.Toast("Wakey est à jour (version "+versionLabel()+")", false)
 	}
