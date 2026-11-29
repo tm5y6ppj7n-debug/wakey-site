@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statistiques : moyenne, médiane, quartiles, écart-type : cours de mathématiques (Seconde) – Wakey</title>
+<meta name="description" content="Pour résumer une série de données, on donne une valeur centrale (autour de laquelle se placent les données) et une mesure de dispersion (à quel point…">
+<link rel="canonical" href="https://wakey-bot.fr/cours/maths/statistiques-descriptives.html">
+<meta property="og:site_name" content="Wakey">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Statistiques : moyenne, médiane, quartiles, écart-type : cours de mathématiques (Seconde) – Wakey">
+<meta property="og:description" content="Pour résumer une série de données, on donne une valeur centrale (autour de laquelle se placent les données) et une mesure de dispersion (à quel point…">
+<meta property="og:url" content="https://wakey-bot.fr/cours/maths/statistiques-descriptives.html">
+<meta property="og:image" content="https://wakey-bot.fr/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070a1f">
+<link rel="icon" type="image/png" sizes="48x48" href="../../favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../../favicon-192.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Figtree:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css?v=79309515">
+<!--ADSENSE--><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2828563373036478" crossorigin="anonymous"></script><!--/ADSENSE-->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Statistiques : moyenne, médiane, quartiles, écart-type","description":"Pour résumer une série de données, on donne une valeur centrale (autour de laquelle se placent les données) et une mesure de dispersion (à quel point elles sont éparpillées).","inLanguage":"fr","dateModified":"2026-11-26","image":"https://wakey-bot.fr/og-image.png","mainEntityOfPage":"https://wakey-bot.fr/cours/maths/statistiques-descriptives.html","articleSection":"Mathématiques","keywords":"statistiques, moyenne, mediane, quartile, ecart-type, variance, etendue, boite a moustaches, dispersion","author":{"@type":"Organization","name":"Wakey","url":"https://wakey-bot.fr"},"publisher":{"@type":"Organization","name":"Wakey","logo":{"@type":"ImageObject","url":"https://wakey-bot.fr/logo.png"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://wakey-bot.fr/"},{"@type":"ListItem","position":2,"name":"Cours","item":"https://wakey-bot.fr/cours/"},{"@type":"ListItem","position":3,"name":"Mathématiques","item":"https://wakey-bot.fr/cours/maths/"},{"@type":"ListItem","position":4,"name":"Statistiques : moyenne, médiane, quartiles, écart-type","item":"https://wakey-bot.fr/cours/maths/statistiques-descriptives.html"}]}</script>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="nav" id="nav">
+  <a href="../../#top" class="brand"><img class="logo-img" src="../../logo.png" alt="" width="36" height="36"><span data-bot-name>Wakey</span></a>
+  <nav class="links" id="links">
+    <a href="../../cours/">Cours</a>
+    <a href="../../guides/">Guides</a>
+    <a href="../../#features">Fonctionnalités</a>
+    <a href="../../#jeux">Jeux</a>
+    <a href="../../#commands">Commandes</a>
+    <button class="nav-search" type="button" data-palette aria-label="Rechercher sur le site"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Rechercher…</span></button>
+    <a href="#" class="btn ghost" data-support>Support</a>
+  </nav>
+  <a href="#" class="btn primary nav-cta" data-invite>Ajouter le bot</a>
+  <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</header>
+<main class="page">
+<div class="article" style="--sc:#6366f1">
+  <article class="prose">
+    <nav class="crumbs" aria-label="Fil d'Ariane"><a href="../../">Accueil</a><span class="sep">›</span><a href="../../cours/">Cours</a><span class="sep">›</span><a href="../../cours/maths/">Mathématiques</a><span class="sep">›</span><span aria-current="page">Statistiques : moyenne, médiane, quartiles, écart-type</span></nav>
+    <div class="meta"><span class="lvl">🧮 Mathématiques</span><span class="lvl">📗 Seconde</span><span>⏱ 1 min de lecture</span><span>📂 🎲 Statistiques et probabilités</span></div>
+    <p class="kicker">🧮 Mathématiques · Statistiques et probabilités</p>
+    <h1>Statistiques : moyenne, médiane, quartiles, écart-type</h1>
+    <p class="lead2">Pour résumer une série de données, on donne une <strong>valeur centrale</strong> (autour de laquelle se placent les données) et une mesure de <strong>dispersion</strong> (à quel point elles sont éparpillées).</p>
+    
+    
+    
+    <section id="s1"><h2>Moyenne</h2>
+<p>La <strong>moyenne</strong> se calcule en additionnant toutes les valeurs (chacune multipliée par son effectif) et en divisant par l'effectif total : <code>x̄ = (n₁x₁ + … + nₚxₚ) / N</code>. Elle est sensible aux valeurs extrêmes : une seule valeur très grande peut la tirer vers le haut.</p></section>
+<section id="s2"><h2>Médiane et quartiles</h2>
+<p>La <strong>médiane</strong> partage la série en deux : au moins la moitié des valeurs lui sont inférieures ou égales, et au moins la moitié supérieures ou égales. Les <strong>quartiles</strong> la complètent : au moins 25 % des valeurs sont inférieures ou égales à <strong>Q1</strong>, et au moins 75 % à <strong>Q3</strong>.</p></section>
+<section id="s3"><h2>Dispersion</h2>
+<p>Pour mesurer la dispersion :</p>
+<ul><li>L'<strong>étendue</strong> : la plus grande valeur moins la plus petite.</li><li>L'<strong>écart interquartile</strong> : <code>Q3 − Q1</code>.</li><li>La <strong>variance</strong> V : la moyenne des carrés, moins le carré de la moyenne.</li><li>L'<strong>écart-type</strong> : <code>σ = √V</code>, l'écart moyen à la moyenne.</li></ul></section>
+<section id="s4"><h2>Quel couple choisir ?</h2>
+<p>Quel couple choisir ?</p>
+<ul><li><strong>Moyenne et écart-type</strong> pour des données bien réparties.</li><li><strong>Médiane et écart interquartile</strong> quand il y a des valeurs extrêmes, comme pour les salaires.</li></ul></section>
+<section id="s5"><h2>Boîte à moustaches</h2>
+<p>La <strong>boîte à moustaches</strong> représente le minimum, Q1, la médiane, Q3 et le maximum. Elle est très pratique pour <strong>comparer</strong> plusieurs séries d'un coup d'œil.</p></section>
+    <div class="callout" id="exemple"><b class="t">💡 Exemple</b><p>Pour les notes 8, 10, 12, 14, 16 : la moyenne vaut 12, la médiane aussi, et l'écart-type <code>σ = √8 ≈ 2,83</code>.</p></div>
+    <div class="callout tip" id="retenir"><b class="t">📌 À retenir</b><p>Pour trouver une médiane, commence toujours par <strong>ranger les valeurs</strong> dans l'ordre croissant.</p></div>
+    
+    
+    <section><h2>Pour aller plus loin</h2><div class="topic-grid"><a class="topic-card" href="../../cours/maths/probabilites-bases.html"><b>Probabilités : événements, univers et calculs de base</b><span class="muted">Une probabilité mesure la chance qu'un événement se produise. C'est un nombre entre 0 (impossible) et 1 (certain).</span></a><a class="topic-card" href="../../cours/maths/variable-aleatoire.html"><b>Variable aléatoire : loi, espérance, variance</b><span class="muted">Une variable aléatoire X associe un nombre à chaque résultat d'une expérience (un gain, un nombre de succès…). Sa loi…</span></a><a class="topic-card" href="../../cours/maths/pourcentages.html"><b>Pourcentages et évolutions</b><span class="muted">Une hausse ou une baisse en pourcentage revient à multiplier par un nombre, le coefficient multiplicateur. Pour…</span></a></div></section>
+    <nav class="pn" aria-label="Fiches voisines"><a href="../../cours/maths/geometrie-espace.html"><small>← Précédent</small><b>Géométrie dans l'espace : droites, plans, vecteurs</b></a><a class="next" href="../../cours/maths/probabilites-bases.html"><small>Suivant →</small><b>Probabilités : événements, univers et calculs de base</b></a></nav>
+    <p class="sm muted updated">Fiche de révision : vérifie les programmes et les épreuves officiels sur <a href="https://eduscol.education.fr" rel="noopener">eduscol</a> ou <a href="https://www.education.gouv.fr" rel="noopener">education.gouv.fr</a>. Fiche mise à jour le 26 novembre 2026. Une erreur, une précision à proposer ? <a href="../../contact.html">Écris-nous</a>.</p>
+  </article>
+  <aside class="side">
+    <div class="box"><h3>Dans cette fiche</h3><ul class="toc2"><li><a href="#s1">Moyenne</a></li><li><a href="#s2">Médiane et quartiles</a></li><li><a href="#s3">Dispersion</a></li><li><a href="#s4">Quel couple choisir ?</a></li><li><a href="#s5">Boîte à moustaches</a></li><li><a href="#exemple">Exemple</a></li><li><a href="#retenir">À retenir</a></li></ul></div>
+    <div class="box"><h3>🧮 Mathématiques</h3><ul class="toc"><li><a href="../../cours/maths/ensembles-intervalles.html">Ensembles de nombres, intervalles et valeur absolue</a></li><li><a href="../../cours/maths/identites-remarquables.html">Identités remarquables et factorisation</a></li><li><a href="../../cours/maths/puissances-racines.html">Puissances, racines carrées et notation scientifique</a></li><li><a href="../../cours/maths/pourcentages.html">Pourcentages et évolutions</a></li><li><a href="../../cours/maths/equations-inequations.html">Équations, inéquations et tableaux de signes</a></li><li><a href="../../cours/maths/second-degre.html">Second degré : discriminant, racines et signe</a></li><li><a href="../../cours/maths/logique-raisonnement.html">Logique et types de raisonnement</a></li><li><a href="../../cours/maths/generalites-fonctions.html">Fonctions : image, antécédent, variations, parité</a></li><li><a href="../../cours/maths/fonctions-reference.html">Fonctions de référence : affine, carré, inverse, racine, cube</a></li><li><a href="../../cours/maths/etude-fonction.html">Étudier une fonction : méthode complète</a></li><li><a href="../../cours/maths/trigo-cercle.html">Trigonométrie : radians, cosinus et sinus</a></li><li><a href="../../cours/maths/fonctions-trigo.html">Fonctions cosinus et sinus, équations trigonométriques</a></li><li><a href="../../cours/maths/derivation.html">Dérivation : nombre dérivé, tangente et variations</a></li><li><a href="../../cours/maths/derivees-composees.html">Dérivées de fonctions composées</a></li><li><a href="../../cours/maths/limites-fonctions.html">Limites de fonctions et asymptotes</a></li><li><a href="../../cours/maths/continuite-tvi.html">Continuité et théorème des valeurs intermédiaires</a></li><li><a href="../../cours/maths/exponentielle.html">Fonction exponentielle</a></li><li><a href="../../cours/maths/logarithme.html">Fonction logarithme népérien</a></li><li><a href="../../cours/maths/convexite.html">Convexité et points d'inflexion</a></li><li><a href="../../cours/maths/primitives-equations-differentielles.html">Primitives et équations différentielles</a></li><li><a href="../../cours/maths/integrales.html">Intégrales, aires et valeur moyenne</a></li><li><a href="../../cours/maths/suites-generalites.html">Suites : définition, récurrence et sens de variation</a></li><li><a href="../../cours/maths/suites-arithmetiques-geometriques.html">Suites arithmétiques et géométriques</a></li><li><a href="../../cours/maths/raisonnement-recurrence.html">Démonstration par récurrence</a></li><li><a href="../../cours/maths/limites-suites.html">Limites de suites et convergence</a></li><li><a href="../../cours/maths/thales-pythagore.html">Pythagore, Thalès et trigonométrie du triangle</a></li><li><a href="../../cours/maths/aires-volumes.html">Aires, volumes et agrandissements</a></li><li><a href="../../cours/maths/vecteurs-plan.html">Vecteurs du plan et colinéarité</a></li><li><a href="../../cours/maths/droites-equations.html">Équations de droites</a></li><li><a href="../../cours/maths/produit-scalaire.html">Produit scalaire, orthogonalité et Al-Kashi</a></li><li><a href="../../cours/maths/cercles-equations.html">Équation d'un cercle et tangente</a></li><li><a href="../../cours/maths/geometrie-espace.html">Géométrie dans l'espace : droites, plans, vecteurs</a></li><li><a href="../../cours/maths/statistiques-descriptives.html" aria-current="page">Statistiques : moyenne, médiane, quartiles, écart-type</a></li><li><a href="../../cours/maths/probabilites-bases.html">Probabilités : événements, univers et calculs de base</a></li><li><a href="../../cours/maths/probabilites-conditionnelles.html">Probabilités conditionnelles et indépendance</a></li><li><a href="../../cours/maths/variable-aleatoire.html">Variable aléatoire : loi, espérance, variance</a></li><li><a href="../../cours/maths/loi-binomiale.html">Loi binomiale et schéma de Bernoulli</a></li><li><a href="../../cours/maths/denombrement.html">Dénombrement : listes, arrangements, combinaisons</a></li><li><a href="../../cours/maths/echantillonnage-fluctuation.html">Échantillonnage et intervalle de fluctuation</a></li><li><a href="../../cours/maths/sommes-variables-grands-nombres.html">Sommes de variables aléatoires et loi des grands nombres</a></li><li><a href="../../cours/maths/loi-normale.html">Loi normale (courbe en cloche)</a></li><li><a href="../../cours/maths/options-maths.html">Maths expertes et maths complémentaires : les deux options</a></li><li><a href="../../cours/maths/complexes-algebrique.html">Les nombres complexes : forme algébrique</a></li><li><a href="../../cours/maths/complexes-exponentielle.html">Complexes : module, argument et forme exponentielle</a></li><li><a href="../../cours/maths/arithmetique-divisibilite.html">Arithmétique : divisibilité, division euclidienne et congruences</a></li><li><a href="../../cours/maths/pgcd-bezout-gauss.html">PGCD, théorème de Bézout et théorème de Gauss</a></li><li><a href="../../cours/maths/matrices-graphes.html">Matrices, graphes et chaînes de Markov</a></li><li><a href="../../cours/maths/statistiques-deux-variables.html">Statistiques à deux variables et ajustement</a></li></ul></div>
+    <div class="box"><h3>Dans Discord</h3><p class="sm muted">Retrouve cette fiche avec Wakey, avec un bouton vers chaque sujet lié.</p><p><code>/maths sujet:statistiques-descriptives</code></p><a href="#" class="btn primary" data-invite>Ajouter Wakey</a></div>
+  </aside>
+</div>
+</main>
+<footer class="footer">
+  <div class="foot-inner">
+    <div class="foot-brand"><a href="../../#top" class="brand"><img class="logo-img" src="../../logo.png" alt="" width="36" height="36"><span data-bot-name>Wakey</span></a><p>Le bot Discord qui veille sur votre communauté, du réveil à minuit. Et des cours gratuits pour apprendre.</p></div>
+    <div class="foot-cols">
+      <div class="foot-col"><b>Wakey</b><a href="#" data-invite>Ajouter le bot</a><a href="#" data-support>Serveur de support</a><a href="../../#features">Fonctionnalités</a><a href="../../#jeux">Soirée jeux</a><a href="../../#commands">Commandes</a><a href="../../#backups">Backups</a><a href="../../#faq">FAQ</a></div>
+      <div class="foot-col"><b>Guides de jeux</b><a href="../../guides/call-of-duty/">Call of Duty</a><a href="../../guides/call-of-duty/zombies.html">Cartes Zombies</a><a href="../../guides/call-of-duty/black-ops-7/">Black Ops 7</a><a href="../../guides/minecraft/">Minecraft</a><a href="../../guides/minecraft/minecraft-dungeons-2/">Dungeons II</a><a href="../../guides/cyberpunk/">Cyberpunk</a><a href="../../guides/cyberpunk/cyberpunk-2077/fins.html">Les fins de 2077</a><a href="../../guides/valheim/">Valheim</a><a href="../../guides/satisfactory/">Satisfactory</a><a href="../../guides/gta/">GTA V et Online</a><a href="../../guides/fortnite/">Fortnite</a><a href="../../guides/green-hell/">Green Hell</a><a href="../../guides/sons-of-the-forest/">Sons of the Forest</a><a href="../../guides/saints-row/">Saints Row</a><a href="../../guides/house-flipper/">House Flipper</a><a href="../../guides/heartopia/">Heartopia</a><a href="../../guides/it-takes-two/">It Takes Two</a><a href="../../guides/supermarket-together/">Supermarket Together</a><a href="../../guides/outlast/">Outlast</a><a href="../../guides/once-human/">Once Human</a><a href="../../guides/les-sims/">Les Sims</a></div>
+      <div class="foot-col"><b>Cours de lycée</b><a href="../../cours/maths/">Mathématiques</a><a href="../../cours/physique/">Physique-chimie</a><a href="../../cours/svt/">SVT</a><a href="../../cours/francais/">Français</a><a href="../../cours/histgeo/">Histoire-géo</a><a href="../../cours/philo/">Philosophie</a><a href="../../cours/anglais/">Anglais</a><a href="../../cours/ses/">SES</a><a href="../../cours/methodes/">Méthodes &amp; Bac</a><a href="../../cours/ensci/">Enseignement scientifique</a><a href="../../cours/emc/">EMC</a></div>
+      <div class="foot-col"><b>Spécialités</b><a href="../../cours/nsi/">NSI</a><a href="../../cours/hggsp/">HGGSP</a><a href="../../cours/hlp/">HLP</a><a href="../../cours/si/">Sciences de l'ingénieur</a><a href="../../cours/arts/">Arts</a><a href="../../cours/eppcs/">EPPCS</a><a href="../../cours/lca/">Latin et grec</a></div>
+      <div class="foot-col"><b>Collège, bac techno, supérieur</b><a href="../../cours/colfrancais/">Français (collège)</a><a href="../../cours/colmaths/">Maths (collège)</a><a href="../../cours/colhistgeo/">Histoire-géo (collège)</a><a href="../../cours/colsciences/">Sciences (collège)</a><a href="../../cours/colanglais/">Anglais (collège)</a><a href="../../cours/brevet/">Brevet et orientation</a><a href="../../cours/stmg/">STMG</a><a href="../../cours/sti2d/">STI2D</a><a href="../../cours/st2s/">ST2S</a><a href="../../cours/stl/">STL</a><a href="../../cours/techno/">STD2A, STHR, STAV, S2TMD</a><a href="../../cours/etudessup/">Réussir le supérieur</a><a href="../../cours/supmaths/">Maths du supérieur</a><a href="../../cours/compta/">Comptabilité</a><a href="../../cours/droit/">Droit</a></div>
+      <div class="foot-col"><b>Langues et métiers</b><a href="../../cours/espagnol/">Espagnol</a><a href="../../cours/allemand/">Allemand</a><a href="../../cours/commerce/">Commerce</a><a href="../../cours/melec/">MELEC</a><a href="../../cours/pse/">PSE</a><a href="../../cours/ecogestion/">Éco-gestion</a><a href="../../cours/agora/">AGOrA</a><a href="../../cours/assp/">ASSP</a><a href="../../cours/cuisine/">Cuisine</a><a href="../../cours/auto/">Maintenance auto</a></div>
+      <div class="foot-col"><b>Informatique</b><a href="../../cours/reseau/">Réseau</a><a href="../../cours/systeme/">Système</a><a href="../../cours/securite/">Sécurité</a><a href="../../cours/dev/">Programmation</a><a href="../../cours/materiel/">Matériel</a></div>
+      <div class="foot-col"><b>Informations</b><a href="../../a-propos.html">À propos</a><a href="../../methode.html">Notre méthode</a><a href="../../contact.html">Contact</a><a href="../../privacy.html">Confidentialité</a><a href="../../terms.html">Conditions d'utilisation</a></div>
+    </div>
+  </div>
+  <p class="legal">© <span id="year"></span> <span data-bot-name>Wakey</span> · Non affilié à Discord Inc.</p>
+</footer>
+<button class="to-top" id="toTop" aria-label="Retour en haut" type="button">↑</button>
+<script src="../../script.js?v=79309515"></script>
+</body>
+</html>

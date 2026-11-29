@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wakey – Bot Discord : modération, musique, cours &amp; outils</title>
+<meta name="description" content="Modération, musique, niveaux, tickets, giveaways, backups de serveur et vocaux à la demande, plus des cours intégrés (révisions de lycée de la Seconde à la Terminale, réseau, système, sécurité, programmation, matériel PC) avec QCM et calculateurs. Les commandes s'adaptent à vos permissions.">
+<meta property="og:title" content="Wakey – Bot Discord : modération, musique, cours &amp; outils">
+<meta property="og:description" content="Modération, musique, niveaux, tickets, giveaways, backups de serveur et vocaux à la demande, plus des cours intégrés (révisions de lycée de la Seconde à la Terminale, réseau, système, sécurité, programmation, matériel PC) avec QCM et calculateurs. Les commandes s'adaptent à vos permissions.">
+<link rel="canonical" href="https://wakey-bot.fr/">
+<meta property="og:image" content="https://wakey-bot.fr/og-image.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070a1f">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&amp;family=Figtree:wght@400..700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=79309515">
+<!--ADSENSE--><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2828563373036478" crossorigin="anonymous"></script><!--/ADSENSE-->
+</head>
+<body class="home">
+<a class="skip" href="#top">Aller au contenu</a>
+<canvas id="sky" aria-hidden="true"></canvas>
+<header class="nav" id="nav">
+  <a href="./#top" class="brand"><img class="logo-img" src="logo.png" alt="" width="36" height="36"><span data-bot-name>Wakey</span></a>
+  <nav class="links" id="links">
+    <a href="cours/">Cours</a>
+    <a href="guides/">Guides</a>
+    <a href="./#features">Fonctionnalités</a>
+    <a href="./#jeux">Jeux</a>
+    <a href="./#commands">Commandes</a>
+    <button class="nav-search" type="button" data-palette aria-label="Rechercher sur le site"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Rechercher…</span></button>
+    <a href="#" class="btn ghost" data-support>Support</a>
+  </nav>
+  <a href="#" class="btn primary nav-cta" data-invite>Ajouter le bot</a>
+  <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</header>
+<main id="top">
+  <section class="hero" data-time="07:00" data-label="Réveil">
+    <div class="hero-text">
+      <div class="hero-top">
+        <div class="alarm" id="alarm" role="img" aria-label="Réveil réglé sur 07:00">
+          <time class="seg" datetime="07:00" data-seg>07:00</time>
+          <span class="alarm-side" aria-hidden="true"><i class="al-dot"></i>AL</span>
+        </div>
+        <div class="profile">
+          <div class="p-avatar"><img src="bot-avatar.png" data-bot-avatar alt="Photo de profil de Wakey, le bot Discord" width="64" height="64" fetchpriority="high"><i class="p-dot" title="En ligne"></i></div>
+          <div class="p-info">
+            <div class="p-name"><span data-bot-name>Wakey</span> <span class="tag">BOT</span></div>
+            <span class="badge"><i class="pulse"></i> <span id="statusText">Bot en ligne</span></span>
+          </div>
+        </div>
+      </div>
+      <h1 data-decode>Votre serveur Discord, du réveil à minuit.</h1>
+      <p class="lead">Wakey modère, accueille les nouveaux, lance la musique, crée les vocaux de vos soirées jeux et aide à réviser le lycée ou l'informatique. Gratuit, en français, prêt en deux minutes.</p>
+      <div class="cta">
+        <a href="#" class="btn primary lg" data-invite>Ajouter Wakey à Discord</a>
+        <a href="#" class="btn ghost lg" data-support>Rejoindre le support</a>
+      </div>
+      <div class="mini-stats">
+        <div><b data-count="servers">0</b><span>Serveurs</span></div>
+        <div><b data-count="users">0</b><span>Utilisateurs</span></div>
+        <div><b data-count="commands">0</b><span>Commandes</span></div>
+        <div><b data-count="topics">0</b><span>Fiches de cours</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual hud" id="heroVisual">
+      <div class="win" id="play" role="group" aria-label="Démonstration : essayez des commandes Wakey">
+        <div class="win-bar"><span class="hash">#</span> général <span class="win-hint">Essayez une commande ↓</span></div>
+        <div class="win-feed" id="feed" aria-live="polite">
+          <div class="msg"><div class="av a1">A</div><div><b>Alex</b><small>17:02</small><p class="slash">/backup create</p></div></div>
+          <div class="msg"><div class="av bot"><img src="bot-avatar.png" data-bot-avatar alt="" width="40" height="40"></div><div><b class="botn"><span data-bot-name>Wakey</span></b> <span class="tag">BOT</span>
+            <div class="embed ok"><b>💾 Backup créé</b><p>backupID : <code>WK-3F9A1C</code></p><p class="sm">12 rôles · 6 catégories · 24 salons + configuration</p></div></div></div>
+          <div class="msg"><div class="av a2">M</div><div><b>Marie</b><small>17:03</small><p class="slash">/rank</p></div></div>
+          <div class="msg"><div class="av bot"><img src="bot-avatar.png" data-bot-avatar alt="" width="40" height="40"></div><div><b class="botn"><span data-bot-name>Wakey</span></b> <span class="tag">BOT</span>
+            <div class="embed"><b>Niveau de Marie</b><p>Niveau <em>12</em> · Rang <em>#3</em></p><div class="xp"><i></i></div></div></div></div>
+        </div>
+        <div class="typing" id="typing" aria-hidden="true"></div>
+        <div class="win-compose">
+          <div class="win-input" id="composer">Envoyer un message dans #général</div>
+          <div class="chips" id="chips" role="group" aria-label="Commandes à essayer">
+            <button class="cmdchip" type="button" data-demo="backup">/backup create</button>
+            <button class="cmdchip" type="button" data-demo="rank">/rank</button>
+            <button class="cmdchip" type="button" data-demo="osi">/reseau sujet:osi</button>
+            <button class="cmdchip" type="button" data-demo="qcm">/qcm</button>
+            <button class="cmdchip" type="button" data-demo="ping">/ping</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker">
+    <ul class="ticker-track" id="tickerTrack" aria-label="Une journée sur un serveur avec Wakey">
+      <li><time>07:00</time>☀️ Wakey : bonjour tout le monde !</li>
+      <li><time>07:12</time>👋 Léa a rejoint le serveur</li>
+      <li><time>07:40</time>🧪 /qcm maths : 4 bonnes réponses sur 5</li>
+      <li><time>08:05</time>📖 Sam révise le modèle OSI</li>
+      <li><time>12:31</time>🛡️ Lien suspect supprimé dans #général</li>
+      <li><time>12:45</time>📊 Sondage du midi : pizza ou tacos ?</li>
+      <li><time>13:10</time>🎫 Ticket #0042 ouvert au support</li>
+      <li><time>17:58</time>⛏️ @Minecraft : qui pour une partie ?</li>
+      <li><time>18:04</time>🔊 Salon de Sam créé</li>
+      <li><time>18:30</time>🏆 Marie passe niveau 12</li>
+      <li><time>21:00</time>🎵 Lo-fi pour réviser, en fond</li>
+      <li><time>23:15</time>💾 Alex crée un backup : WK-3F9A1C</li>
+      <li><time>23:42</time>🔊 Salon de Sam supprimé : plus personne</li>
+    </ul>
+  </div>
+
+  <section id="learn" class="section" data-time="08:00" data-label="Avant les cours" style="--tc:var(--cyan)">
+    <div class="sec-head">
+      <p class="clock-tag"><time class="seg" datetime="08:00" data-seg>08:00</time><span>Avant les cours</span></p>
+      <h2 data-decode>Une fiche à relire avant le premier cours</h2>
+      <p>Des fiches courtes pour le lycée, de la Seconde à la Terminale, et pour l'informatique. Classées par chapitre et par classe, à lire ici ou directement dans Discord. Choisissez une matière :</p>
+    </div>
+    <div class="subjects" id="subjects"></div>
+    <div class="course-browser" id="courses">
+      <div class="course-bar">
+        <input id="courseSearch" type="search" placeholder="Chercher un sujet : dérivée, mole, Kant, Verdun, osi, git…" aria-label="Chercher un sujet de cours" autocomplete="off">
+        <span class="muted sm" id="courseInfo"></span>
+      </div>
+      <div class="course-layout">
+        <div id="courseList" class="course-list"></div>
+        <div id="courseDetail" class="course-detail"></div>
+      </div>
+    </div>
+    <p class="learn-more"><a class="btn primary" href="cours/"><span>Voir tous les cours (<span data-fill="topicCount">288</span> fiches)</span></a></p>
+    <div class="tryit">
+      <div><code>/apprendre</code><span>Cherche un mot-clé dans toutes les matières (lycée, langues, métiers, réseau, dev…).</span></div>
+      <div><code>/qcm</code><span><b data-fill="qcmCount">50+</b> questions pour vous tester, au hasard ou par matière.</span></div>
+      <div><code>/maths</code><span>Une commande par matière de lycée : <code>/physique</code> <code>/svt</code> <code>/francais</code> <code>/histgeo</code> <code>/philo</code> <code>/anglais</code> <code>/ses</code> <code>/ensci</code> <code>/emc</code> <code>/methodes</code>. Spécialités : <code>/nsi</code> <code>/hggsp</code> <code>/hlp</code> <code>/si</code> <code>/arts</code> <code>/eppcs</code> <code>/lca</code>. Langues : <code>/espagnol</code> <code>/allemand</code>. Métiers : <code>/commerce</code> <code>/melec</code>.</span></div>
+      <div><code>/outil</code><span>Calculateurs : <code>subnet</code> <code>base</code> <code>chmod</code> <code>port</code> <code>debit</code>.</span></div>
+    </div>
+  </section>
+
+  <section id="qcm" class="section" data-time="08:20" data-label="Dans le bus" style="--tc:var(--cyan)" aria-labelledby="qcmTitle">
+    <div class="qcm-wrap">
+      <div class="qcm-intro">
+        <p class="clock-tag"><time class="seg" datetime="08:20" data-seg>08:20</time><span>Dans le bus</span></p>
+        <h2 id="qcmTitle" data-decode>Un QCM, le temps d'un trajet</h2>
+        <p>Ce sont les mêmes <b data-fill="qcmCount">144</b> questions que la commande <code>/qcm</code> : quatre réponses, une explication, un lien vers la fiche à réviser. Choisissez une matière ou laissez le hasard décider.</p>
+        <div class="qcm-subjects" id="qcmSubjects" role="group" aria-label="Matière du QCM"></div>
+      </div>
+      <div class="qcm-card hud" id="qcmCard" aria-live="polite">
+        <p class="muted">Le QCM se charge… Sans JavaScript, tapez <code>/qcm</code> dans Discord ou ouvrez <a href="cours/">les cours</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="section" data-time="12:30" data-label="Pause de midi" style="--tc:#7cf4ff">
+    <div class="sec-head">
+      <p class="clock-tag"><time class="seg" datetime="12:30" data-seg>12:30</time><span>Pause de midi</span></p>
+      <h2 data-decode>À midi, le serveur s'anime. Wakey garde le calme.</h2>
+      <p>Huit modules, à activer et régler avec la commande <code>/config</code>. Rien n'est imposé : choisissez un module pour le voir en action.</p>
+    </div>
+    <div class="tour" id="tour">
+      <div class="tour-body">
+        <div class="tour-list" id="tourList" role="tablist" aria-orientation="vertical" aria-label="Modules de Wakey"></div>
+        <div class="tour-stage hud">
+
+          <div class="tour-panel" id="tp-mod" data-tour="🛡️|Modération|Ban, kick, mute, logs">
+            <div class="mock">
+              <div class="mockbox"><div class="ch"># logs-modération</div>
+                <div class="msg"><div class="av bot"><img src="bot-avatar.png" data-bot-avatar alt="" width="40" height="40"></div><div><b class="botn"><span data-bot-name>Wakey</span></b> <span class="tag">BOT</span>
+                  <div class="embed warn"><b>🔨 Membre exclu</b><p>Marc a été exclu par Sofia.</p><p class="sm">Raison : spam de liens · détecté par l'anti-liens</p></div></div></div>
+              </div>
+              <div class="row2"><span class="dbtn red">Bannir</span><span class="dbtn">Exclure 10 min</span><span class="dbtn">Avertir</span></div>
+            </div>
+            <div class="tour-info"><h3>Modération complète</h3>
+              <p>Ban, kick, mute, avertissements, nettoyage, mode lent et verrouillage de salon. Anti-liens et anti-spam optionnels, avec logs dans le salon de votre choix.</p>
+              <div class="pills"><code>/ban</code><code>/kick</code><code>/mute</code><code>/warn</code><code>/clear</code><code>/slowmode</code><code>/lock</code></div></div>
+          </div>
+
+          <div class="tour-panel" id="tp-music" data-tour="🎵|Musique|File d'attente, volume">
+            <div class="mock">
+              <div class="player"><div class="cover">🎧</div>
+                <div style="flex:1;min-width:0"><div class="row"><span class="t">Lo-fi pour réviser</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+                  <div class="sm muted">Ajouté par Léa · file d'attente : 3 titres</div>
+                  <div class="bar"><i></i></div><div class="time"><span>1:18</span><span>3:24</span></div>
+                  <div class="ctl" aria-hidden="true"><span>⏮</span><span>⏯</span><span>⏭</span><span>🔁</span><span>🔀</span></div></div></div>
+            </div>
+            <div class="tour-info"><h3>Musique</h3>
+              <p>Lecture depuis un titre ou un lien, file d'attente, pause, répétition, volume et mélange.</p>
+              <div class="pills"><code>/play</code><code>/queue</code><code>/skip</code><code>/loop</code><code>/volume</code><code>/shuffle</code></div></div>
+          </div>
+
+          <div class="tour-panel" id="tp-levels" data-tour="📈|Niveaux &amp; récompenses|XP et rôles débloqués">
+            <div class="mock">
+              <div class="mockbox"><div class="msg"><div class="av bot"><img src="bot-avatar.png" data-bot-avatar alt="" width="40" height="40"></div><div><b class="botn"><span data-bot-name>Wakey</span></b> <span class="tag">BOT</span>
+                <div class="embed"><b>Niveau de Marie</b><p>Niveau <em>12</em> · Rang <em>#3</em></p><div class="xp"><i></i></div><p class="sm">840 / 1 080 XP</p></div></div></div></div>
+              <div class="row2"><span class="pill perm">Niveau 5 → rôle Actif</span><span class="pill perm">Niveau 10 → rôle Régulier</span><span class="pill perm">Niveau 20 → rôle Vétéran</span></div>
+            </div>
+            <div class="tour-info"><h3>Niveaux &amp; récompenses</h3>
+              <p>XP par message, classement du serveur et rôles débloqués automatiquement à certains niveaux.</p>
+              <div class="pills"><code>/rank</code><code>/leaderboard</code><code>/rewards</code></div></div>
+          </div>
+
+          <div class="tour-panel" id="tp-tickets" data-tour="🎫|Tickets de support|Un bouton, un salon privé">
+            <div class="mock">
+              <div class="mockbox"><div class="ch"># support</div>
+                <div class="msg"><div class="av bot"><img src="bot-avatar.png" data-bot-avatar alt="" width="40" height="40"></div><div><b class="botn"><span data-bot-name>Wakey</span></b> <span class="tag">BOT</span>
+                  <div class="embed"><b>🎫 Besoin d'aide ?</b><p>Ouvrez un ticket : un salon privé est créé pour vous et l'équipe.</p><div class="btnrow"><span class="dbtn blurple">🎫 Ouvrir un ticket</span></div></div></div></div>
+              </div>
+              <p class="tick-line">↳ #ticket-0042 créé · visible par vous et le staff · transcript envoyé à la fermeture</p>
+            </div>
+            <div class="tour-info"><h3>Tickets de support</h3>
+              <p>Un bouton, un salon privé. Catégorie et rôle staff configurables, transcript envoyé à la fermeture.</p>
+              <div class="pills"><code>/ticket setup</code><code>/ticket add</code><code>/ticket close</code></div></div>
+          </div>
+
+          <div class="tour-panel" id="tp-welcome" data-tour="👋|Accueil &amp; rôles|Bienvenue, boutons de rôles">
+            <div class="mock">
+              <div class="mockbox"><div class="ch"># bienvenue</div>
+                <div class="msg"><div class="av bot"><img src="bot-avatar.png" data-bot-avatar alt="" width="40" height="40"></div><div><b class="botn"><span data-bot-name>Wakey</span></b> <span class="tag">BOT</span>
+                  <div class="embed"><b>Bienvenue Léa !</b><p>Tu es le 128<sup>e</sup> membre. Choisis tes rôles :</p>
+                    <div class="btnrow" id="roleDemo"><button class="dbtn" type="button" aria-pressed="false" data-role="Joueur">🎮 Joueur</button><button class="dbtn" type="button" aria-pressed="false" data-role="Lycéen">🎓 Lycéen</button><button class="dbtn" type="button" aria-pressed="false" data-role="Informatique">💻 Informatique</button></div></div></div></div>
+              </div>
+              <p class="tick-line" id="roleOut" aria-live="polite">↳ Cliquez un bouton : le rôle s'ajoute ou s'enlève tout seul.</p>
+            </div>
+            <div class="tour-info"><h3>Accueil &amp; rôles</h3>
+              <p>Message de bienvenue personnalisable, autorôle et boutons pour que vos membres choisissent leurs rôles. Avec un rôle par jeu, chacun trouve ses coéquipiers : voir la soirée jeux plus bas.</p>
+              <div class="pills"><code>/config welcome</code><code>/config autorole</code><code>/rolebutton</code></div></div>
+          </div>
+
+          <div class="tour-panel" id="tp-fun" data-tour="🎉|Animation|Giveaways, sondages, rappels">
+            <div class="mock">
+              <div class="mockbox poll"><div class="msg"><div class="av bot"><img src="bot-avatar.png" data-bot-avatar alt="" width="40" height="40"></div><div style="flex:1"><b class="botn"><span data-bot-name>Wakey</span></b> <span class="tag">BOT</span>
+                <div class="embed"><b>📊 Quel jeu ce soir ?</b><div id="pollDemo">
+                  <button class="opt" type="button" data-n="0"><i></i><span>Minecraft <em class="pct">0 %</em></span></button>
+                  <button class="opt" type="button" data-n="1"><i></i><span>Mario Kart <em class="pct">0 %</em></span></button>
+                  <button class="opt" type="button" data-n="2"><i></i><span>Rocket League <em class="pct">0 %</em></span></button></div>
+                  <p class="sm" id="pollOut" aria-live="polite">Cliquez pour voter : les résultats se mettent à jour.</p></div></div></div></div>
+              <div class="row2"><span class="pill perm">🎉 Giveaway : un mois de VIP · 2 gagnants · se termine dans 2 h</span></div>
+            </div>
+            <div class="tour-info"><h3>Animation</h3>
+              <p>Giveaways, sondages jusqu'à 5 choix, rappels qui survivent aux redémarrages.</p>
+              <div class="pills"><code>/giveaway</code><code>/poll</code><code>/remind</code></div></div>
+          </div>
+
+          <div class="tour-panel" id="tp-games" data-tour="🎮|Mini-jeux|Quiz, dés, boule magique">
+            <div class="mock">
+              <div class="mockbox"><div class="msg"><div class="av bot"><img src="bot-avatar.png" data-bot-avatar alt="" width="40" height="40"></div><div><b class="botn"><span data-bot-name>Wakey</span></b> <span class="tag">BOT</span>
+                <div class="embed"><b id="gameTitle">🎱 Pose une question à la boule magique</b><p id="gameOut" aria-live="polite">Essayez-la, ou lancez un dé.</p>
+                  <div class="btnrow"><button class="dbtn blurple" type="button" id="ball">🎱 /8ball</button><button class="dbtn" type="button" id="dice">🎲 /dice</button><button class="dbtn" type="button" id="coin">🪙 /coinflip</button></div></div></div></div></div>
+            </div>
+            <div class="tour-info"><h3>Mini-jeux</h3>
+              <p>Quiz, morpion, devinettes, blagues, pierre-feuille-ciseaux, dés et boule magique pour animer vos salons, et même en message privé.</p>
+              <div class="pills"><code>/morpion</code><code>/devine</code><code>/blague</code><code>/ship</code><code>/quiz</code><code>/rps</code><code>/dice</code><code>/8ball</code></div></div>
+          </div>
+
+          <div class="tour-panel" id="tp-perms" data-tour="🔒|Selon vos permissions|Chacun voit ses commandes">
+            <div class="mock">
+              <div class="permset" id="permSet" role="group" aria-label="Choisir un profil">
+                <button class="tab active" type="button" data-p="member">Membre</button><button class="tab" type="button" data-p="mod">Modérateur</button><button class="tab" type="button" data-p="admin">Administrateur</button></div>
+              <div class="permlist" id="permList"><noscript>Les membres voient les commandes ouvertes à tous ; modérateurs et administrateurs voient en plus celles qui correspondent à leurs droits Discord.</noscript></div>
+              <p class="sm muted" id="permCount" aria-live="polite"></p>
+            </div>
+            <div class="tour-info"><h3>Selon vos permissions</h3>
+              <p>Chacun voit et utilise les commandes qui correspondent à ses droits Discord. Les autres restent masquées.</p>
+              <a class="more" href="#commands">Voir toutes les commandes</a></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="jeux" class="section" data-time="18:00" data-label="Soirée jeux" style="--tc:var(--rose)">
+    <div class="sec-head">
+      <p class="clock-tag"><time class="seg" datetime="18:00" data-seg>18:00</time><span>Soirée jeux</span></p>
+      <h2 data-decode>18 h, on lance une partie.</h2>
+      <p>Un rôle par jeu pour se retrouver, une catégorie qui apparaît avec son salon, et des vocaux qui se créent quand vous arrivez puis disparaissent quand tout le monde est parti. Essayez :</p>
+    </div>
+    <div class="games">
+      <div class="game-pick">
+        <div class="game-grid" id="gameGrid" role="group" aria-label="Rôles de jeux à essayer">
+          <button class="game" type="button" aria-pressed="false" data-game="minecraft" data-emoji="⛏️" data-name="Minecraft" style="--gc:#5fd068"><span class="check" aria-hidden="true"></span><span class="ge" aria-hidden="true">⛏️</span><b>Minecraft</b><small>Rôle @⛏️ Minecraft</small></button>
+          <button class="game" type="button" aria-pressed="false" data-game="fortnite" data-emoji="🪂" data-name="Fortnite" style="--gc:#b07cff"><span class="check" aria-hidden="true"></span><span class="ge" aria-hidden="true">🪂</span><b>Fortnite</b><small>Rôle @🪂 Fortnite</small></button>
+          <button class="game" type="button" aria-pressed="false" data-game="valorant" data-emoji="🎯" data-name="Valorant" style="--gc:#ff4f62"><span class="check" aria-hidden="true"></span><span class="ge" aria-hidden="true">🎯</span><b>Valorant</b><small>Rôle @🎯 Valorant</small></button>
+          <button class="game" type="button" aria-pressed="false" data-game="league-of-legends" data-emoji="⚔️" data-name="League of Legends" style="--gc:#d6b56d"><span class="check" aria-hidden="true"></span><span class="ge" aria-hidden="true">⚔️</span><b>League of Legends</b><small>Rôle @⚔️ League of Legends</small></button>
+          <button class="game" type="button" aria-pressed="false" data-game="rocket-league" data-emoji="🚗" data-name="Rocket League" style="--gc:#3aa0ff"><span class="check" aria-hidden="true"></span><span class="ge" aria-hidden="true">🚗</span><b>Rocket League</b><small>Rôle @🚗 Rocket League</small></button>
+          <button class="game" type="button" aria-pressed="false" data-game="gta-v" data-emoji="🚓" data-name="GTA V" style="--gc:#ffa23a"><span class="check" aria-hidden="true"></span><span class="ge" aria-hidden="true">🚓</span><b>GTA V</b><small>Rôle @🚓 GTA V</small></button>
+          <button class="game" type="button" aria-pressed="false" data-game="call-of-duty" data-emoji="🪖" data-name="Call of Duty" style="--gc:#a9b98c"><span class="check" aria-hidden="true"></span><span class="ge" aria-hidden="true">🪖</span><b>Call of Duty</b><small>Rôle @🪖 Call of Duty</small></button>
+          <button class="game" type="button" aria-pressed="false" data-game="ea-fc" data-emoji="⚽" data-name="EA FC" style="--gc:#22e3a5"><span class="check" aria-hidden="true"></span><span class="ge" aria-hidden="true">⚽</span><b>EA FC</b><small>Rôle @⚽ EA FC</small></button>
+        </div>
+        <ul class="ticks games-ticks">
+          <li>Chaque jeu a son rôle, que l'on mentionne pour trouver des coéquipiers.</li>
+          <li>Dans « ➕ Créer un vocal », personne ne parle : Wakey crée votre salon et vous y déplace.</li>
+          <li>Le créateur renomme son salon, limite les places et peut expulser quelqu'un.</li>
+          <li>Le salon disparaît dès qu'il est vide, même si le bot a redémarré entre-temps.</li>
+        </ul>
+        <div class="pills"><code>/config vocal</code><code>/vocal expulser</code><code>/vocal autoriser</code><code>/quiz</code><code>/rps</code><code>/dice</code></div>
+        <a class="guide-teaser" href="guides/call-of-duty/"><span class="gt-k">Nouveau sur le site</span><b>Le guide Call of Duty</b><span>Tous les jeux de la série, une page par mode et par carte : les secrets, les missions, et pour chaque carte Zombies la quête principale.</span></a>
+      </div>
+      <div class="server" id="vcDemo">
+        <div class="server-head"><span>🌅 Votre serveur</span><span class="server-online"><i></i>128 en ligne</span></div>
+        <div class="server-body" id="gameCats"><p class="vc-empty" id="vcEmpty">Choisissez un jeu : sa catégorie apparaît ici.</p></div>
+        <div class="server-foot">
+          <div class="row2"><button class="dbtn" type="button" id="vcFriend" disabled>👋 Un ami vous rejoint</button><button class="dbtn" type="button" id="vcKick" disabled>👢 Expulser</button><button class="dbtn red" type="button" id="vcLeave" disabled>Tout le monde quitte</button></div>
+          <p class="tick-line" id="vcOut" aria-live="polite">↳ Cliquez sur « ➕ Créer un vocal » dans une catégorie.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="commands" class="section" data-time="22:00" data-label="Fin de soirée" style="--tc:var(--violet)">
+    <div class="sec-head">
+      <p class="clock-tag"><time class="seg" datetime="22:00" data-seg>22:00</time><span>Fin de soirée</span></p>
+      <h2 data-decode>Pour les curieux : toutes les commandes</h2>
+      <p>Tapez <code>/</code> dans Discord et laissez l'autocomplétion vous guider. Ici, les commandes sont rangées par groupe, puis par catégorie.</p>
+    </div>
+    <div class="cmd-panel hud">
+    <div class="cmd-bar">
+      <div class="tabs groups" id="groups"></div>
+      <input id="cmdSearch" type="search" placeholder="Chercher : ban, play, subnet…" aria-label="Chercher une commande" autocomplete="off">
+    </div>
+    <p class="cmd-info" id="cmdInfo"></p>
+    <div class="tabs" id="tabs"></div>
+    <div class="cmd-list" id="cmdList"><noscript>Activez JavaScript pour afficher la liste, ou tapez /help dans Discord.</noscript></div>
+    <p class="legend muted sm">🔒 permission Discord nécessaire pour utiliser la commande · 🔊 à utiliser depuis un salon vocal · <code>&lt;option&gt;</code> obligatoire · <code>[option]</code> facultative. Passez la souris sur une commande pour voir aussi la permission dont Wakey a besoin.</p>
+    </div>
+  </section>
+
+  <section id="backups" class="section" data-time="23:30" data-label="Avant de dormir" style="--tc:var(--violet)">
+    <div class="split hud">
+      <div>
+        <p class="clock-tag"><time class="seg" datetime="23:30" data-seg>23:30</time><span>Avant de dormir</span></p>
+        <h2 data-decode>Un backupID, et vous dormez tranquille</h2>
+        <p class="muted">Les réglages d'un serveur (salon de bienvenue, logs, tickets, rôles…) sont liés à ses propres salons et rôles. Wakey enregistre leurs <b>noms</b>, pas leurs identifiants : un backup est donc réutilisable sur un autre serveur, ou après un incident.</p>
+        <ul class="ticks">
+          <li>Rôles, catégories, salons et configuration du bot</li>
+          <li>Restauration au choix : configuration, structure, ou tout</li>
+          <li>Rien n'est supprimé : Wakey ajoute seulement ce qui manque</li>
+          <li>Les éléments introuvables sont listés pour être réglés avec <code>/config</code></li>
+        </ul>
+      </div>
+      <div class="flow">
+        <div class="flow-step"><span class="num">1</span><div><b>Créer</b><code>/backup create</code></div></div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-step id"><span class="num">🔑</span><div><b>Vous recevez un ID</b><code>WK-3F9A1C</code></div></div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-step"><span class="num">2</span><div><b>Restaurer ailleurs</b><code>/backup load backupid:WK-3F9A1C</code></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="section" data-time="00:00" data-label="Minuit" style="--tc:var(--sun)">
+    <div class="sec-head">
+      <p class="clock-tag"><time class="seg" datetime="00:00" data-seg>00:00</time><span>Minuit</span></p>
+      <h2 data-decode>Demain matin, votre serveur se réveille avec Wakey</h2>
+      <p>Trois étapes, deux minutes.</p>
+    </div>
+    <div class="steps hud">
+      <div class="step"><span class="num">1</span><h3>Invitez Wakey</h3><p>Cliquez sur « Ajouter à Discord » et choisissez votre serveur.</p></div>
+      <div class="step"><span class="num">2</span><h3>Configurez</h3><p>Utilisez <code>/config view</code> puis réglez accueil, logs, tickets et niveaux. Ou chargez un backup.</p></div>
+      <div class="step"><span class="num">3</span><h3>Profitez</h3><p>Tapez <code>/help</code> pour voir les commandes que vous pouvez utiliser, ou <code>/apprendre</code> pour commencer un cours.</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="support">
+      <div>
+        <h2>Une question ? Un bug ? Une idée ?</h2>
+        <p>Rejoignez le serveur de support : on vous répond, vous pouvez proposer des fonctionnalités et suivre les nouveautés de Wakey.</p>
+      </div>
+      <div class="cta">
+        <a href="#" class="btn white lg" data-support>Rejoindre le serveur</a>
+        <a href="#" class="btn outline lg" data-invite>Ajouter le bot</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="section narrow">
+    <div class="sec-head"><h2>Questions fréquentes</h2></div>
+    <div class="faq">
+      <details><summary>Wakey est-il gratuit ?</summary><p>Oui, toutes les fonctionnalités décrites sur cette page sont gratuites.</p></details>
+      <details><summary>Quelles permissions demande le bot ?</summary><p>Uniquement celles utiles à ses modules : gérer les messages, les salons et les rôles, expulser/bannir/mettre en sourdine, et se connecter en vocal pour la musique. Gérer les rôles et salons est nécessaire pour les tickets et la restauration de backups.</p></details>
+      <details><summary>Pourquoi je ne vois pas certaines commandes ?</summary><p>Les commandes de modération, de configuration ou de sauvegarde demandent une permission Discord (bannir des membres, gérer le serveur, administrateur…). Discord masque celles que vous ne pouvez pas utiliser, <code>/help</code> les met de côté, et Wakey revérifie vos droits à chaque utilisation. Les cours, QCM et calculateurs sont ouverts à tout le monde.</p></details>
+      <details><summary>Que puis-je apprendre avec Wakey ?</summary><p>Vingt-sept matières en cinq familles. <strong>Lycée</strong> (Seconde, Première, Terminale) : mathématiques, physique-chimie, SVT, français, histoire-géographie, philosophie, anglais, SES, enseignement scientifique, EMC, et méthodes &amp; bac, avec <code>/maths</code>, <code>/physique</code>, <code>/svt</code>, <code>/francais</code>, <code>/histgeo</code>, <code>/philo</code>, <code>/anglais</code>, <code>/ses</code>, <code>/ensci</code>, <code>/emc</code> et <code>/methodes</code>. <strong>Spécialités et options</strong> : NSI, HGGSP, HLP, sciences de l'ingénieur, arts, EPPCS, latin et grec, avec <code>/nsi</code>, <code>/hggsp</code>, <code>/hlp</code>, <code>/si</code>, <code>/arts</code>, <code>/eppcs</code> et <code>/lca</code> (les maths expertes et complémentaires sont dans <code>/maths</code>, les spécialités LLCER et AMC dans <code>/anglais</code>). <strong>Langues</strong>, pour apprendre depuis zéro : espagnol et allemand, avec <code>/espagnol</code> et <code>/allemand</code>. <strong>Métiers</strong> : commerce et vente, et électricité (MELEC), avec <code>/commerce</code> et <code>/melec</code>. <strong>Informatique</strong> : réseau, système, sécurité, programmation et matériel PC, avec <code>/reseau</code>, <code>/systeme</code>, <code>/securite</code>, <code>/dev</code> et <code>/materiel</code>. Cherchez dans tout avec <code>/apprendre</code>. Le détail est dans la section <a href="#learn">Apprendre</a>, ou sur la page <a href="cours/">Cours</a>.</p></details>
+      <details><summary>Comment marchent les vocaux à la demande ?</summary><p>Créez un salon vocal, par exemple « ➕ Créer un vocal », puis choisissez-le avec <code>/config vocal</code>. Quand un membre le rejoint, Wakey crée un salon vocal à son nom dans la même catégorie, avec les mêmes accès, et l'y déplace. Personne ne peut parler dans « ➕ Créer un vocal » : on y passe juste le temps d'être déplacé. Le créateur peut renommer son salon, limiter les places et expulser quelqu'un avec le menu posté dans le chat du salon ou <code>/vocal expulser</code> : la personne est déconnectée et ne peut plus revenir (<code>/vocal autoriser</code> pour annuler). Dès qu'il n'y a plus personne, le salon est supprimé. Si Wakey redémarre, il supprime au démarrage les salons restés vides et garde ceux où il reste du monde. Il lui faut les permissions « Gérer les salons » et « Déplacer des membres ».</p></details>
+      <details><summary>Les cours sont-ils fiables ?</summary><p>Ce sont des fiches de synthèse écrites pour comprendre les bases, pas des références exhaustives : pour une décision importante, vérifiez dans la documentation officielle. Les fiches de lycée sont des repères de révision : programmes, épreuves et règles du bac évoluent, vérifiez sur eduscol.education.fr et education.gouv.fr.</p></details>
+      <details><summary>Que contient un backup ?</summary><p>Les rôles (nom, couleur, permissions), les catégories, les salons textuels et vocaux, et la configuration de Wakey. Les messages, les membres, les emojis et les permissions propres à chaque salon ne sont pas sauvegardés.</p></details>
+      <details><summary>Mon backupID est-il sécurisé ?</summary><p>Seuls les administrateurs peuvent créer et charger un backup, mais toute personne administratrice connaissant l'ID peut le charger. Gardez-le privé. Vous pouvez le supprimer à tout moment avec <code>/backup delete</code>.</p></details>
+      <details><summary>Quelles données sont stockées ?</summary><p>Les réglages du serveur, les niveaux et avertissements, les rappels, giveaways et backups. Consultez la <a href="privacy.html">politique de confidentialité</a>.</p></details>
+      <details><summary>Comment signaler un problème ?</summary><p>Rendez-vous sur le serveur de support et décrivez le souci avec la commande utilisée.</p></details>
+    </div>
+  </section>
+</main>
+<div class="hud-clock off" id="hudClock">
+  <nav class="hud-menu" id="hudMenu" aria-label="Une journée avec Wakey" hidden></nav>
+  <button class="hud-btn" id="hudBtn" type="button" aria-expanded="false" aria-controls="hudMenu" aria-label="Les moments de la journée"><time class="seg blink" id="hudTime" data-seg>07:00</time><span class="hud-label" id="hudLabel">Réveil</span><span class="hud-bar" aria-hidden="true"><i></i></span></button>
+</div>
+<footer class="footer">
+  <div class="foot-inner">
+    <div class="foot-brand"><a href="./#top" class="brand"><img class="logo-img" src="logo.png" alt="" width="36" height="36"><span data-bot-name>Wakey</span></a><p>Le bot Discord qui veille sur votre communauté, du réveil à minuit. Et des cours gratuits pour apprendre.</p></div>
+    <div class="foot-cols">
+      <div class="foot-col"><b>Wakey</b><a href="#" data-invite>Ajouter le bot</a><a href="#" data-support>Serveur de support</a><a href="./#features">Fonctionnalités</a><a href="./#jeux">Soirée jeux</a><a href="./#commands">Commandes</a><a href="./#backups">Backups</a><a href="./#faq">FAQ</a></div>
+      <div class="foot-col"><b>Guides de jeux</b><a href="guides/call-of-duty/">Call of Duty</a><a href="guides/call-of-duty/zombies.html">Cartes Zombies</a><a href="guides/call-of-duty/black-ops-7/">Black Ops 7</a><a href="guides/minecraft/">Minecraft</a><a href="guides/minecraft/minecraft-dungeons-2/">Dungeons II</a><a href="guides/cyberpunk/">Cyberpunk</a><a href="guides/cyberpunk/cyberpunk-2077/fins.html">Les fins de 2077</a><a href="guides/valheim/">Valheim</a><a href="guides/satisfactory/">Satisfactory</a><a href="guides/gta/">GTA V et Online</a><a href="guides/fortnite/">Fortnite</a><a href="guides/green-hell/">Green Hell</a><a href="guides/sons-of-the-forest/">Sons of the Forest</a><a href="guides/saints-row/">Saints Row</a><a href="guides/house-flipper/">House Flipper</a><a href="guides/heartopia/">Heartopia</a><a href="guides/it-takes-two/">It Takes Two</a><a href="guides/supermarket-together/">Supermarket Together</a><a href="guides/outlast/">Outlast</a><a href="guides/once-human/">Once Human</a><a href="guides/les-sims/">Les Sims</a></div>
+      <div class="foot-col"><b>Cours de lycée</b><a href="cours/maths/">Mathématiques</a><a href="cours/physique/">Physique-chimie</a><a href="cours/svt/">SVT</a><a href="cours/francais/">Français</a><a href="cours/histgeo/">Histoire-géo</a><a href="cours/philo/">Philosophie</a><a href="cours/anglais/">Anglais</a><a href="cours/ses/">SES</a><a href="cours/methodes/">Méthodes &amp; Bac</a><a href="cours/ensci/">Enseignement scientifique</a><a href="cours/emc/">EMC</a></div>
+      <div class="foot-col"><b>Spécialités</b><a href="cours/nsi/">NSI</a><a href="cours/hggsp/">HGGSP</a><a href="cours/hlp/">HLP</a><a href="cours/si/">Sciences de l'ingénieur</a><a href="cours/arts/">Arts</a><a href="cours/eppcs/">EPPCS</a><a href="cours/lca/">Latin et grec</a></div>
+      <div class="foot-col"><b>Collège, bac techno, supérieur</b><a href="cours/colfrancais/">Français (collège)</a><a href="cours/colmaths/">Maths (collège)</a><a href="cours/colhistgeo/">Histoire-géo (collège)</a><a href="cours/colsciences/">Sciences (collège)</a><a href="cours/colanglais/">Anglais (collège)</a><a href="cours/brevet/">Brevet et orientation</a><a href="cours/stmg/">STMG</a><a href="cours/sti2d/">STI2D</a><a href="cours/st2s/">ST2S</a><a href="cours/stl/">STL</a><a href="cours/techno/">STD2A, STHR, STAV, S2TMD</a><a href="cours/etudessup/">Réussir le supérieur</a><a href="cours/supmaths/">Maths du supérieur</a><a href="cours/compta/">Comptabilité</a><a href="cours/droit/">Droit</a></div>
+      <div class="foot-col"><b>Langues et métiers</b><a href="cours/espagnol/">Espagnol</a><a href="cours/allemand/">Allemand</a><a href="cours/commerce/">Commerce</a><a href="cours/melec/">MELEC</a><a href="cours/pse/">PSE</a><a href="cours/ecogestion/">Éco-gestion</a><a href="cours/agora/">AGOrA</a><a href="cours/assp/">ASSP</a><a href="cours/cuisine/">Cuisine</a><a href="cours/auto/">Maintenance auto</a></div>
+      <div class="foot-col"><b>Informatique</b><a href="cours/reseau/">Réseau</a><a href="cours/systeme/">Système</a><a href="cours/securite/">Sécurité</a><a href="cours/dev/">Programmation</a><a href="cours/materiel/">Matériel</a></div>
+      <div class="foot-col"><b>Informations</b><a href="a-propos.html">À propos</a><a href="methode.html">Notre méthode</a><a href="contact.html">Contact</a><a href="privacy.html">Confidentialité</a><a href="terms.html">Conditions d'utilisation</a></div>
+    </div>
+  </div>
+  <p class="legal">© <span id="year"></span> <span data-bot-name>Wakey</span> · Non affilié à Discord Inc.</p>
+</footer>
+<script src="data.js?v=79309515"></script>
+<script src="script.js?v=79309515"></script>
+</body>
+</html>

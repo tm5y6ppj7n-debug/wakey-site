@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0e1420">
+<title>Wakey Strike</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="activite.css">
+</head>
+<body>
+<canvas id="view" aria-label="Vue du jeu"></canvas>
+<canvas id="hud" aria-hidden="true"></canvas>
+<main id="ui" aria-live="polite">
+  <div class="screen center"><div class="spin" aria-hidden="true"></div><p>Connexion à Discord…</p></div>
+</main>
+<div id="touch" hidden>
+  <div class="stick" id="stick"><div class="knob"></div></div>
+  <button class="tbtn fire" id="tfire" aria-label="Tirer">🔫</button>
+  <button class="tbtn reload" id="treload" aria-label="Recharger">↻</button>
+  <button class="tbtn swap" id="tswap" aria-label="Changer d'arme">⇄</button>
+  <button class="tbtn tboard" id="tboard" aria-label="Scores">☰</button>
+</div>
+<script src="activite.js"></script>
+</body>
+</html>
