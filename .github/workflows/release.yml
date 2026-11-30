@@ -90,5 +90,6 @@ jobs:
           ipa=""; if [ -f ios-out/Wakey-ios.ipa ]; then cp ios-out/Wakey-ios.ipa out/Wakey-ios.ipa; ipa=$'\n- **IPA iPhone / iPad** : non signée ; installe-la avec Sideloadly ou AltStore et ton identifiant Apple (à refaire tous les 7 jours avec un compte gratuit).'; fi
           (cd out && sha256sum * > SHA256SUMS.txt)
           sums=$(sed 's/^/    /' out/SHA256SUMS.txt)
-          notes=$(printf 'Construit par GitHub depuis ce code (commit %s).\n\n- **Wakey.exe** : appli Windows 10/11 (cours, guides de jeux, QCM, hors ligne compris), rien à installer.\n- **APK Android** : appli %s.%s\n\nEmpreintes SHA-256 :\n\n%s\n\nVérifier sur Windows : `certutil -hashfile Wakey.exe SHA256`' "${GITHUB_SHA::7}" "$kind" "$ipa" "$sums")
+          news=""; if [ -s NOUVEAUTES.md ]; then news=$(printf '## Ce qui change\n\n%s\n\n## Les fichiers\n\n' "$(head -c 4000 NOUVEAUTES.md)"); fi
+          notes=$(printf '%s\n\nConstruit par GitHub depuis ce code (commit %s).\n\n- **Wakey.exe** : appli Windows 10/11 (cours, guides de jeux, QCM, hors ligne compris), rien à installer.\n- **APK Android** : appli %s.%s\n\nEmpreintes SHA-256 :\n\n%s\n\nVérifier sur Windows : `certutil -hashfile Wakey.exe SHA256`' "$news" "${GITHUB_SHA::7}" "$kind" "$ipa" "$sums")
           gh release create "v$v" out/* --title "Wakey $v" --notes "$notes" --latest
