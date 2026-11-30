@@ -13,6 +13,7 @@ Il est publié pour que chacun puisse vérifier ce qu'il contient : rien de cach
 |---|---|
 | `site/` | Le site tel qu'il est en ligne : pages HTML, styles, scripts, guides, cours. |
 | `android/` | L'appli Android : elle affiche le contenu du site (`site/app`), hors ligne compris. |
+| `minecraft/` | Le plugin du chat de proximité Minecraft (Java : Paper, Spigot, Purpur, Geyser) et l'add-on Bedrock. Mode d'emploi : [wakey-bot.fr/minecraft](https://wakey-bot.fr/minecraft/). |
 | `ios/` | L'appli iPhone / iPad : le site wakey-bot.fr dans une appli (les liens externes s'ouvrent dans Safari). |
 | `windows/` | L'appli Windows (`Wakey.exe`) : une appli native (Go, fenêtre Win32 dessinée avec GDI+, aucune dépendance) qui affiche les cours, les guides de jeux et les QCM du site, hors ligne compris. |
 
@@ -22,7 +23,7 @@ Chaque version est dans les **[Releases](../../releases)** : `Wakey.exe` (Window
 empreintes SHA-256. Ils sont **construits par GitHub depuis ce code** (Actions → « Version ») : tu peux lire
 exactement ce qu'ils font. L'appli Android se met à jour par le Play Store ou par une nouvelle release.
 
-Sommaire : [Android](#installer-sur-android) · [iPhone / iPad](#installer-sur-iphone--ipad) · [Windows](#installer-sur-windows)
+Sommaire : [Android](#installer-sur-android) · [iPhone / iPad](#installer-sur-iphone--ipad) · [Windows](#installer-sur-windows) · [Plugin Minecraft](#plugin-minecraft--le-chat-de-proximité)
 
 ## Installer sur Android
 
@@ -109,6 +110,23 @@ Vérifier un fichier sur Windows :
 ```
 certutil -hashfile Wakey.exe SHA256
 ```
+
+
+## Plugin Minecraft : le chat de proximité
+
+Les joueurs proches dans le jeu s'entendent sur Discord : Wakey les répartit dans des salons vocaux selon leur distance.
+
+- `WakeyProximite.jar` : Paper, Spigot, Purpur 1.18+ (Java 17+). Les joueurs Bedrock qui passent par **Geyser** et
+  Floodgate sont pris en charge.
+- `WakeyProximite-Bedrock.mcpack` : serveur Bedrock dédié (pack de comportement, API bêta).
+
+1. Active l'option dans le [tableau de bord](https://dashboard.wakey-bot.fr) (onglet **Minecraft**) et génère la clé.
+2. Mets le plugin dans `plugins/`, redémarre, puis tape `wakey cle TA_CLÉ` dans la console.
+3. Chaque joueur : `/minecraft lier` sur Discord, puis `/wakey lier CODE` en jeu, et il rejoint 🎧 Proximité Minecraft.
+
+Le mode d'emploi complet (Bedrock dédié compris) : [wakey-bot.fr/minecraft](https://wakey-bot.fr/minecraft/).
+Rien n'est enregistré côté Wakey : les positions servent seulement au calcul, et le lien joueur ↔ Discord reste sur le
+serveur Minecraft (`plugins/WakeyProximite/liens.yml`).
 
 ## Ce qui n'est pas ici
 

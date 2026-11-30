@@ -1,0 +1,20 @@
+name: WakeyProximite
+version: '${project.version}'
+main: fr.wakeybot.proximite.WakeyProximite
+api-version: '1.18'
+description: Chat de proximité Minecraft sur Discord avec le bot Wakey (les joueurs proches s'entendent)
+website: https://wakey-bot.fr/minecraft/
+authors: [Wakey]
+softdepend: [Geyser-Spigot, floodgate]
+commands:
+  wakey:
+    description: Chat de proximité Wakey (lier, delier, statut ; admin : cle, recharger)
+    usage: /wakey <lier CODE|delier|statut|cle CLÉ|recharger>
+    aliases: [wk]
+permissions:
+  wakey.utiliser:
+    description: Lier son compte et utiliser le chat de proximité
+    default: true
+  wakey.admin:
+    description: Régler la clé de connexion et recharger le plugin
+    default: op

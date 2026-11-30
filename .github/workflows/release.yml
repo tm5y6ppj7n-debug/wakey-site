@@ -31,8 +31,30 @@ jobs:
         with:
           name: ipa
           path: ios/Wakey-ios.ipa
+  minecraft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - name: Plugin Minecraft Java (Paper, Spigot, Purpur ; Bedrock par Geyser)
+        run: mvn -B -q -f minecraft/java/pom.xml package
+      - name: Add-on Bedrock (serveur Bedrock dédié)
+        run: |
+          mkdir -p mc-out
+          cp minecraft/java/target/WakeyProximite.jar mc-out/
+          (cd minecraft/bedrock/WakeyProximite && zip -qr ../../../mc-out/WakeyProximite-Bedrock.mcpack .)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: minecraft
+          path: mc-out/*
   release:
-    needs: ios
+    needs: [ios, minecraft]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
@@ -78,6 +100,11 @@ jobs:
         with:
           name: ipa
           path: ios-out
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: minecraft
+          path: mc-out
       - name: Publier la release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -88,8 +115,9 @@ jobs:
           elif ls android/app/build/outputs/apk/debug/*.apk >/dev/null 2>&1; then cp android/app/build/outputs/apk/debug/*.apk out/Wakey-android-test.apk; kind="de test (signature de débogage : désinstalle la version du Play Store avant)"
           else kind="absente de cette version (la construction a échoué : voir l'onglet Actions)"; echo "::warning::APK non construite"; fi
           ipa=""; if [ -f ios-out/Wakey-ios.ipa ]; then cp ios-out/Wakey-ios.ipa out/Wakey-ios.ipa; ipa=$'\n- **IPA iPhone / iPad** : non signée ; installe-la avec Sideloadly ou AltStore et ton identifiant Apple (à refaire tous les 7 jours avec un compte gratuit).'; fi
+          mc=""; if [ -f mc-out/WakeyProximite.jar ]; then cp mc-out/WakeyProximite.jar mc-out/WakeyProximite-Bedrock.mcpack out/ 2>/dev/null || cp mc-out/WakeyProximite.jar out/; mc=$'\n- **Plugin Minecraft** (chat de proximité Discord) : `WakeyProximite.jar` pour Paper, Spigot, Purpur 1.18+ (joueurs Bedrock compris avec Geyser), et `WakeyProximite-Bedrock.mcpack` pour un serveur Bedrock dédié. Mode d\'emploi : https://wakey-bot.fr/minecraft/'; fi
           (cd out && sha256sum * > SHA256SUMS.txt)
           sums=$(sed 's/^/    /' out/SHA256SUMS.txt)
           news=""; if [ -s NOUVEAUTES.md ]; then news=$(printf '## Ce qui change\n\n%s\n\n## Les fichiers\n\n' "$(head -c 4000 NOUVEAUTES.md)"); fi
-          notes=$(printf '%s\n\nConstruit par GitHub depuis ce code (commit %s).\n\n- **Wakey.exe** : appli Windows 10/11 (cours, guides de jeux, QCM, hors ligne compris), rien à installer.\n- **APK Android** : appli %s.%s\n\nEmpreintes SHA-256 :\n\n%s\n\nVérifier sur Windows : `certutil -hashfile Wakey.exe SHA256`' "$news" "${GITHUB_SHA::7}" "$kind" "$ipa" "$sums")
+          notes=$(printf '%s\n\nConstruit par GitHub depuis ce code (commit %s).\n\n- **Wakey.exe** : appli Windows 10/11 (cours, guides de jeux, QCM, hors ligne compris), rien à installer.\n- **APK Android** : appli %s.%s\n\nEmpreintes SHA-256 :\n\n%s\n\nVérifier sur Windows : `certutil -hashfile Wakey.exe SHA256`' "$news" "${GITHUB_SHA::7}" "$kind" "$ipa$mc" "$sums")
           gh release create "v$v" out/* --title "Wakey $v" --notes "$notes" --latest

@@ -1,6 +1,5 @@
-- Nouveau : l'appli iPhone et iPad (IPA à installer avec Sideloadly, mode d'emploi illustré dans le README)
-- Wakey en direct et les dernières nouveautés dans toutes les applis (Windows, Android, iPhone) et sur le site
-- Windows : Wakey se met dans le menu Démarrer, tape « Wakey » dans la recherche Windows
-- Windows : défilement fluide, calé sur l'écran
-- Android : accueil redessiné (en-tête dégradé, chiffres en direct, nouveautés)
-- Site : section « Les applis » avec les 3 téléchargements, et le tableau de bord mis en avant
+- Nouveau : le chat de proximité Minecraft. Les joueurs proches dans le jeu s'entendent sur Discord
+- Plugin Java WakeyProximite.jar (Paper, Spigot, Purpur 1.18+, joueurs Bedrock compris avec Geyser)
+- Add-on WakeyProximite-Bedrock.mcpack pour les serveurs Bedrock dédiés
+- Mode d'emploi complet sur wakey-bot.fr/minecraft et dans le README
+- Site : page Proximité Minecraft, liens Tableau de bord et Les applis dans l'en-tête et le pied de page, confidentialité à jour

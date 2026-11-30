@@ -1,0 +1,18 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  Wakey Proximité : le chat de proximité Minecraft sur Discord
+#  Mode d'emploi complet : https://wakey-bot.fr/minecraft/
+# ─────────────────────────────────────────────────────────────────────────────
+
+# La clé de connexion de TON serveur Discord.
+# Tableau de bord Wakey (https://dashboard.wakey-bot.fr) → ton serveur → onglet « Minecraft » → « Générer la clé ».
+# Colle-la ici entre les guillemets, ou tape dans la console : wakey cle TA_CLE
+cle: ""
+
+# Toutes les combien de secondes les positions sont envoyées (1 = le plus réactif).
+intervalle-secondes: 1
+
+# Afficher au-dessus de la barre d'action combien de joueurs on entend (« 🔊 Tu entends 2 joueurs »).
+barre-action: true
+
+# Adresse du service Wakey (ne change pas, sauf si on te le demande).
+adresse: "https://wakey-bot.fr/api/mc/sync"
