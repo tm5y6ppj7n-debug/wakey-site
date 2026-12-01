@@ -1,2 +1,2 @@
-- Guides des jeux vérifiés au 1er décembre 2026 : deuxième correctif de GTA VI (117 corrections), correctifs 1.0.30 à 1.0.32 de Valheim, saison 5 de Once Human et serveurs permanents à jour, événements de novembre de Heartopia, mise à jour et kits de décembre des Sims 4, Outlast Trials, Cyberpunk 2, Fortnite (compte à rebours d'Out of Time) et Minecraft (pré-versions de Deep Freeze).
-- Cours : calendrier complet de Parcoursup 2027 et date des résultats du bac.
+- Guide Fortnite : nouvelle page « Ce qui arrive » avec le chapitre 8, l'événement Out of Time, la Fête hivernale 2026 et les prochaines mises à jour, en séparant l'officiel des fuites, avec les sources.
+- Fortnite : Ballistic et Rocket Racing indiqués comme fermés.
