@@ -1,5 +1,2 @@
-- Nouveau : le chat de proximité Minecraft. Les joueurs proches dans le jeu s'entendent sur Discord
-- Plugin Java WakeyProximite.jar (Paper, Spigot, Purpur 1.18+, joueurs Bedrock compris avec Geyser)
-- Add-on WakeyProximite-Bedrock.mcpack pour les serveurs Bedrock dédiés
-- Mode d'emploi complet sur wakey-bot.fr/minecraft et dans le README
-- Site : page Proximité Minecraft, liens Tableau de bord et Les applis dans l'en-tête et le pied de page, confidentialité à jour
+- Guides des jeux vérifiés au 1er décembre 2026 : deuxième correctif de GTA VI (117 corrections), correctifs 1.0.30 à 1.0.32 de Valheim, saison 5 de Once Human et serveurs permanents à jour, événements de novembre de Heartopia, mise à jour et kits de décembre des Sims 4, Outlast Trials, Cyberpunk 2, Fortnite (compte à rebours d'Out of Time) et Minecraft (pré-versions de Deep Freeze).
+- Cours : calendrier complet de Parcoursup 2027 et date des résultats du bac.
