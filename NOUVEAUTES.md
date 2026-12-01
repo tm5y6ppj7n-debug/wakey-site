@@ -1,2 +1,4 @@
-- Guide Fortnite : nouvelle page « Ce qui arrive » avec le chapitre 8, l'événement Out of Time, la Fête hivernale 2026 et les prochaines mises à jour, en séparant l'officiel des fuites, avec les sources.
-- Fortnite : Ballistic et Rocket Racing indiqués comme fermés.
+- Fortnite : il n'y aura pas de chapitre 8. Après l'événement Out of Time du 5 décembre arrive Fortnite Infinite, saison 1 (première image, ce qui est officiel et ce qui ne l'est pas, avec les sources).
+- Call of Duty : la Saison 1 Reloaded de Modern Warfare 4 et Warzone sort le 2 décembre à 18 h (cartes Ministry et Overflow, JAK 12, DMZ sans joueurs adverses, événement de Noël, essai gratuit du 18 au 21 décembre).
+- GTA VI : les changements cachés du correctif du 30 novembre. Minecraft, Once Human : mises à jour.
+- Cours : ce qui change au brevet 2027 (épreuves le matin, programme de 3e, sujets de référence).
