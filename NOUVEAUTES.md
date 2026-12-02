@@ -1,4 +1,2 @@
-- Fortnite : il n'y aura pas de chapitre 8. Après l'événement Out of Time du 5 décembre arrive Fortnite Infinite, saison 1 (première image, ce qui est officiel et ce qui ne l'est pas, avec les sources).
-- Call of Duty : la Saison 1 Reloaded de Modern Warfare 4 et Warzone sort le 2 décembre à 18 h (cartes Ministry et Overflow, JAK 12, DMZ sans joueurs adverses, événement de Noël, essai gratuit du 18 au 21 décembre).
-- GTA VI : les changements cachés du correctif du 30 novembre. Minecraft, Once Human : mises à jour.
-- Cours : ce qui change au brevet 2027 (épreuves le matin, programme de 3e, sujets de référence).
+- Fortnite Infinite : la nouvelle carte (Loop Island selon plusieurs sites), la tenue dorée offerte aux joueurs présents à l'événement du 5 décembre, ce qu'on attend du passe de combat.
+- Once Human 3.2.2 (vue à la première personne, teintures, serveurs personnalisés), Heartopia (My Little Pony jusqu'au 27 décembre), GTA Online (pas encore de mise à jour d'hiver, bonus de la semaine), Minecraft (Deep Freeze toujours prévu en décembre).
