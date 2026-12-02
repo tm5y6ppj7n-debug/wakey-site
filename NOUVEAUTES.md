@@ -1,2 +1,2 @@
-- Fortnite Infinite : la nouvelle carte (Loop Island selon plusieurs sites), la tenue dorée offerte aux joueurs présents à l'événement du 5 décembre, ce qu'on attend du passe de combat.
-- Once Human 3.2.2 (vue à la première personne, teintures, serveurs personnalisés), Heartopia (My Little Pony jusqu'au 27 décembre), GTA Online (pas encore de mise à jour d'hiver, bonus de la semaine), Minecraft (Deep Freeze toujours prévu en décembre).
+- L'appli iPhone (IPA) revient : elle manquait dans la version précédente, le Mac de GitHub n'ayant pas été disponible à temps.
+- Guides du 3 décembre : Fortnite Infinite (nouvelle carte, tenue dorée offerte à l'événement du 5 décembre), Once Human 3.2.2, Heartopia, GTA Online, Minecraft.

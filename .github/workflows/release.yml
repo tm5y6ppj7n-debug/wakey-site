@@ -1,6 +1,7 @@
 # À chaque mise à jour (fichier VERSION modifié) : GitHub construit l'appli Windows (Wakey.exe), l'APK Android et l'IPA
 # iPhone/iPad (non signée, à installer avec Sideloadly ou AltStore) depuis ce code, puis publie une release avec les
-# fichiers et leurs empreintes SHA-256. Si l'IPA échoue, la release part quand même sans elle.
+# fichiers et leurs empreintes SHA-256. Si l'IPA échoue (Mac de GitHub indisponible), la release part quand même sans elle :
+# « Re-run failed jobs » dans l'onglet Actions la complète ensuite.
 # Signature de l'APK (facultative) : secrets ANDROID_KEYSTORE_B64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS,
 # ANDROID_KEY_PASSWORD (Settings → Secrets and variables → Actions). Sans eux : APK de test (signature de débogage).
 name: Version
@@ -120,4 +121,9 @@ jobs:
           sums=$(sed 's/^/    /' out/SHA256SUMS.txt)
           news=""; if [ -s NOUVEAUTES.md ]; then news=$(printf '## Ce qui change\n\n%s\n\n## Les fichiers\n\n' "$(head -c 4000 NOUVEAUTES.md)"); fi
           notes=$(printf '%s\n\nConstruit par GitHub depuis ce code (commit %s).\n\n- **Wakey.exe** : appli Windows 10/11 (cours, guides de jeux, QCM, hors ligne compris), rien à installer.\n- **APK Android** : appli %s.%s\n\nEmpreintes SHA-256 :\n\n%s\n\nVérifier sur Windows : `certutil -hashfile Wakey.exe SHA256`' "$news" "${GITHUB_SHA::7}" "$kind" "$ipa$mc" "$sums")
-          gh release create "v$v" out/* --title "Wakey $v" --notes "$notes" --latest
+          if gh release view "v$v" >/dev/null 2>&1; then
+            # relance (par exemple après un IPA manquant) : on complète la release existante au lieu d'échouer
+            gh release upload "v$v" out/* --clobber && gh release edit "v$v" --notes "$notes" --latest
+          else
+            gh release create "v$v" out/* --title "Wakey $v" --notes "$notes" --latest
+          fi
