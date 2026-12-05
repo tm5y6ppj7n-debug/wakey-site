@@ -1,2 +1,3 @@
-- L'appli iPhone (IPA) revient : elle manquait dans la version précédente, le Mac de GitHub n'ayant pas été disponible à temps.
-- Guides du 3 décembre : Fortnite Infinite (nouvelle carte, tenue dorée offerte à l'événement du 5 décembre), Once Human 3.2.2, Heartopia, GTA Online, Minecraft.
+- Minecraft : Deep Freeze sort le mardi 8 décembre sur Java et Bedrock.
+- GTA Online : pas de mise à jour d'hiver cette année, seulement les bonus des fêtes et une voiture offerte du 17 décembre au 6 janvier. GTA VI : les bugs encore signalés.
+- Fortnite Infinite : à quelle heure s'attendre au retour des serveurs ce soir.
