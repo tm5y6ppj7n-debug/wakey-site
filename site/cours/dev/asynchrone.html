@@ -21,9 +21,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Figtree:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../style.css?v=3f6a1e06">
+<link rel="stylesheet" href="../../style.css?v=19585f42">
 <!--ADSENSE--><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2828563373036478" crossorigin="anonymous"></script><!--/ADSENSE-->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Asynchrone : promesses et async/await","description":"Certaines opérations (réseau, disque, base de données) prennent du temps. Plutôt que de bloquer le programme, on les lance et on reprend quand elles sont finies : c'est l'asynchrone.","inLanguage":"fr","dateModified":"2026-12-05","image":"https://wakey-bot.fr/og-image.png","mainEntityOfPage":"https://wakey-bot.fr/cours/dev/asynchrone.html","articleSection":"Programmation","keywords":"asynchrone, async, await, promise, promesse, callback, event loop, node, javascript, promise.all","author":{"@type":"Organization","name":"Wakey","url":"https://wakey-bot.fr"},"publisher":{"@type":"Organization","name":"Wakey","logo":{"@type":"ImageObject","url":"https://wakey-bot.fr/logo.png"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Asynchrone : promesses et async/await","description":"Certaines opérations (réseau, disque, base de données) prennent du temps. Plutôt que de bloquer le programme, on les lance et on reprend quand elles sont finies : c'est l'asynchrone.","inLanguage":"fr","dateModified":"2026-12-06","image":"https://wakey-bot.fr/og-image.png","mainEntityOfPage":"https://wakey-bot.fr/cours/dev/asynchrone.html","articleSection":"Programmation","keywords":"asynchrone, async, await, promise, promesse, callback, event loop, node, javascript, promise.all","author":{"@type":"Organization","name":"Wakey","url":"https://wakey-bot.fr"},"publisher":{"@type":"Organization","name":"Wakey","logo":{"@type":"ImageObject","url":"https://wakey-bot.fr/logo.png"}}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://wakey-bot.fr/"},{"@type":"ListItem","position":2,"name":"Cours","item":"https://wakey-bot.fr/cours/"},{"@type":"ListItem","position":3,"name":"Programmation","item":"https://wakey-bot.fr/cours/dev/"},{"@type":"ListItem","position":4,"name":"Asynchrone : promesses et async/await","item":"https://wakey-bot.fr/cours/dev/asynchrone.html"}]}</script>
 </head>
 <body>
@@ -73,7 +73,7 @@
     <section class="quiz" id="quiz"><h2>Teste-toi</h2><details><summary>En JavaScript, que fait `await` ?</summary><ol type="A" class="opts"><li>Il bloque tout le programme</li><li>Il attend une promesse sans bloquer le reste</li><li>Il crée un nouveau thread</li><li>Il ignore les erreurs</li></ol><p class="ans"><strong>Réponse : B. Il attend une promesse sans bloquer le reste</strong></p><p><code>await</code> met la fonction <code>async</code> en pause jusqu'à la fin de la promesse, pendant que Node.js traite autre chose.</p></details><p class="sm muted">Plus de questions dans Discord avec <code>/qcm matiere:dev</code>.</p></section>
     <section><h2>Pour aller plus loin</h2><div class="topic-grid"><a class="topic-card" href="../../cours/dev/poo.html"><b>Programmation orientée objet (POO)</b><span class="muted">La POO organise le code autour d'objets qui réunissent des données (attributs) et des comportements (méthodes). Une…</span></a><a class="topic-card" href="../../cours/dev/api-rest.html"><b>API REST</b><span class="muted">Une API REST expose des ressources (utilisateurs, messages…) via des URL, manipulées avec les méthodes HTTP. Les…</span></a></div></section>
     <nav class="pn" aria-label="Fiches voisines"><a href="../../cours/dev/poo.html"><small>← Précédent</small><b>Programmation orientée objet (POO)</b></a><a class="next" href="../../cours/dev/regex.html"><small>Suivant →</small><b>Les expressions régulières (regex)</b></a></nav>
-    <p class="sm muted updated">Fiche mise à jour le 5 décembre 2026. Une erreur, une précision à proposer ? <a href="../../contact.html">Écris-nous</a>.</p>
+    <p class="sm muted updated">Fiche mise à jour le 6 décembre 2026. Une erreur, une précision à proposer ? <a href="../../contact.html">Écris-nous</a>.</p>
   </article>
   <aside class="side">
     <div class="box"><h3>Dans cette fiche</h3><ul class="toc2"><li><a href="#s1">Callbacks, promesses, async/await</a></li><li><a href="#s2">La boucle d'événements</a></li><li><a href="#s3">Gérer les erreurs</a></li><li><a href="#s4">En parallèle ou à la suite ?</a></li><li><a href="#s5">Sur Discord</a></li><li><a href="#retenir">À retenir</a></li><li><a href="#quiz">Teste-toi</a></li></ul></div>
@@ -99,6 +99,6 @@
   <p class="legal">© <span id="year"></span> <span data-bot-name>Wakey</span> · Non affilié à Discord Inc.</p>
 </footer>
 <button class="to-top" id="toTop" aria-label="Retour en haut" type="button">↑</button>
-<script src="../../script.js?v=3f6a1e06"></script>
+<script src="../../script.js?v=19585f42"></script>
 </body>
 </html>

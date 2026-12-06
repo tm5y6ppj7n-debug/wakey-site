@@ -1,3 +1,2 @@
-- Minecraft : Deep Freeze sort le mardi 8 décembre sur Java et Bedrock.
-- GTA Online : pas de mise à jour d'hiver cette année, seulement les bonus des fêtes et une voiture offerte du 17 décembre au 6 janvier. GTA VI : les bugs encore signalés.
-- Fortnite Infinite : à quelle heure s'attendre au retour des serveurs ce soir.
+- Fortnite : la saison 1 de Fortnite Infinite en détail (ce qui s'est passé à Out of Time, la nouvelle île Barrier Bay, comment devenir un Infinite, les nouvelles armes, le passe de combat jusqu'au 3 mars 2027), et une page Fortnite Infinite dans l'historique des saisons.
+- Fortnite, ce qui arrive : les Sprites du 12 décembre, la Fête hivernale, la fin de la saison.
