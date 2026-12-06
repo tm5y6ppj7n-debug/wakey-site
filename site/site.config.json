@@ -1,5 +1,6 @@
 {
   "siteUrl": "https://wakey-bot.fr",
   "contactEmail": "support@wakey-bot.fr",
-  "adsenseClient": "ca-pub-2828563373036478"
+  "adsenseClient": "ca-pub-2828563373036478",
+  "spotifyClientId": "afb388d888724f76b96729b7fc97047d"
 }

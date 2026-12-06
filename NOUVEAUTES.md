@@ -1,1 +1,1 @@
-- 🎧 Wakey Playlists : des stats bien plus détaillées (chiffres clés, top 100, tendances, époques, likes par mois et par année, habitudes d'écoute par heure et par jour, playlists). Chaque modification affiche sa progression puis un bandeau « Terminé » (avec Annuler), et la page se met à jour toute seule. Plus aucun réglage technique à remplir : il suffit de se connecter avec Spotify.
+- 🎧 Wakey Playlists est ouvert : connecte-toi avec ton compte Spotify sur wakey-bot.fr/spotify (accès sur demande sur le Discord pendant la phase de lancement).
