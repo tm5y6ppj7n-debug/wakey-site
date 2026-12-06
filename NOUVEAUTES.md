@@ -1,2 +1,2 @@
-- Fortnite : la saison 1 de Fortnite Infinite en détail (ce qui s'est passé à Out of Time, la nouvelle île Barrier Bay, comment devenir un Infinite, les nouvelles armes, le passe de combat jusqu'au 3 mars 2027), et une page Fortnite Infinite dans l'historique des saisons.
-- Fortnite, ce qui arrive : les Sprites du 12 décembre, la Fête hivernale, la fin de la saison.
+- Nouveau : Wakey Playlists (wakey-bot.fr/spotify), un outil gratuit et sans publicité pour ton compte Spotify : tes stats d'écoute, les doublons de tes playlists (avec annulation), copier et fusionner des playlists, transférer d'un compte à un autre ou depuis Deezer, une liste de titres ou un CSV, et tout sauvegarder. Tout se passe dans ton navigateur.
+- Politique de confidentialité : nouvelle section sur Wakey Playlists.

@@ -128,6 +128,17 @@ Le mode d'emploi complet (Bedrock dédié compris) : [wakey-bot.fr/minecraft](ht
 Rien n'est enregistré côté Wakey : les positions servent seulement au calcul, et le lien joueur ↔ Discord reste sur le
 serveur Minecraft (`plugins/WakeyProximite/liens.yml`).
 
+## Wakey Playlists : un outil pour ton compte Spotify
+
+[wakey-bot.fr/spotify](https://wakey-bot.fr/spotify/) : tes statistiques d'écoute, les doublons de tes playlists (avec
+annulation), copier et fusionner des playlists, transférer d'un compte Spotify à un autre ou depuis Deezer, une liste de
+titres ou un CSV, et tout sauvegarder en JSON ou CSV. Gratuit, sans publicité.
+
+Tout se passe dans le navigateur (connexion OAuth PKCE, sans secret) : le jeton Spotify reste dans l'onglet et rien ne
+passe par le serveur de Wakey. Le code est dans [`site/spotify/`](site/spotify/). Spotify limite chaque appli à 5 comptes
+autorisés : la page explique comment utiliser sa propre appli Spotify (onglet « Réglages »). Wakey Playlists n'est ni
+affilié à Spotify ni approuvé par Spotify.
+
 ## Ce qui n'est pas ici
 
 Le bot Discord Wakey et l'administration du serveur restent privés. Ce dépôt ne contient aucun secret : pas de clé,
