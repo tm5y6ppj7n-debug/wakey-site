@@ -145,7 +145,9 @@ affilié à Spotify ni approuvé par Spotify.
 qui gouverne, l'Assemblée et le Sénat groupe par groupe, une fiche identique pour chaque parti (dirigeant, élus, aide
 publique, candidat, programme, agenda), les programmes pour 2027 comparés thème par thème, les votes marquants, les
 amendements par groupe, le dernier grand sondage et le calendrier jusqu'au second tour. Même grille pour tous, ordre
-objectif (nombre d'élus ou ordre alphabétique), et chaque chiffre renvoie à sa source. Page sans publicité. Le cours
+objectif (nombre d'élus ou ordre alphabétique), et chaque chiffre renvoie à sa source. Chaque parti a aussi sa propre page
+(`wakey-bot.fr/politique/rn/`, `…/lfi/`, `…/lr/`…) : histoire, résultats électoraux, programme, votes et amendements de
+son groupe, agenda. Page sans publicité. Le cours
 d'EMC « La vie politique en France avant 2027 », dans les applis, en reprend l'essentiel.
 
 ## Ce qui n'est pas ici

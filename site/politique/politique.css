@@ -112,3 +112,12 @@
   .po-cal li{grid-template-columns:1fr;gap:2px}
   .po-sources{columns:1}
 }
+
+/* pages de parti */
+.po-kicker{color:var(--muted);margin-bottom:8px;font-size:.95rem}
+.po-more{margin:14px 0 4px}
+.po-toc-sep{margin-top:14px}
+.po-hist li{grid-template-columns:70px 1fr}
+.po-avg th,.po-avg td{color:var(--muted)!important}
+@media (max-width:600px){.po-hist li{grid-template-columns:1fr}}
+.po-date{white-space:nowrap;color:var(--muted);font-size:.88rem}
