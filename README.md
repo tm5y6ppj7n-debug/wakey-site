@@ -135,9 +135,18 @@ annulation), copier et fusionner des playlists, transférer d'un compte Spotify 
 titres ou un CSV, et tout sauvegarder en JSON ou CSV. Gratuit, sans publicité.
 
 Tout se passe dans le navigateur (connexion OAuth PKCE, sans secret) : le jeton Spotify reste dans l'onglet et rien ne
-passe par le serveur de Wakey. Le code est dans [`site/spotify/`](site/spotify/). Spotify limite chaque appli à 5 comptes
-autorisés : la page explique comment utiliser sa propre appli Spotify (onglet « Réglages »). Wakey Playlists n'est ni
+passe par le serveur de Wakey. Le code est dans [`site/spotify/`](site/spotify/). Pendant le lancement, Spotify limite
+l'appli à quelques comptes autorisés : la page propose de demander l'accès sur le Discord. Wakey Playlists n'est ni
 affilié à Spotify ni approuvé par Spotify.
+
+## La politique en France
+
+[wakey-bot.fr/politique](https://wakey-bot.fr/politique/) présente les partis politiques français de façon neutre :
+qui gouverne, l'Assemblée et le Sénat groupe par groupe, une fiche identique pour chaque parti (dirigeant, élus, aide
+publique, candidat, programme, agenda), les programmes pour 2027 comparés thème par thème, les votes marquants, les
+amendements par groupe, le dernier grand sondage et le calendrier jusqu'au second tour. Même grille pour tous, ordre
+objectif (nombre d'élus ou ordre alphabétique), et chaque chiffre renvoie à sa source. Page sans publicité. Le cours
+d'EMC « La vie politique en France avant 2027 », dans les applis, en reprend l'essentiel.
 
 ## Ce qui n'est pas ici
 

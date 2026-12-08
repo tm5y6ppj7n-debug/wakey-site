@@ -33,7 +33,7 @@ class ScreensTest {
         val prefs = Prefs(ApplicationProvider.getApplicationContext())
         rule.setContent {
             MaterialTheme(colorScheme = darkColorScheme(primary = W.sun, background = W.bg, surface = W.night)) {
-                Box(Modifier.fillMaxSize().background(W.bg)) { Screens(content, nav, prefs) {} }
+                Box(Modifier.fillMaxSize().background(W.bg)) { Screens(content, nav, prefs, open = {}) }
             }
         }
         rule.onRoot().captureRoboImage("build/captures/$name.png")
