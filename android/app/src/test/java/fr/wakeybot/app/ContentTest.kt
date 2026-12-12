@@ -15,6 +15,12 @@ class ContentTest {
         assertTrue("fiches", c.topics.size >= 400)
         assertTrue("QCM", c.qcm.values.sumOf { it.size } >= 200)
         assertTrue("guides", c.guides.size >= 5)
+        val p = c.politique!!
+        assertTrue("partis", p.partis.size >= 10)
+        for (x in p.partis) assertTrue(x.id, x.nom.isNotBlank() && x.url.startsWith("https://wakey-bot.fr/politique/"))
+        assertTrue("sondage", p.sondage.isNotEmpty() && p.calendrier.isNotEmpty())
+        assertEquals("13 déc. 2026", jourFr("2026-12-13"))
+        assertEquals("1er mai 2027", jourFr("2027-05-01"))
         for (q in c.qcm.values.flatten()) assertTrue(q.q, q.answer in q.options.indices)
         println("contenu : ${c.subjects.size} matières, ${c.topics.size} fiches, ${c.guides.sumOf { it.games.size }} jeux, ${c.guides.sumOf { it.maps.size }} fiches de guides")
     }

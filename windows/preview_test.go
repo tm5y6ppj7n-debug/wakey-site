@@ -233,6 +233,10 @@ func TestPreview(t *testing.T) {
 			a.open["mission:world-at-war/campagne/0"] = true
 		}, scroll: 700},
 		{name: "carte", w: 1320, h: 880, dpi: 96, setup: nav(route{page: "guides"}, route{page: "map", a: "cod", b: "world-at-war/der-riese"}), scroll: 500},
+		{name: "politique", w: 1320, h: 880, dpi: 96, setup: nav(route{page: "politique"})},
+		{name: "politique-partis", w: 1320, h: 880, dpi: 96, setup: nav(route{page: "politique"}), scroll: 1500},
+		{name: "parti", w: 1320, h: 880, dpi: 96, setup: nav(route{page: "politique"}, route{page: "parti", a: "lfi"})},
+		{name: "parti-programme", w: 1320, h: 880, dpi: 96, setup: nav(route{page: "politique"}, route{page: "parti", a: "lfi"}), scroll: 800},
 		{name: "qcm", w: 1320, h: 880, dpi: 96, setup: func(a *App) { a.prefs.Best["reseau"] = 12; nav(route{page: "qcm"})(a) }},
 		{name: "quiz", w: 1320, h: 880, dpi: 96, setup: func(a *App) {
 			a.Nav("qcm")

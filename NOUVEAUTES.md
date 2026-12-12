@@ -1,1 +1,4 @@
-- 🗳️ Politique : chaque parti a maintenant sa propre page (wakey-bot.fr/politique/rn/, /lfi/, /lr/, /ps/…), toutes sur le même modèle : histoire, dirigeant, élus, résultats électoraux, programme pour 2027, votes et amendements de son groupe à l'Assemblée, agenda et sources.
+- 🗳️ **Politique** dans le menu du site, et nouvelle rubrique Politique dans les applis **Windows** et **Android** (qui gouverne, actualité, calendrier, fiche et programme de chaque parti, sondage, Assemblée), lisible hors ligne.
+- 📰 Politique à jour au 12 décembre 2026 : budget 2027 adopté par le Sénat, 49.3 et motions de censure rejetées, consultation sur les dates de la présidentielle, dernier sondage.
+- 🎮 Guides : GTA VI jeu de l'année aux Game Awards 2026 (8 prix) et correctif du 8 décembre, It Takes Another Two annoncé pour 2028, la série Cyberpunk: Night City Stories (Netflix, 2027).
+- 📚 Cours : Parcoursup 2027 et la réforme prévue en 2028, le cours d'EMC sur la vie politique mis à jour.

@@ -95,6 +95,7 @@ fun HomeScreen(c: Content, nav: Nav, news: News? = null, open: (String) -> Unit 
                 news.items.take(5).forEachIndexed { i, n -> item { NewsCard(n, marks[i % marks.size]) { open(n.url ?: news.invite) } } }
             }
         }
+        if (c.politique != null) item { Box(Modifier.padding(top = 14.dp)) { PolitiqueCard(c, nav) } }
         for ((g, label) in GROUPS) {
             val list = c.subjects.filter { groupOf(it) == g && it.topics.isNotEmpty() }
             if (list.isEmpty()) continue

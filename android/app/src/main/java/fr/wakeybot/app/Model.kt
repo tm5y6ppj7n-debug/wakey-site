@@ -45,7 +45,25 @@ data class Guide(
     fun img(game: String, key: String) = "${url}${game}/img/${key}.svg"
 }
 
-class Content(val hash: String, val subjects: List<Subject>, val qcm: Map<String, List<Question>>, val guides: List<Guide>) {
+/* La politique en France : les mêmes données que wakey-bot.fr/politique/ (faits datés et sourcés, sans avis) */
+data class Parti(
+    val id: String, val nom: String, val sigle: String, val famille: String, val dirigeant: String, val fonde: String,
+    val deputes: String, val senateurs: String, val groupeAN: String, val senat: String, val aide: String,
+    val candidat: String, val statut: String, val sondage: String, val note: String,
+    val prog: List<Pair<String, List<String>>>, val progNote: String, val agenda: List<List<String>>,
+    val histoire: List<Pair<String, String>>, val resultats: List<Pair<String, String>>, val url: String,
+)
+data class Politique(
+    val maj: String, val url: String, val president: List<String>, val premier: List<String>,
+    val soutiens: List<Pair<String, String>>, val actu: List<Pair<String, String>>, val chiffres: List<Pair<String, String>>,
+    val majorite: Int, val total: Int, val groupes: List<List<String>>, val censures: String,
+    val calendrier: List<List<String>>, val sondageTitre: String, val sondageNote: String, val sondageDernier: String,
+    val sondage: List<Triple<String, Double, Double>>, val autres: List<Pair<String, String>>, val partis: List<Parti>,
+) {
+    fun parti(id: String) = partis.firstOrNull { it.id == id }
+}
+
+class Content(val hash: String, val subjects: List<Subject>, val qcm: Map<String, List<Question>>, val guides: List<Guide>, val politique: Politique? = null) {
     val topics: Map<String, Topic> = subjects.flatMap { s -> s.topics.map { "${s.key}:${it.id}" to it } }.toMap()
     fun subject(key: String) = subjects.firstOrNull { it.key == key }
     fun guide(key: String) = guides.firstOrNull { it.key == key || it.prefix == key }
@@ -122,5 +140,31 @@ fun parseContent(text: String): Content {
             } ?: emptyMap(),
         )
     }
-    return Content(o.str("hash"), subjects, qcm, guides)
+    return Content(o.str("hash"), subjects, qcm, guides, o.optJSONObject("politique")?.let { parsePolitique(it) })
+}
+
+private fun rows(a: JSONArray?): List<List<String>> =
+    if (a == null) emptyList() else (0 until a.length()).mapNotNull { i -> a.optJSONArray(i)?.let { r -> (0 until r.length()).map { r.optString(it) } } }
+
+fun parsePolitique(o: JSONObject): Politique {
+    val an = o.optJSONObject("assemblee")
+    val so = o.optJSONObject("sondage")
+    return Politique(
+        o.str("maj"), o.str("url"), o.optJSONArray("president").strings(), o.optJSONArray("premier").strings(),
+        pairs(o.optJSONArray("soutiens")), pairs(o.optJSONArray("actu")), pairs(o.optJSONArray("chiffres")),
+        an?.optInt("majorite") ?: 0, an?.optInt("total") ?: 0, rows(an?.optJSONArray("groupes")), o.str("censures"),
+        rows(o.optJSONArray("calendrier")), so?.str("titre") ?: "", so?.str("note") ?: "", so?.str("dernier") ?: "",
+        so?.optJSONArray("lignes").let { a -> if (a == null) emptyList() else (0 until a.length()).mapNotNull { i -> a.optJSONArray(i)?.let { Triple(it.optString(0), it.optDouble(1), it.optDouble(2)) } } },
+        pairs(o.optJSONArray("autres")),
+        o.optJSONArray("partis").objs { p ->
+            val prog = p.optJSONArray("prog")
+            Parti(
+                p.str("id"), p.str("nom"), p.str("sigle"), p.str("famille"), p.str("dirigeant"), p.str("fonde"),
+                p.str("deputes"), p.str("senateurs"), p.str("groupeAN"), p.str("senat"), p.str("aide"),
+                p.str("candidat"), p.str("statut"), p.str("sondage"), p.str("note"),
+                if (prog == null) emptyList() else (0 until prog.length()).mapNotNull { i -> prog.optJSONArray(i)?.let { it.optString(0) to it.optJSONArray(1).strings() } },
+                p.str("progNote"), rows(p.optJSONArray("agenda")), pairs(p.optJSONArray("histoire")), pairs(p.optJSONArray("resultats")), p.str("url"),
+            )
+        },
+    )
 }

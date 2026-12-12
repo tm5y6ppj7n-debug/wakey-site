@@ -181,13 +181,101 @@ func (g *Guide) seriesOrder() []string {
 }
 
 type Content struct {
-	V        int                    `json:"v"`
-	Built    str                    `json:"built"`
-	Hash     str                    `json:"hash"`
-	Subjects []*Subject             `json:"subjects"`
-	QCM      map[string][]*Question `json:"qcm"`
-	Guides   []*Guide               `json:"guides"`
-	topics   int
+	V         int                    `json:"v"`
+	Built     str                    `json:"built"`
+	Hash      str                    `json:"hash"`
+	Subjects  []*Subject             `json:"subjects"`
+	QCM       map[string][]*Question `json:"qcm"`
+	Guides    []*Guide               `json:"guides"`
+	Politique *Politique             `json:"politique"`
+	topics    int
+}
+
+// La politique en France : les mêmes données que wakey-bot.fr/politique/ (faits datés et sourcés, même grille pour chaque parti)
+type Politique struct {
+	Maj       str     `json:"maj"`
+	URL       str     `json:"url"`
+	President []str   `json:"president"`
+	Premier   []str   `json:"premier"`
+	Soutiens  [][]str `json:"soutiens"`
+	Actu      [][]str `json:"actu"`
+	Chiffres  [][]str `json:"chiffres"`
+	Assemblee struct {
+		Total    int     `json:"total"`
+		Majorite int     `json:"majorite"`
+		Groupes  [][]str `json:"groupes"` // sigle, nom, députés, position
+	} `json:"assemblee"`
+	Censures   str     `json:"censures"`
+	Calendrier [][]str `json:"calendrier"` // date, quoi, qui
+	Sondage    struct {
+		Titre   str     `json:"titre"`
+		Note    str     `json:"note"`
+		Dernier str     `json:"dernier"`
+		Lignes  [][]str `json:"lignes"` // candidat, bas, haut de la fourchette
+	} `json:"sondage"`
+	Autres [][]str  `json:"autres"`
+	Partis []*Parti `json:"partis"`
+}
+
+type Parti struct {
+	ID        str         `json:"id"`
+	Nom       str         `json:"nom"`
+	Sigle     str         `json:"sigle"`
+	Famille   str         `json:"famille"`
+	Dirigeant str         `json:"dirigeant"`
+	Fonde     str         `json:"fonde"`
+	Deputes   str         `json:"deputes"`
+	Senateurs str         `json:"senateurs"`
+	GroupeAN  str         `json:"groupeAN"`
+	Senat     str         `json:"senat"`
+	Aide      str         `json:"aide"`
+	Candidat  str         `json:"candidat"`
+	Statut    str         `json:"statut"`
+	Sondage   str         `json:"sondage"`
+	Note      str         `json:"note"`
+	Prog      []progTheme `json:"prog"`
+	ProgNote  str         `json:"progNote"`
+	Agenda    [][]str     `json:"agenda"` // date, quoi, où
+	Histoire  [][]str     `json:"histoire"`
+	Resultats [][]str     `json:"resultats"`
+	URL       str         `json:"url"`
+}
+
+// progTheme : [« 💶 Finances publiques et impôts », [mesures…]]
+type progTheme struct {
+	Theme string
+	Items []string
+}
+
+func (p *progTheme) UnmarshalJSON(b []byte) error {
+	var raw []json.RawMessage
+	if err := json.Unmarshal(b, &raw); err != nil || len(raw) < 2 {
+		return err
+	}
+	if err := json.Unmarshal(raw[0], &p.Theme); err != nil {
+		return err
+	}
+	return json.Unmarshal(raw[1], &p.Items)
+}
+
+func (p *Politique) parti(id string) *Parti {
+	if p == nil {
+		return nil
+	}
+	for _, x := range p.Partis {
+		if string(x.ID) == id {
+			return x
+		}
+	}
+	return nil
+}
+
+// cell : la i-ème case d'une ligne (vide si elle manque)
+func cell(r []str, i int) string {
+	if i < len(r) {
+		return string(r[i])
+	}
+	return ""
 }
 
 func parseContent(b []byte) (*Content, error) {

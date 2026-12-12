@@ -65,6 +65,14 @@ func (a *App) crumbs() []string {
 			}
 		}
 		return out
+	case "politique":
+		return []string{"Politique"}
+	case "parti":
+		out := []string{"Politique"}
+		if x := c.Politique.parti(r.a); x != nil {
+			out = append(out, string(x.Nom))
+		}
+		return out
 	case "qcm":
 		return []string{"QCM"}
 	case "favs":
@@ -91,6 +99,10 @@ func (a *App) page(d *Doc, r *route) {
 		a.pageMode(d, r.a, r.b, r.c)
 	case "map":
 		a.pageMap(d, r.a, r.b)
+	case "politique":
+		a.pagePolitique(d)
+	case "parti":
+		a.pageParti(d, r.a)
 	case "qcm":
 		a.pageQcm(d)
 	case "quiz":
@@ -191,6 +203,7 @@ func (a *App) pageHome(d *Doc) {
 		d.Buttons(
 			btnItem{icCours, "Parcourir les cours", btnPrimary, func() { a.Nav("cours") }},
 			btnItem{icGame, "Guides de jeux", btnLine, func() { a.Nav("guides") }},
+			btnItem{icPolitique, "La politique en France", btnLine, func() { a.Nav("politique") }},
 			btnItem{icQuiz, "Faire un QCM", btnLine, func() { a.Nav("qcm") }},
 		)
 		d.Y += pad

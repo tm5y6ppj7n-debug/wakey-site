@@ -78,26 +78,27 @@ type Host interface {
 
 // icônes (Segoe Fluent Icons / Segoe MDL2 Assets, livrées avec Windows)
 const (
-	icHome    = ""
-	icCours   = ""
-	icGame    = ""
-	icQuiz    = ""
-	icStar    = ""
-	icStarOn  = ""
-	icSearch  = ""
-	icBack    = ""
-	icOpen    = ""
-	icNext    = ""
-	icDown    = ""
-	icUp      = ""
-	icUpdate  = ""
-	icClose   = ""
-	icCheck   = ""
-	icRefresh = ""
+	icHome      = ""
+	icCours     = ""
+	icGame      = ""
+	icQuiz      = ""
+	icStar      = ""
+	icStarOn    = ""
+	icSearch    = ""
+	icBack      = ""
+	icOpen      = ""
+	icNext      = ""
+	icDown      = ""
+	icUp        = ""
+	icUpdate    = ""
+	icClose     = ""
+	icCheck     = ""
+	icRefresh   = ""
+	icPolitique = ""
 )
 
 type route struct {
-	page    string // home, cours, subject, topic, guides, guide, game, mode, map, qcm, quiz, favs
+	page    string // home, cours, subject, topic, guides, guide, game, mode, map, politique, parti, qcm, quiz, favs
 	a, b, c string
 	scroll  float64
 }
@@ -493,7 +494,7 @@ func (a *App) sidebar(c Canvas, r Rect) {
 	y += a.s(40)
 
 	nav := []struct{ page, icon, label string }{
-		{"home", icHome, "Accueil"}, {"cours", icCours, "Cours"}, {"guides", icGame, "Guides de jeux"}, {"qcm", icQuiz, "QCM"}, {"favs", icStar, "Favoris"},
+		{"home", icHome, "Accueil"}, {"cours", icCours, "Cours"}, {"guides", icGame, "Guides de jeux"}, {"politique", icPolitique, "Politique"}, {"qcm", icQuiz, "QCM"}, {"favs", icStar, "Favoris"},
 	}
 	cur := a.section()
 	for _, n := range nav {
@@ -576,6 +577,8 @@ func (a *App) section() string {
 			return "cours"
 		case "guides", "guide", "game", "mode", "map":
 			return "guides"
+		case "politique", "parti":
+			return "politique"
 		case "qcm", "quiz":
 			return "qcm"
 		case "favs":

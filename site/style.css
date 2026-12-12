@@ -792,8 +792,19 @@ a.card{display:block;color:inherit}
 /* ===== Adaptation ===== */
 @media(max-width:1499px){.in-nav .hud-label{display:none}}
 
-@media(min-width:901px) and (max-width:1180px){.links>.btn.ghost{display:none}.links{gap:18px}}
+@media(min-width:901px) and (max-width:1240px){.links>.btn.ghost{display:none}}
 @media(min-width:901px) and (max-width:1060px){.links{font-size:.9rem;gap:14px}.nav{gap:16px}.nav-search{min-width:0;padding-right:12px}}
+/* menu « burger » jusqu'à 1120 px (Cours, Guides, Politique… ne tiennent plus sur une ligne), recherche réduite à l'icône jusqu'à 1580 px */
+@media(min-width:901px){.links{gap:18px}}
+@media(min-width:901px) and (max-width:1440px){.links{gap:16px}}
+@media(min-width:1121px) and (max-width:1580px){.nav-search>span,.nav-search kbd{display:none}.nav-search{min-width:0;padding:7px 10px}}
+@media(min-width:901px) and (max-width:1120px){
+  .burger{display:flex}.nav-cta{display:none}
+  .links{position:fixed;top:64px;left:0;right:0;flex-direction:column;align-items:flex-start;background:rgba(5,8,24,.97);padding:22px 24px;gap:16px;font-size:.96rem;transform:translateY(-130%);transition:transform .3s;border-bottom:1px solid var(--line);margin:0}
+  .links.open{transform:none}
+  .links>.btn.ghost{display:inline-flex}
+  .links .nav-search{align-self:stretch;justify-content:flex-start;padding:7px 16px 7px 12px}.links .nav-search kbd{margin-left:auto}
+}
 @media(max-width:1000px){
   .g-hero-grid{grid-template-columns:1fr;gap:26px}
   .g-hero-game .g-hero-grid{margin-top:-60px}

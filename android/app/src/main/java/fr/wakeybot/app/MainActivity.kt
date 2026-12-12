@@ -59,6 +59,8 @@ sealed class Screen {
     data class Game(val guide: String, val slug: String) : Screen()
     data class ModePage(val guide: String, val slug: String, val mode: String) : Screen()
     data class MapPage(val guide: String, val key: String) : Screen()
+    data object Politique : Screen()
+    data class PartiPage(val id: String) : Screen()
 }
 
 class Nav {
@@ -148,6 +150,8 @@ fun Screens(c: Content, nav: Nav, prefs: Prefs, open: (String) -> Unit, news: Ne
         is Screen.Game -> GameScreen(c, nav, open, s.guide, s.slug)
         is Screen.ModePage -> ModeScreen(c, nav, open, s.guide, s.slug, s.mode)
         is Screen.MapPage -> MapScreen(c, nav, open, s.guide, s.key)
+        Screen.Politique -> PolitiqueScreen(c, nav, open)
+        is Screen.PartiPage -> PartiScreen(c, nav, open, s.id)
     }
 }
 

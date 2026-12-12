@@ -47,4 +47,6 @@ class ScreensTest {
     @Test fun jeu() = shot("6-jeu", Screen.Guides, Screen.Guide("cod"), Screen.Game("cod", "black-ops-2"))
     @Test fun carte() = shot("7-carte", Screen.Guides, Screen.MapPage("cod", "black-ops-2/origins"))
     @Test fun recherche() = shot("8-recherche", Screen.Search)
+    @Test fun politique() = shot("9-politique", Screen.Home, Screen.Politique)
+    @Test fun parti() = shot("10-parti", Screen.Home, Screen.Politique, Screen.PartiPage(content.politique!!.partis.first().id))
 }

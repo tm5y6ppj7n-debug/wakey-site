@@ -12,10 +12,10 @@ Il est publié pour que chacun puisse vérifier ce qu'il contient : rien de cach
 | Dossier | Ce que c'est |
 |---|---|
 | `site/` | Le site tel qu'il est en ligne : pages HTML, styles, scripts, guides, cours. |
-| `android/` | L'appli Android : elle affiche le contenu du site (`site/app`), hors ligne compris. |
+| `android/` | L'appli Android : elle affiche le contenu du site (`site/app` : cours, guides, QCM, politique), hors ligne compris. |
 | `minecraft/` | Le plugin du chat de proximité Minecraft (Java : Paper, Spigot, Purpur, Geyser) et l'add-on Bedrock. Mode d'emploi : [wakey-bot.fr/minecraft](https://wakey-bot.fr/minecraft/). |
 | `ios/` | L'appli iPhone / iPad : le site wakey-bot.fr dans une appli (les liens externes s'ouvrent dans Safari). |
-| `windows/` | L'appli Windows (`Wakey.exe`) : une appli native (Go, fenêtre Win32 dessinée avec GDI+, aucune dépendance) qui affiche les cours, les guides de jeux et les QCM du site, hors ligne compris. |
+| `windows/` | L'appli Windows (`Wakey.exe`) : une appli native (Go, fenêtre Win32 dessinée avec GDI+, aucune dépendance) qui affiche les cours, les guides de jeux, les QCM et la politique du site, hors ligne compris. |
 
 ## Télécharger
 
@@ -147,8 +147,10 @@ publique, candidat, programme, agenda), les programmes pour 2027 comparés thèm
 amendements par groupe, le dernier grand sondage et le calendrier jusqu'au second tour. Même grille pour tous, ordre
 objectif (nombre d'élus ou ordre alphabétique), et chaque chiffre renvoie à sa source. Chaque parti a aussi sa propre page
 (`wakey-bot.fr/politique/rn/`, `…/lfi/`, `…/lr/`…) : histoire, résultats électoraux, programme, votes et amendements de
-son groupe, agenda. Page sans publicité. Le cours
-d'EMC « La vie politique en France avant 2027 », dans les applis, en reprend l'essentiel.
+son groupe, agenda. Page sans publicité, accessible depuis le menu du site (« Politique »). Les applis Windows et
+Android ont aussi leur rubrique Politique (qui gouverne, actualité, calendrier, fiche et programme de chaque parti,
+sondage, Assemblée), lisible hors ligne, et le cours d'EMC « La vie politique en France avant 2027 » en reprend
+l'essentiel.
 
 ## Ce qui n'est pas ici
 
