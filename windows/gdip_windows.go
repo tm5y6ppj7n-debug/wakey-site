@@ -4,7 +4,7 @@
 package main
 
 import (
-	_ "embed"
+	"embed"
 	"math"
 	"syscall"
 	"unsafe"
@@ -54,7 +54,16 @@ var (
 	gpDrawLinesI           = gdiplus.NewProc("GdipDrawLinesI")
 	gpFillPolygonI         = gdiplus.NewProc("GdipFillPolygonI")
 	pSHCreateMemStream     = shlwapi.NewProc("SHCreateMemStream")
+
+	gpNewPrivateFontCollection = gdiplus.NewProc("GdipNewPrivateFontCollection")
+	gpPrivateAddMemoryFont     = gdiplus.NewProc("GdipPrivateAddMemoryFont")
 )
+
+// Les polices du site, embarquées (licence OFL, voir fonts/) : Anton, Fira Sans, Bitter (cours), Gelasio (politique).
+//
+//go:embed fonts/*.ttf
+var fontFiles embed.FS
+var fontData [][]byte // gardées en mémoire tant que l'appli tourne (GDI+ les lit sur place)
 
 type rectF struct{ X, Y, W, H float32 }
 
@@ -62,6 +71,7 @@ func f32(v float64) uintptr { return uintptr(math.Float32bits(float32(v))) }
 
 type gdip struct {
 	g        uintptr
+	priv     uintptr // collection des polices embarquées
 	fonts    map[Font]uintptr
 	formats  [3]uintptr
 	families map[string]uintptr
@@ -93,6 +103,19 @@ func gdipInit() bool {
 		gp.formats[al] = f
 	}
 	gp.logo = bitmapFrom(logoPNG)
+	if r, _, _ := gpNewPrivateFontCollection.Call(uintptr(unsafe.Pointer(&gp.priv))); r == 0 {
+		names, _ := fontFiles.ReadDir("fonts")
+		for _, n := range names {
+			b, err := fontFiles.ReadFile("fonts/" + n.Name())
+			if err != nil || len(b) == 0 {
+				continue
+			}
+			fontData = append(fontData, b)
+			gpPrivateAddMemoryFont.Call(gp.priv, uintptr(unsafe.Pointer(&b[0])), uintptr(len(b)))
+		}
+	} else {
+		gp.priv = 0
+	}
 	return true
 }
 
@@ -139,8 +162,15 @@ func (c *gdip) family(names ...string) uintptr {
 			continue
 		}
 		var f uintptr
-		if r, _, _ := gpCreateFontFamily.Call(uintptr(unsafe.Pointer(u16(n))), 0, uintptr(unsafe.Pointer(&f))); r != 0 {
-			f = 0
+		if c.priv != 0 { // les polices embarquées d'abord
+			if r, _, _ := gpCreateFontFamily.Call(uintptr(unsafe.Pointer(u16(n))), c.priv, uintptr(unsafe.Pointer(&f))); r != 0 {
+				f = 0
+			}
+		}
+		if f == 0 {
+			if r, _, _ := gpCreateFontFamily.Call(uintptr(unsafe.Pointer(u16(n))), 0, uintptr(unsafe.Pointer(&f))); r != 0 {
+				f = 0
+			}
 		}
 		c.families[n] = f
 		if f != 0 {
@@ -162,21 +192,18 @@ func (c *gdip) font(f Font) uintptr {
 	case f.Mono:
 		fam = c.family("Cascadia Mono", "Consolas")
 	case f.Display:
-		// Bahnschrift : la police de secours des titres du site (Chakra Petch), livrée avec Windows 10 et 11
-		fam = c.family("Bahnschrift SemiBold", "Bahnschrift")
-		if fam == c.family("Bahnschrift") && fam != 0 {
-			style = 1
-		}
+		// les titres : Anton (le site), ou Bitter / Gelasio dans les univers des cours et de la politique ; Bahnschrift en secours
+		fam = c.family(f.Face, "Anton", "Bahnschrift SemiBold", "Bahnschrift")
 		if fam == 0 {
 			fam, style = c.family("Segoe UI Semibold", "Segoe UI"), 0
 		}
 	case f.Bold:
-		fam = c.family("Segoe UI Semibold", "Segoe UI")
+		fam = c.family("Fira Sans SemiBold", "Segoe UI Semibold", "Segoe UI")
 		if fam == c.family("Segoe UI") {
 			style = 1
 		}
 	default:
-		fam = c.family("Segoe UI Variable Text", "Segoe UI")
+		fam = c.family("Fira Sans", "Segoe UI Variable Text", "Segoe UI")
 	}
 	if f.Italic {
 		style |= 2

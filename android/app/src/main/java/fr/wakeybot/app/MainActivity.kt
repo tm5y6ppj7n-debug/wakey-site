@@ -28,6 +28,13 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.LocalTextStyle
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.graphics.Color
+import androidx.core.view.WindowCompat
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
@@ -65,6 +72,7 @@ sealed class Screen {
 
 class Nav {
     val stack = mutableStateListOf<Screen>(Screen.Home)
+    init { W.nav = this }            // l'univers (couleurs, polices) suit l'écran affiché
     val top get() = stack.last()
     fun go(s: Screen) { stack.add(s) }
     fun tab(s: Screen) { stack.clear(); stack.add(s) }
@@ -105,6 +113,11 @@ fun App() {
         }
     }
     BackHandler(enabled = nav.stack.size > 1) { nav.back() }
+    val view = LocalView.current
+    val light = W.pal.light
+    SideEffect {                                          // icônes de la barre d'état sombres sur les univers clairs
+        (view.context as? android.app.Activity)?.window?.let { WindowCompat.getInsetsController(it, view).isAppearanceLightStatusBars = light; WindowCompat.getInsetsController(it, view).isAppearanceLightNavigationBars = light }
+    }
     val c = content
     Scaffold(
         containerColor = W.bg,
@@ -118,7 +131,7 @@ fun App() {
                 )) {
                     NavigationBarItem(
                         selected = top == s, onClick = { nav.tab(s) }, icon = { Icon(icon, contentDescription = label) }, label = { Text(label) },
-                        colors = NavigationBarItemDefaults.colors(selectedIconColor = W.bg, indicatorColor = W.sun, selectedTextColor = W.sun, unselectedIconColor = W.muted, unselectedTextColor = W.muted),
+                        colors = NavigationBarItemDefaults.colors(selectedIconColor = if (W.pal.light) Color.White else W.onSun, indicatorColor = W.sun, selectedTextColor = W.sun, unselectedIconColor = W.muted, unselectedTextColor = W.muted),
                     )
                 }
             }
@@ -137,6 +150,13 @@ fun App() {
 
 @Composable
 fun Screens(c: Content, nav: Nav, prefs: Prefs, open: (String) -> Unit, news: News? = null) {
+    CompositionLocalProvider(LocalContentColor provides W.text, LocalTextStyle provides W.body) {
+        Box(Modifier.fillMaxSize().background(W.bg).seyes(W.pal == CAHIER)) { ScreenOf(c, nav, prefs, open, news) }   // le cahier Seyès derrière les cours
+    }
+}
+
+@Composable
+private fun ScreenOf(c: Content, nav: Nav, prefs: Prefs, open: (String) -> Unit, news: News?) {
     when (val s = nav.top) {
         Screen.Home -> HomeScreen(c, nav, news, open)
         Screen.Guides -> GuidesScreen(c, nav)

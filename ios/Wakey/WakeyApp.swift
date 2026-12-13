@@ -6,7 +6,7 @@ import WebKit
 
 let homeURL = URL(string: "https://wakey-bot.fr/")!
 let ownHosts: Set<String> = ["wakey-bot.fr", "www.wakey-bot.fr"]
-let night = UIColor(red: 6 / 255, green: 8 / 255, blue: 24 / 255, alpha: 1)
+let night = UIColor(red: 27 / 255, green: 11 / 255, blue: 58 / 255, alpha: 1)   // minuit, le fond du site
 
 @main
 struct WakeyApp: App {
@@ -93,9 +93,9 @@ struct WebView: UIViewRepresentable {
             let html = """
             <!doctype html><html lang="fr"><head><meta name="viewport" content="width=device-width,initial-scale=1">
             <style>body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
-            background:#060818;color:#f2f5ff;font:17px -apple-system,system-ui,sans-serif;text-align:center;padding:24px;box-sizing:border-box}
-            h1{font-size:26px;margin:0}p{color:#b0b9df;margin:0;max-width:320px}
-            a{margin-top:10px;padding:14px 26px;border-radius:12px;background:linear-gradient(100deg,#ffc53d,#ff3ea5);color:#16080f;font-weight:700;text-decoration:none}</style></head>
+            background:#1b0b3a;color:#f6f2ff;font:17px -apple-system,system-ui,sans-serif;text-align:center;padding:24px;box-sizing:border-box}
+            h1{font-size:26px;margin:0}p{color:#b9acd9;margin:0;max-width:320px}
+            a{margin-top:10px;padding:14px 28px;border-radius:99px;background:#ffb224;color:#2a1300;font-weight:700;text-decoration:none}</style></head>
             <body><h1>Pas de connexion</h1><p>Wakey a besoin d'Internet pour afficher les cours et les guides. Vérifie ta connexion, puis réessaie.</p>
             <a href="\(lastURL.absoluteString)">Réessayer</a></body></html>
             """

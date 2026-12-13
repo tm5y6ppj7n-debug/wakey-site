@@ -13,12 +13,19 @@ Sur Discord, le salon 🎖️┃call-of-duty (catégorie 🧭 GUIDE) renvoie ver
 ## L'accueil : « une journée avec Wakey »
 L'accueil raconte une journée de serveur, de 07:00 (le réveil) à minuit. Chaque section porte son heure :
 `<section … data-time="18:00" data-label="Soirée jeux">`. En faisant défiler la page :
-- le **ciel animé** (`<canvas id="sky">`, dessiné par `script.js`) passe de l'aube à la nuit : soleil du logo, ville néon dont les
-  fenêtres s'allument le soir, lune, étoiles, grille ;
+- la **scène 3D** (`<canvas id="sky">`, un shader WebGL dans `script.js`) passe de l'aube à la nuit : le soleil du logo se lève
+  sur la courbe d'une planète, traverse le ciel et se couche ; le soir, les villes de la planète s'allument, puis les étoiles et la
+  lune. Sans WebGL, le ciel de secours en CSS (`body::before`) reste affiché ;
 - l'**horloge de la journée** (dans la barre du haut) affiche l'heure du moment, et son menu permet de sauter d'un moment à l'autre.
 
 Pour ajouter un moment : une nouvelle `<section>` avec `data-time` (dans l'ordre de la journée) et un `<p class="clock-tag">`
-(voir les autres sections). Les heures sont dessinées en afficheur 7 segments (`<time class="seg" data-seg>`).
+(voir les autres sections). Les heures s'écrivent en Anton, très haut (`<time class="seg" data-seg>`, du vrai texte).
+
+## L'identité : « lever de soleil »
+Palette du logo (minuit `#1b0b3a`, aurore `#ff4f6d`, soleil `#ffb224`, horizon `#c62bff`), polices hébergées dans `fonts/`
+(licence OFL) : **Anton** pour les grands titres et les heures, **Fira Sans** pour le texte. Chaque rubrique a son univers
+(`<body class="u-…">`, posé par `build-site.js`) : `u-cours` (cahier Seyès, titres en Bitter, code au tableau noir),
+`u-politique` (lumière de midi, rangées de l'hémicycle, titres en Gelasio), `u-guides` (la veillée), `u-nuit` (le reste).
 Avec « réduire les animations » (réglage du système), rien ne bouge tout seul : le ciel suit seulement le défilement.
 
 ## Réglages à faire

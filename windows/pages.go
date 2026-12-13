@@ -212,9 +212,8 @@ func (a *App) pageHome(d *Doc) {
 	h := d.measure(inner)
 	if d.vis(d.Y, h) {
 		r := Rect{x0, d.Y, w0, h}
-		cc.Fill(r, 0, th.Night.A(0xE0))
-		cc.GradPoly([]int{r.X, r.Y, r.X + r.W, r.Y, r.X + r.W, r.Y + max(2, d.s(3)), r.X, r.Y + max(2, d.s(3))}, 0xFFFFC53D, th.Rose)
-		a.hud(cc, r, th.Cyan.A(0xCC))
+		cc.Fill(r, d.s(18), th.Night.A(0xE6))
+		cc.Stroke(r, d.s(18), th.Line2, 1)
 	}
 	inner()
 	a.homeNews(d)
@@ -922,8 +921,8 @@ func (a *App) pageQuiz(d *Doc, key string) {
 	h := d.measure(inner)
 	if d.vis(d.Y, h) {
 		r := Rect{x0, d.Y, w0, h}
-		d.c.Fill(r, 0, th.Night.A(0xE6))
-		a.hud(d.c, r, scol.A(0xCC))
+		d.c.Fill(r, d.s(18), th.Night.A(0xE6))
+		d.c.Stroke(r, d.s(18), scol.A(0x70), 1)
 	}
 	inner()
 }
@@ -951,7 +950,7 @@ func (a *App) option(d *Doc, i int, text string, qq *Question, q *quizState) {
 		c.Fill(r, d.s(12), fill)
 		c.Stroke(r, d.s(12), line, 1)
 		box := Rect{d.X + d.s(14), d.Y + (h-d.s(32))/2, d.s(32), d.s(32)}
-		c.Lines(chamfer(box, d.s(6)), lc.A(0xC0), 1)
+		c.Stroke(box, box.H/2, lc.A(0xC0), 1.5)
 		ic := letter
 		fnt := a.fb(14)
 		if q.chosen >= 0 && i == qq.A {
@@ -1017,8 +1016,8 @@ func (a *App) quizEnd(d *Doc, s *Subject, q *quizState, n int) {
 	h := d.measure(inner)
 	if d.vis(d.Y, h) {
 		r := Rect{x0, d.Y, w0, h}
-		d.c.Fill(r, 0, th.Night.A(0xE6))
-		a.hud(d.c, r, th.Sun.A(0xCC))
+		d.c.Fill(r, d.s(18), th.Night.A(0xE6))
+		d.c.Stroke(r, d.s(18), th.Line2, 1)
 	}
 	inner()
 }

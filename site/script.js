@@ -593,35 +593,17 @@ function toast(text) {
 })();
 
 /* ============================================================================================================
- *  Une journée avec Wakey : afficheurs 7 segments, ciel vivant (07:00 → minuit, il suit le défilement), horloge de la journée,
- *  réveil qui sonne, titres « décodés », fenêtre holographique, lueur sur les panneaux, soirée jeux.
+ *  Une journée avec Wakey : les heures en grand, le ciel en 3D (07:00 → minuit, il suit le défilement), l'horloge de la journée,
+ *  le réveil qui sonne, la fenêtre de démonstration, la soirée jeux.
  *  Tout respecte « réduire les animations » : le ciel est alors dessiné une fois par défilement, sans rien qui bouge seul.
  * ============================================================================================================ */
 const FINE = matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-/* ---------- Afficheur 7 segments : <time class="seg" data-seg>07:00</time> devient un SVG (le texte reste pour les lecteurs d'écran) ---------- */
-const SEG = { 0: "abcdef", 1: "bc", 2: "abdeg", 3: "abcdg", 4: "bcfg", 5: "acdfg", 6: "acdefg", 7: "abc", 8: "abcdefg", 9: "abcdfg" };
-const SEG_BOX = { a: [3, 0, 10, 3], b: [13, 2.5, 3, 12], c: [13, 15.5, 3, 12], d: [3, 27, 10, 3], e: [0, 15.5, 3, 12], f: [0, 2.5, 3, 12], g: [3, 13.5, 10, 3] };
-const svgEl = (tag, attrs) => { const e = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
-function segBuild(el) {
-  const text = el.textContent.trim(), svg = svgEl("svg", { "aria-hidden": "true", focusable: "false" }), slots = [];
-  let x = 0;
-  for (const ch of text) {
-    if (ch === ":") { const g = svgEl("g", { class: "colon" }); g.append(svgEl("rect", { x: x + 1.2, y: 8, width: 3, height: 3, rx: .8 }), svgEl("rect", { x: x - .2, y: 19, width: 3, height: 3, rx: .8 })); svg.append(g); x += 7; continue; }
-    const g = svgEl("g", { transform: `translate(${x} 0) skewX(-6)` }), segs = {};
-    for (const k in SEG_BOX) { const [sx, sy, w, hh] = SEG_BOX[k]; segs[k] = svgEl("rect", { x: sx, y: sy, width: w, height: hh, rx: 1.2, class: "s" }); g.append(segs[k]); }
-    svg.append(g); slots.push(segs); x += 21;
-  }
-  svg.setAttribute("viewBox", `-4 -1 ${x - 1} 32`);
-  const label = h("span", { class: "vh", text });
-  el.replaceChildren(svg, label); el._seg = { slots, label };
-  segSet(el, text);
-}
+/* ---------- Les heures : <time class="seg" data-seg>07:00</time>, du vrai texte en Anton, mis à jour au défilement ---------- */
+function segBuild(el) { el._seg = true; }
 function segSet(el, text) {
-  const st = el && el._seg; if (!st) return;
-  const digits = [...text].filter(c => c !== ":");
-  st.slots.forEach((segs, i) => { const on = SEG[digits[i]] || ""; for (const k in segs) segs[k].classList.toggle("on", on.includes(k)); });
-  if (st.label.textContent !== text) { st.label.textContent = text; if (el.tagName === "TIME") el.setAttribute("datetime", text); }
+  if (!el || !el._seg || el.textContent === text) return;
+  el.textContent = text; if (el.tagName === "TIME") el.setAttribute("datetime", text);
 }
 $$("[data-seg]").forEach(segBuild);
 
@@ -641,7 +623,7 @@ const DAY = (function () {
   return { stops, measure, at };
 })();
 const hhmm = t => { const m = Math.floor((t % 24) * 60 + 1e-6); return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`; };
-const dayColor = t => (t < 10 ? "var(--sun)" : t < 17 ? "var(--cyan)" : t < 20.5 ? "var(--rose)" : "var(--violet)");
+const dayColor = t => (t < 10 ? "var(--soleil)" : t < 17 ? "#8fc1ff" : t < 20.5 ? "var(--aurore)" : "#d79bff");
 const onDay = [];
 let dayRaf = 0;
 const tickDay = () => { dayRaf = 0; if (!DAY) return; const st = DAY.at(); onDay.forEach(f => f(st)); };
@@ -674,161 +656,166 @@ if (DAY) {
   });
 })();
 
-/* ---------- Le ciel : dégradé selon l'heure, soleil du logo, étoiles et lune la nuit, ville dont les fenêtres s'allument le soir, grille néon ---------- */
-const BOOT = !REDUCED && scrollY < 40 && !location.hash;     // le « réveil » ne se joue qu'en arrivant en haut de la page d'accueil
+/* ---------- Le ciel en 3D (WebGL) : le soleil du logo se lève sur la courbe d'une planète, traverse la journée et se couche ;
+ * le soir, les villes de la planète s'allument (les serveurs qui veillent), puis les étoiles et la lune. Tout suit le défilement.
+ * Sans WebGL, le ciel de secours en CSS (body::before) reste affiché. « Réduire les animations » : une image par défilement. ---------- */
+const BOOT = !REDUCED && scrollY < 40 && !location.hash;     // le lever de soleil ne se joue qu'en arrivant en haut de la page d'accueil
 (function () {
   const cv = $("#sky"); if (!cv || !DAY) return;
-  const ctx = cv.getContext && cv.getContext("2d", { alpha: false }); if (!ctx) return;
+  let gl = null;
+  try { gl = cv.getContext("webgl", { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: "low-power" }) || cv.getContext("experimental-webgl"); } catch (e) { gl = null; }
+  if (!gl) { cv.remove(); return; }
+  const VS = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
+  const FS = `precision highp float;
+uniform vec2 uRes;uniform float uT,uTime,uVeil;uniform vec2 uMouse;
+const float R=1.,H=.16;
+const vec3 C=vec3(0.,-1.16,0.);
+float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x),f.y);}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*noise(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
+vec3 hex(float r,float g,float b){return vec3(r,g,b)/255.;}
+void main(){
+  float dip=acos(R/(R+H));
+  vec2 uv=(gl_FragCoord.xy-.5*uRes)/uRes.y;
+  float tanH=.62;
+  vec3 d=normalize(vec3(uv*2.*tanH,-1.));
+  float pitch=-(dip-.19)+uMouse.y*.025, yaw=uMouse.x*.04;
+  float cp=cos(pitch),sp=sin(pitch);d=vec3(d.x,cp*d.y-sp*d.z,sp*d.y+cp*d.z);
+  float cy=cos(yaw),sy=sin(yaw);d=vec3(cy*d.x+sy*d.z,d.y,-sy*d.x+cy*d.z);
+  /* le soleil : se lève à droite derrière la planète (07:00), passe haut à midi, se couche à gauche vers 20:30 */
+  float k=(uT-6.8)/13.8;
+  float az=mix(.44,-.62,clamp(k,0.,1.))+(k>1.?-.3*(k-1.):0.);
+  float el=-dip-.04+.66*sin(3.14159*clamp(k,-.15,1.15));
+  vec3 sun=normalize(vec3(sin(az)*cos(el),sin(el),-cos(az)*cos(el)));
+  float sa=el+dip;                                   /* hauteur du soleil au-dessus de l'horizon visible */
+  float day=smoothstep(.1,.42,sa),gold=smoothstep(-.1,.05,sa)*(1.-day),night=1.-smoothstep(-.26,-.03,sa);
+  float eve=smoothstep(17.5,20.5,uT);
+  /* couleurs du ciel : minuit, aurore, soleil, horizon (le logo), et le bleu du jour */
+  vec3 zen=mix(mix(hex(11.,4.,32.),hex(36.,14.,86.),gold+day*.2),hex(28.,58.,160.),day);
+  vec3 hor=mix(mix(hex(40.,12.,74.),mix(hex(255.,79.,109.),hex(198.,43.,255.),eve*.6),gold),hex(108.,162.,240.),day);
+  vec3 sunC=mix(hex(255.,120.,70.),hex(255.,236.,200.),day);
+  float h=clamp((d.y+dip)/(dip+.95),0.,1.);
+  vec3 col=mix(hor,zen,pow(h,.55));
+  float sd=dot(d,sun);
+  float side=pow(max(dot(normalize(d.xz),normalize(sun.xz)),0.),3.);
+  col+=hor*side*(1.-h)*.35*(gold+day*.4);
+  /* étoiles (et leur scintillement) */
+  vec2 st=vec2(atan(d.x,-d.z),d.y)*vec2(150.,150.);
+  vec2 cell=floor(st),f=fract(st)-.5;
+  float hs=hash(cell);
+  vec2 off=vec2(hash(cell+3.1),hash(cell+7.7))-.5;
+  float star=step(.986,hs)*smoothstep(.09,.0,length(f-off*.6))*(.55+.45*sin(uTime*2.+hs*60.));
+  col+=vec3(1.,.95,.9)*star*night*1.3*h;
+  /* la lune, le soir */
+  float mk=clamp((uT-19.6)/4.4,0.,1.);
+  vec3 moon=normalize(vec3(sin(.5-mk*.3),-dip+.05+mk*.42,-cos(.5-mk*.3)));
+  float md=dot(d,moon);
+  float mdisk=smoothstep(cos(.028),cos(.024),md);
+  vec3 mo=moon+vec3(.018,.012,0.);
+  float shade=smoothstep(cos(.03),cos(.02),dot(d,normalize(mo)));
+  col=mix(col,hex(255.,236.,214.)*(.35+.65*(1.-shade)),mdisk*night);
+  col+=hex(230.,200.,255.)*pow(max(md,0.),300.)*.25*night;
+  /* le halo et le disque du soleil : jaune en haut, rose en bas, comme sur le logo */
+  col+=sunC*(pow(max(sd,0.),10.)*.55*(gold*1.3+day*.5)+pow(max(sd,0.),180.)*1.2);
+  float disk=smoothstep(cos(.05),cos(.043),sd);
+  vec3 dc=mix(hex(255.,79.,109.),hex(255.,201.,74.),smoothstep(-.05,.05,d.y-sun.y));
+  dc=mix(dc,hex(255.,236.,190.),day*.55);
+  float onPlanet=0.;
+  /* la planète */
+  float b=dot(d,C),disc=b*b-(dot(C,C)-R*R);
+  if(disc>0.&&b>0.){
+    vec3 p=d*(b-sqrt(disc)),n=normalize(p-C);
+    vec2 q=n.xz*3.4+vec2(n.y*1.7,n.y*2.3);
+    float land=smoothstep(.47,.56,fbm(q*1.6+vec2(0.,uTime*.002)));
+    float lit=max(dot(n,sun),0.);
+    vec3 dayS=mix(hex(34.,70.,150.),hex(96.,70.,140.),land);
+    vec3 nightS=mix(hex(12.,6.,34.),hex(26.,12.,52.),land);
+    vec3 s=mix(nightS,dayS*(.35+.9*sunC),smoothstep(0.,.5,lit));
+    s+=hex(255.,110.,80.)*exp(-abs(dot(n,sun))*9.)*(gold+.25*day)*.55;
+    /* les villes s'allument le soir : des points chauds sur les terres, côté nuit */
+    vec2 g=q*vec2(14.,10.);vec2 gc=floor(g),gf=fract(g)-.5;float gh=hash(gc+11.);
+    float city=step(.72,gh)*land*smoothstep(.22,.0,length(gf-(vec2(hash(gc+2.),hash(gc+5.))-.5)*.5));
+    float dark=1.-smoothstep(-.05,.18,dot(n,sun));
+    s+=mix(hex(255.,200.,110.),hex(255.,120.,200.),step(.9,gh))*city*dark*max(eve,night)*1.6;
+    float fres=pow(1.-max(dot(n,-d),0.),3.);
+    vec3 rimC=mix(mix(hex(198.,43.,255.),hex(255.,110.,150.),gold),hex(150.,200.,255.),day);
+    col=mix(s,rimC,fres*.85);
+    onPlanet=1.;
+  }
+  /* l'atmosphère au bord de la planète : la courbe lumineuse du logo */
+  float ca=sqrt(max(dot(C,C)-b*b,0.))-R;
+  if(ca>0.){vec3 rimC=mix(mix(hex(198.,43.,255.),hex(255.,90.,140.),gold+side*gold),hex(160.,205.,255.),day);
+    col+=rimC*exp(-ca*34.)*(.55+.8*side)*(.6+.4*(1.-night));}
+  /* voile pour le texte (à gauche sur les grands écrans), léger vignettage, et un peu de grain contre les bandes */
+  vec2 sc=gl_FragCoord.xy/uRes;
+  col*=1.-uVeil*.42*smoothstep(.62,0.,sc.x);
+  col*=1.-.28*day;
+  col*=.82+.18*smoothstep(1.25,.3,length(sc-.5));
+  col=1.-exp(-col*1.35);
+  col=mix(col,dc,disk*(1.-onPlanet));                 /* le disque du soleil, net et vif, par-dessus le voile */
+  col+=(hash(gl_FragCoord.xy+uTime)-.5)/255.;
+  gl_FragColor=vec4(col,1.);
+}`;
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; };
+  const vs = sh(gl.VERTEX_SHADER, VS), fs = sh(gl.FRAGMENT_SHADER, FS.replace("precision highp", gl.getShaderPrecisionFormat && gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER, gl.HIGH_FLOAT).precision > 0 ? "precision highp" : "precision mediump"));
+  const prog = vs && fs && gl.createProgram();
+  if (!prog) { cv.remove(); return; }
+  gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { cv.remove(); return; }
+  gl.useProgram(prog);
+  const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const U = n => gl.getUniformLocation(prog, n), uRes = U("uRes"), uT = U("uT"), uTime = U("uTime"), uMouse = U("uMouse"), uVeil = U("uVeil");
   const low = innerWidth < 760 || (navigator.hardwareConcurrency || 8) <= 4;
-  /* heure → couleurs du ciel (haut, milieu, horizon) */
-  const KEYS = [[5.5, "#05061a", "#170d36", "#3c1850"], [6.6, "#0a0b2b", "#351453", "#ff5a6e"], [7.4, "#10184a", "#562a76", "#ffa53d"], [9.5, "#0a1f4e", "#164c88", "#35b0ff"],
-    [13, "#0a2860", "#165ea3", "#46ccff"], [16.8, "#111b56", "#373d96", "#7fb2ff"], [18.3, "#1d1150", "#78297a", "#ff7a4a"], [19.4, "#180b3e", "#5a1c77", "#ff3ea5"],
-    [21, "#0b0a2b", "#25125b", "#6a33d6"], [24.01, "#04050f", "#090a24", "#1a1550"]];
-  const C = KEYS.map(([t, ...c]) => [t, c.map(x => [1, 3, 5].map(i => parseInt(x.slice(i, i + 2), 16)))]);
-  const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
-  const mix = (a, b, p) => a.map((v, i) => Math.round(v + (b[i] - v) * p));
-  const rgba = (c, a = 1) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
-  const smooth = (a, b, x) => { const p = clamp((x - a) / (b - a)); return p * p * (3 - 2 * p); };
-  const skyAt = t => { let i = 0; while (i < C.length - 2 && t > C[i + 1][0]) i++; const [t0, c0] = C[i], [t1, c1] = C[i + 1], p = clamp((t - t0) / (t1 - t0)); return c0.map((c, j) => mix(c, c1[j], p)); };
-  /* hasard reproductible : la même ville à chaque visite */
-  const rng = seed => () => { seed = seed + 0x6D2B79F5 | 0; let x = Math.imul(seed ^ seed >>> 15, 1 | seed); x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return ((x ^ x >>> 14) >>> 0) / 4294967296; };
-  const WC = ["255,207,122", "127,243,255", "255,143,208"];
-  let W = 0, H = 0, S = 1, DPR = 1, far = [], near = [], wins = [], stars = [], builtW = -1, moonC = null;
-  function moonSprite(mr) {
-    if (moonC && moonC._r === mr) return moonC;
-    const s = Math.ceil(mr * 2 + 4), c = document.createElement("canvas"), m = c.getContext("2d");
-    c.width = c.height = Math.ceil(s * DPR); m.scale(DPR, DPR);
-    m.fillStyle = "#eef1ff"; m.beginPath(); m.arc(s / 2, s / 2, mr, 0, 6.283); m.fill();
-    m.globalCompositeOperation = "destination-out"; m.beginPath(); m.arc(s / 2 + mr * .48, s / 2 - mr * .26, mr * .9, 0, 6.283); m.fill();
-    c._r = mr; c._s = s; moonC = c; return c;
-  }
-  function build() {
-    const r = rng(20261102); far = []; near = []; wins = []; stars = [];
-    S = Math.max(.55, Math.min(1.15, W / 1300));
-    for (let x = -40; x < W + 40;) { const w = (46 + r() * 84) * S; far.push([x, w, (40 + r() * 100) * S]); x += w + 3 * S; }
-    for (let x = -30; x < W + 30;) {
-      const w = (34 + r() * 66) * S, bh = (52 + r() * 170) * S, ant = r() < .2;
-      near.push([x, w, bh, ant]);
-      const cols = Math.floor((w - 12 * S) / (9 * S)), rows = Math.floor((bh - 18 * S) / (13 * S));
-      for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) if (r() < .62) {
-        const k = r();   // [x, hauteur depuis le sol, s'allume à, s'éteint à, déjà allumée à l'aube, couleur]
-        wins.push([x + 7 * S + i * 9 * S, bh - 9 * S - j * 13 * S, 17.4 + r() * 4.2, 22.6 + r() * 2.2, r() < .14, k < .64 ? 0 : k < .88 ? 1 : 2]);
-      }
-      x += w + (2 + r() * 7) * S;
-    }
-    for (let i = 0, n = low ? 90 : 170; i < n; i++) stars.push([r(), Math.pow(r(), 1.4) * .62, .6 + r() * 1.3, r() * 6.283]);
-    builtW = W;
-  }
+  let scale = 1, lost = false;
   function resize() {
-    const w = innerWidth, hh = cv.clientHeight || innerHeight, dpr = Math.min(devicePixelRatio || 1, low ? 1.25 : 2);
-    if (w === W && hh === H) return;
-    W = w; H = hh; DPR = dpr; moonC = null; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    if (W !== builtW) build();
+    const W = innerWidth, Hh = Math.max(innerHeight, document.documentElement.clientHeight);
+    scale = (low ? .5 : .7) * Math.min(devicePixelRatio || 1, 1.6);
+    cv.width = Math.max(2, Math.round(W * scale)); cv.height = Math.max(2, Math.round(Hh * scale));
+    gl.viewport(0, 0, cv.width, cv.height);
   }
+  let mx = 0, my = 0, gx = 0, gy = 0;
   function draw(t, now) {
-    const [top, mid, hz] = skyAt(t), hor = Math.round(H * (W < 760 ? .8 : .74));
-    const night = clamp(smooth(19.4, 21.4, t) + (1 - smooth(5.8, 7.3, t))), day = 1 - night;
-    let g = ctx.createLinearGradient(0, 0, 0, hor); g.addColorStop(0, rgba(top)); g.addColorStop(.6, rgba(mid)); g.addColorStop(1, rgba(hz));
-    ctx.fillStyle = g; ctx.fillRect(0, 0, W, hor);
-    if (night > .02) for (const [sx, sy, sz, ph] of stars) {                       // étoiles qui scintillent
-      const a = night * clamp(.45 + .55 * Math.sin(now / 900 + ph * 3)) * (1 - sy);
-      if (a > .02) { ctx.fillStyle = `rgba(255,255,255,${a.toFixed(3)})`; ctx.fillRect(sx * W, sy * hor, sz, sz); }
-    }
-    const moon = smooth(20.2, 21.6, t);
-    if (moon > 0) {                                                                  // croissant de lune
-      const mx = W * .82, my = hor * .2, mr = Math.max(14, 22 * S);
-      const mg = ctx.createRadialGradient(mx, my, mr * .5, mx, my, mr * 5); mg.addColorStop(0, `rgba(190,200,255,${.16 * moon})`); mg.addColorStop(1, "rgba(190,200,255,0)");
-      ctx.fillStyle = mg; ctx.fillRect(mx - mr * 5, my - mr * 5, mr * 10, mr * 10);
-      const mc = moonSprite(mr); ctx.globalAlpha = moon; ctx.drawImage(mc, mx - mc._s / 2, my - mc._s / 2, mc._s, mc._s); ctx.globalAlpha = 1;
-    }
-    const sp = (t - 6.3) / (19.9 - 6.3);
-    if (sp > -.1 && sp < 1.1 && day > .01) {                                      // le soleil du logo : disque + rayons, il passe derrière la ville
-      const R = Math.max(30, 64 * S), sx = W * (.96 - .36 * sp);
-      const sy = hor - Math.pow(Math.sin(clamp(sp) * Math.PI), .5) * hor * .7 + R * .3 + (sp < 0 ? -sp * 900 : sp > 1 ? (sp - 1) * 900 : 0);
-      const hg = ctx.createRadialGradient(sx, sy, R * .4, sx, sy, R * 5.2); hg.addColorStop(0, `rgba(255,170,60,${.5 * day})`); hg.addColorStop(.35, `rgba(255,80,130,${.15 * day})`); hg.addColorStop(1, "rgba(255,80,130,0)");
-      ctx.fillStyle = hg; ctx.fillRect(sx - R * 5.2, sy - R * 5.2, R * 10.4, R * 10.4);
-      ctx.save(); ctx.translate(sx, sy); ctx.rotate(now / 9000); ctx.strokeStyle = `rgba(255,190,80,${.85 * day})`; ctx.lineWidth = R * .15; ctx.lineCap = "round"; ctx.beginPath();
-      for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6, c = Math.cos(a), s = Math.sin(a); ctx.moveTo(c * R * 1.35, s * R * 1.35); ctx.lineTo(c * R * 1.78, s * R * 1.78); }
-      ctx.stroke(); ctx.restore();
-      const dg = ctx.createLinearGradient(0, sy - R, 0, sy + R); dg.addColorStop(0, "#ffc62e"); dg.addColorStop(.6, "#ff8a3d"); dg.addColorStop(1, "#ff4f9a");
-      ctx.globalAlpha = day; ctx.fillStyle = dg; ctx.beginPath(); ctx.arc(sx, sy, R, 0, 6.283); ctx.fill(); ctx.globalAlpha = 1;
-    }
-    g = ctx.createLinearGradient(0, hor - H * .2, 0, hor); g.addColorStop(0, rgba(hz, 0)); g.addColorStop(1, rgba(hz, .45));   // brume d'horizon
-    ctx.fillStyle = g; ctx.fillRect(0, hor - H * .2, W, H * .2);
-    ctx.fillStyle = rgba(mix([12, 14, 40], mid, .35), .92);                         // ville lointaine
-    for (const [x, w, bh] of far) ctx.fillRect(x, hor - bh, w, bh);
-    ctx.fillStyle = rgba(mix([5, 7, 22], mid, .12));                                // ville proche
-    for (const [x, w, bh, ant] of near) { ctx.fillRect(x, hor - bh, w, bh); if (ant) ctx.fillRect(x + w / 2 - 1, hor - bh - 16 * S, 2, 16 * S); }
-    ctx.fillStyle = rgba(hz, .28 + .2 * day);                                        // toits éclairés par le ciel
-    for (const [x, w, bh] of near) ctx.fillRect(x, hor - bh, w, 1.5);
-    if (night > .3) {                                                                // feux d'antenne
-      ctx.fillStyle = `rgba(255,70,90,${((.35 + .65 * (Math.sin(now / 380) + 1) / 2) * night).toFixed(3)})`;
-      for (const [x, w, bh, ant] of near) if (ant) ctx.fillRect(x + w / 2 - 2, hor - bh - 18 * S, 4, 4);
-    }
-    const ww = Math.max(2, 4 * S), wh = Math.max(3, 6 * S);                         // fenêtres : allumées le soir, quelques-unes à l'aube
-    for (let c = 0; c < 3; c++) {
-      ctx.fillStyle = `rgba(${WC[c]},.86)`;
-      for (const [wx, wy, on, off, dawn, k] of wins) if (k === c && ((t >= on && t < off) || (dawn && t < 7.6))) ctx.fillRect(wx, hor - wy, ww, wh);
-    }
-    g = ctx.createLinearGradient(0, hor, 0, H); g.addColorStop(0, rgba(mix([6, 6, 20], hz, .22))); g.addColorStop(1, "#03040c");   // sol
-    ctx.fillStyle = g; ctx.fillRect(0, hor, W, H - hor);
-    const gc = mix([46, 230, 255], [255, 62, 165], smooth(16.8, 19.6, t)), ga = .2 + .3 * night, phase = (now / 5200) % 1, N = 14;   // grille néon qui avance
-    ctx.lineWidth = 1;
-    for (let k = 0; k < N; k++) { const z = (k + phase) / N, y = hor + (H - hor) * Math.pow(z, 2.2); ctx.strokeStyle = rgba(gc, (ga * clamp(z * 2.4)).toFixed(3)); ctx.beginPath(); ctx.moveTo(0, y + .5); ctx.lineTo(W, y + .5); ctx.stroke(); }
-    const vg = ctx.createLinearGradient(0, hor, 0, H); vg.addColorStop(0, rgba(gc, 0)); vg.addColorStop(1, rgba(gc, ga * 1.2));
-    ctx.strokeStyle = vg; ctx.beginPath();
-    const M = W < 760 ? 9 : 16, cx = W / 2;
-    for (let i = -M; i <= M; i++) { ctx.moveTo(cx + i * 4 * S, hor); ctx.lineTo(cx + i * (W / M) * 1.3, H); }
-    ctx.stroke();
-    ctx.fillStyle = rgba(hz, .6); ctx.fillRect(0, hor - 1, W, 1.5);                 // ligne d'horizon
-    g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "rgba(3,5,18,.42)"); g.addColorStop(.5, "rgba(3,5,18,.16)"); g.addColorStop(1, "rgba(3,5,18,.42)");   // voile : le texte reste lisible
-    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    if (lost) return;
+    gl.uniform2f(uRes, cv.width, cv.height); gl.uniform1f(uT, t); gl.uniform1f(uTime, (now || 0) / 1000);
+    gl.uniform2f(uMouse, gx, gy); gl.uniform1f(uVeil, innerWidth > 900 ? 1 : .35);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
-
-  let tNow = 7, tGoal = 7, boot = BOOT ? { t0: performance.now() + 250, dur: 1900 } : null, last = 0;
+  cv.addEventListener("webglcontextlost", e => { e.preventDefault(); lost = true; });
+  cv.addEventListener("webglcontextrestored", () => location.reload());
+  if (FINE && !REDUCED) addEventListener("pointermove", e => { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; }, { passive: true });
+  let tNow = 7, tGoal = 7, boot = BOOT ? { t0: performance.now() + 200, dur: 2200 } : null, last = 0, drawn = -1;
   onDay.push(st => { tGoal = st.t; if (REDUCED) { tNow = tGoal; draw(tNow, 0); } });
-  addEventListener("resize", () => { resize(); if (REDUCED) draw(tNow, 0); });
+  addEventListener("resize", () => { resize(); draw(tNow, performance.now()); });
   resize();
-  if (boot) tNow = 6; else { const st = DAY.at(); tNow = tGoal = st.t; }
+  if (boot) tNow = 6.55; else { const st = DAY.at(); tNow = tGoal = st.t; }
   draw(tNow, 0);
   document.documentElement.classList.add("has-sky");
   if (REDUCED) return;
   (function frame(now) {
     requestAnimationFrame(frame);
-    if (now - last < (low ? 50 : 33)) return;                                     // ~30 images/s (20 sur les petits appareils)
-    last = now;
-    if (boot) { const p = clamp((now - boot.t0) / boot.dur); tNow = 6 + (tGoal - 6) * (1 - Math.pow(1 - p, 3)); if (p >= 1) boot = null; }
-    else tNow += (tGoal - tNow) * .14;
+    if (document.hidden || now - last < (low ? 50 : 33)) return;                 // ~30 images/s (20 sur les petits appareils)
+    if (boot) { const p = Math.max(0, Math.min(1, (now - boot.t0) / boot.dur)); tNow = 6.55 + (tGoal - 6.55) * (1 - Math.pow(1 - p, 3)); if (p >= 1) boot = null; }
+    else tNow += (tGoal - tNow) * .12;
+    gx += (mx - gx) * .06; gy += (my - gy) * .06;
+    const nightish = tNow > 19.5;                                                 // les étoiles scintillent : on redessine aussi sans bouger, mais moins souvent
+    const still = Math.abs(tNow - drawn) < .0004 && Math.abs(mx - gx) < .002 && Math.abs(my - gy) < .002 && !boot;
+    if (still && (!nightish || now - last < 90)) return;
+    last = now; drawn = tNow;
     draw(tNow, now);
   })(performance.now());
 })();
 
-/* ---------- 07:00 : le réveil sonne, le titre se « décode » ---------- */
-function decode(el, dur = 800) {                        // le vrai texte reste en place (transparent) ; un calque brouillé s'éclaircit par-dessus
-  if (REDUCED || el._dec) return; el._dec = true;
-  const chars = [...el.textContent], G = "<>/\\|=+*#%&01XZ", ov = h("span", { class: "decoding", "aria-hidden": "true" });
-  el.classList.add("is-decoding"); el.append(ov);
-  const t0 = performance.now();
-  (function step(now) {
-    const p = Math.min(1, (now - t0) / dur), n = Math.floor(p * chars.length);
-    if (p < 1) { ov.textContent = chars.map((c, i) => (i < n || c === " " ? c : G[(Math.random() * G.length) | 0])).join(""); requestAnimationFrame(step); }
-    else { ov.remove(); el.classList.remove("is-decoding"); }
-  })(t0);
-}
+/* ---------- 07:00 : le réveil sonne (une fois, en arrivant) ---------- */
 (function () {
-  const alarm = $("#alarm"), clock = alarm && $(".seg", alarm), h1 = $(".hero h1[data-decode]");
+  const alarm = $("#alarm"), clock = alarm && $(".seg", alarm);
   if (BOOT && clock) {
     segSet(clock, "06:59");
-    setTimeout(() => { segSet(clock, "07:00"); alarm.classList.add("ring"); setTimeout(() => alarm.classList.remove("ring"), 1300); }, 950);
-  }
-  if (BOOT && h1) setTimeout(() => decode(h1, 1000), 300);
-  if (!REDUCED && "IntersectionObserver" in window) {                              // les titres de section se décodent la première fois qu'on les voit
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); decode(e.target, 650); } }), { threshold: .6 });
-    $$("h2[data-decode]").forEach(el => io.observe(el));
+    setTimeout(() => { segSet(clock, "07:00"); alarm.classList.add("ring"); setTimeout(() => alarm.classList.remove("ring"), 1300); }, 1500);
   }
 })();
 
-/* ---------- Fenêtre holographique : elle s'incline vers la souris, avec un reflet ---------- */
+/* ---------- Fenêtre de démonstration : elle s'incline un peu vers la souris ---------- */
 (function () {
   const hv = $("#heroVisual"), win = $("#play"); if (!hv || !win || !FINE || REDUCED) return;
   hv.addEventListener("pointermove", e => {
@@ -838,15 +825,6 @@ function decode(el, dur = 800) {                        // le vrai texte reste e
   });
   hv.addEventListener("pointerleave", () => { win.style.setProperty("--ry", "0deg"); win.style.setProperty("--rx", "0deg"); });
 })();
-
-/* ---------- Lueur qui suit la souris sur les panneaux ---------- */
-if (FINE) {
-  const SPOT = ".tour-stage,.course-browser,.qcm-card,.split,.server,.cmd,.subject,.topic-card,.game,.faq,.side .box,.cta-box";
-  document.addEventListener("pointermove", e => {
-    const el = e.target.closest && e.target.closest(SPOT); if (!el) return;
-    const r = el.getBoundingClientRect(); el.style.setProperty("--mx", `${Math.round(e.clientX - r.left)}px`); el.style.setProperty("--my", `${Math.round(e.clientY - r.top)}px`);
-  }, { passive: true });
-}
 
 /* ---------- Le fil de la journée défile en boucle (copie invisible pour les lecteurs d'écran) ---------- */
 (function () {

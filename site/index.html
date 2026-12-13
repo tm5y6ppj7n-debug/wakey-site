@@ -11,14 +11,13 @@
 <meta property="og:image" content="https://wakey-bot.fr/og-image.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#070a1f">
+<meta name="theme-color" content="#1b0b3a">
 <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&amp;family=Figtree:wght@400..700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=f6743798">
+<link rel="preload" href="fonts/fira-400.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/anton.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css?v=752a50eb">
 <!--ADSENSE--><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2828563373036478" crossorigin="anonymous"></script><!--/ADSENSE-->
 </head>
 <body class="home">
@@ -56,7 +55,7 @@
           </div>
         </div>
       </div>
-      <h1 data-decode>Votre serveur Discord, du réveil à minuit.</h1>
+      <h1>Votre serveur Discord, du réveil à minuit.</h1>
       <p class="lead">Wakey modère, accueille les nouveaux, lance la musique, crée les vocaux de vos soirées jeux et aide à réviser le lycée ou l'informatique. Gratuit, en français, prêt en deux minutes.</p>
       <div class="cta">
         <a href="#" class="btn primary lg" data-invite>Ajouter Wakey à Discord</a>
@@ -115,10 +114,10 @@
     </ul>
   </div>
 
-  <section id="actualites" class="section" data-time="07:30" data-label="Au petit-déjeuner" style="--tc:var(--sun)">
+  <section id="actualites" class="section" data-time="07:30" data-label="Au petit-déjeuner" style="--tc:var(--soleil)">
     <div class="sec-head">
       <p class="clock-tag"><time class="seg" datetime="07:30" data-seg>07:30</time><span>Au petit-déjeuner</span></p>
-      <h2 data-decode>Les nouvelles de Wakey</h2>
+      <h2>Les nouvelles de Wakey</h2>
       <p>Ce qui vient de sortir, et la communauté en direct.</p>
     </div>
     <div class="news-wrap">
@@ -133,10 +132,10 @@
     </div>
   </section>
 
-  <section id="learn" class="section" data-time="08:00" data-label="Avant les cours" style="--tc:var(--cyan)">
+  <section id="learn" class="section" data-time="08:00" data-label="Avant les cours" style="--tc:var(--soleil)">
     <div class="sec-head">
       <p class="clock-tag"><time class="seg" datetime="08:00" data-seg>08:00</time><span>Avant les cours</span></p>
-      <h2 data-decode>Une fiche à relire avant le premier cours</h2>
+      <h2>Une fiche à relire avant le premier cours</h2>
       <p>Des fiches courtes pour le lycée, de la Seconde à la Terminale, et pour l'informatique. Classées par chapitre et par classe, à lire ici ou directement dans Discord. Choisissez une matière :</p>
     </div>
     <div class="subjects" id="subjects"></div>
@@ -159,11 +158,11 @@
     </div>
   </section>
 
-  <section id="qcm" class="section" data-time="08:20" data-label="Dans le bus" style="--tc:var(--cyan)" aria-labelledby="qcmTitle">
+  <section id="qcm" class="section" data-time="08:20" data-label="Dans le bus" style="--tc:var(--soleil)" aria-labelledby="qcmTitle">
     <div class="qcm-wrap">
       <div class="qcm-intro">
         <p class="clock-tag"><time class="seg" datetime="08:20" data-seg>08:20</time><span>Dans le bus</span></p>
-        <h2 id="qcmTitle" data-decode>Un QCM, le temps d'un trajet</h2>
+        <h2 id="qcmTitle">Un QCM, le temps d'un trajet</h2>
         <p>Ce sont les mêmes <b data-fill="qcmCount">144</b> questions que la commande <code>/qcm</code> : quatre réponses, une explication, un lien vers la fiche à réviser. Choisissez une matière ou laissez le hasard décider.</p>
         <div class="qcm-subjects" id="qcmSubjects" role="group" aria-label="Matière du QCM"></div>
       </div>
@@ -173,10 +172,10 @@
     </div>
   </section>
 
-  <section id="features" class="section" data-time="12:30" data-label="Pause de midi" style="--tc:#7cf4ff">
+  <section id="features" class="section" data-time="12:30" data-label="Pause de midi" style="--tc:#8fc1ff">
     <div class="sec-head">
       <p class="clock-tag"><time class="seg" datetime="12:30" data-seg>12:30</time><span>Pause de midi</span></p>
-      <h2 data-decode>À midi, le serveur s'anime. Wakey garde le calme.</h2>
+      <h2>À midi, le serveur s'anime. Wakey garde le calme.</h2>
       <p>Huit modules, à activer et régler avec la commande <code>/config</code>. Rien n'est imposé : choisissez un module pour le voir en action.</p>
     </div>
     <div class="tour" id="tour">
@@ -291,11 +290,11 @@
     </div>
   </section>
 
-  <section id="dashboard" class="section" data-time="16:30" data-label="Après les cours" style="--tc:var(--sun)">
+  <section id="dashboard" class="section" data-time="16:30" data-label="Après les cours" style="--tc:var(--soleil)">
     <div class="dash-wrap">
       <div class="dash-copy">
         <p class="clock-tag"><time class="seg" datetime="16:30" data-seg>16:30</time><span>Après les cours</span></p>
-        <h2 data-decode>Le tableau de bord : votre serveur, sans une seule commande</h2>
+        <h2>Le tableau de bord : votre serveur, sans une seule commande</h2>
         <p>Connectez-vous avec Discord sur <b>dashboard.wakey-bot.fr</b> : vous retrouvez chaque serveur dont vous êtes propriétaire, et vous réglez Wakey à la souris.</p>
         <ul class="dash-list">
           <li><b>Réglages</b> : bienvenue, rôle d'arrivée, niveaux et récompenses, tickets, journaux, anti-lien, anti-spam, vocaux temporaires.</li>
@@ -321,10 +320,10 @@
     </div>
   </section>
 
-  <section id="applis" class="section" data-time="17:00" data-label="Sur ton téléphone" style="--tc:var(--cyan)">
+  <section id="applis" class="section" data-time="17:00" data-label="Sur ton téléphone" style="--tc:#ffcf6b">
     <div class="sec-head">
       <p class="clock-tag"><time class="seg" datetime="17:00" data-seg>17:00</time><span>Sur ton téléphone</span></p>
-      <h2 data-decode>Wakey dans ta poche et sur ton PC</h2>
+      <h2>Wakey dans ta poche et sur ton PC</h2>
       <p>Les cours, les QCM, les guides de jeux et les nouveautés de Wakey dans une vraie appli. Gratuites, sans compte, sans publicité, et leur code est public.</p>
     </div>
     <div class="apps-grid">
@@ -352,10 +351,10 @@
     </div>
   </section>
 
-  <section id="jeux" class="section" data-time="18:00" data-label="Soirée jeux" style="--tc:var(--rose)">
+  <section id="jeux" class="section" data-time="18:00" data-label="Soirée jeux" style="--tc:var(--aurore)">
     <div class="sec-head">
       <p class="clock-tag"><time class="seg" datetime="18:00" data-seg>18:00</time><span>Soirée jeux</span></p>
-      <h2 data-decode>18 h, on lance une partie.</h2>
+      <h2>18 h, on lance une partie.</h2>
       <p>Un rôle par jeu pour se retrouver, une catégorie qui apparaît avec son salon, et des vocaux qui se créent quand vous arrivez puis disparaissent quand tout le monde est parti. Essayez :</p>
     </div>
     <div class="games">
@@ -390,10 +389,10 @@
     </div>
   </section>
 
-  <section id="commands" class="section" data-time="22:00" data-label="Fin de soirée" style="--tc:var(--violet)">
+  <section id="commands" class="section" data-time="22:00" data-label="Fin de soirée" style="--tc:#d79bff">
     <div class="sec-head">
       <p class="clock-tag"><time class="seg" datetime="22:00" data-seg>22:00</time><span>Fin de soirée</span></p>
-      <h2 data-decode>Pour les curieux : toutes les commandes</h2>
+      <h2>Pour les curieux : toutes les commandes</h2>
       <p>Tapez <code>/</code> dans Discord et laissez l'autocomplétion vous guider. Ici, les commandes sont rangées par groupe, puis par catégorie.</p>
     </div>
     <div class="cmd-panel hud">
@@ -408,11 +407,11 @@
     </div>
   </section>
 
-  <section id="backups" class="section" data-time="23:30" data-label="Avant de dormir" style="--tc:var(--violet)">
+  <section id="backups" class="section" data-time="23:30" data-label="Avant de dormir" style="--tc:#d79bff">
     <div class="split hud">
       <div>
         <p class="clock-tag"><time class="seg" datetime="23:30" data-seg>23:30</time><span>Avant de dormir</span></p>
-        <h2 data-decode>Un backupID, et vous dormez tranquille</h2>
+        <h2>Un backupID, et vous dormez tranquille</h2>
         <p class="muted">Les réglages d'un serveur (salon de bienvenue, logs, tickets, rôles…) sont liés à ses propres salons et rôles. Wakey enregistre leurs <b>noms</b>, pas leurs identifiants : un backup est donc réutilisable sur un autre serveur, ou après un incident.</p>
         <ul class="ticks">
           <li>Rôles, catégories, salons et configuration du bot</li>
@@ -431,10 +430,10 @@
     </div>
   </section>
 
-  <section id="how" class="section" data-time="00:00" data-label="Minuit" style="--tc:var(--sun)">
+  <section id="how" class="section" data-time="00:00" data-label="Minuit" style="--tc:var(--soleil)">
     <div class="sec-head">
       <p class="clock-tag"><time class="seg" datetime="00:00" data-seg>00:00</time><span>Minuit</span></p>
-      <h2 data-decode>Demain matin, votre serveur se réveille avec Wakey</h2>
+      <h2>Demain matin, votre serveur se réveille avec Wakey</h2>
       <p>Trois étapes, deux minutes.</p>
     </div>
     <div class="steps hud">
@@ -493,7 +492,7 @@
   </div>
   <p class="legal">© <span id="year"></span> <span data-bot-name>Wakey</span> · Non affilié à Discord Inc.</p>
 </footer>
-<script src="data.js?v=f6743798"></script>
-<script src="script.js?v=f6743798"></script>
+<script src="data.js?v=752a50eb"></script>
+<script src="script.js?v=752a50eb"></script>
 </body>
 </html>

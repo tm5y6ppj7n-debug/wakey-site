@@ -1,15 +1,17 @@
-# Aperçu de l'interface sans Windows (utilisé par preview_test.go) : polices Inter / DejaVu à la place de Segoe UI /
-# Bahnschrift.  python3 render.py widths CHARS.txt > widths.json   |   python3 render.py ops.json image.png
+# Aperçu de l'interface sans Windows (utilisé par preview_test.go) : les polices embarquées de l'appli (fonts/ : Anton, Fira Sans,
+# Bitter, Gelasio), DejaVu pour le monospace et les icônes.  python3 render.py widths CHARS.txt > widths.json   |   python3 render.py ops.json image.png
 import json, sys
 from PIL import Image, ImageDraw, ImageFont, ImageChops
-I='/usr/share/fonts/opentype/inter/'
-F={'r':I+'Inter-Regular.otf','b':I+'Inter-SemiBold.otf','i':I+'Inter-Italic.otf','bi':I+'Inter-SemiBoldItalic.otf','d':I+'InterDisplay-SemiBold.otf',
+import os
+I=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','fonts')+'/'
+F={'r':I+'wakey_fira_regular.ttf','b':I+'wakey_fira_semibold.ttf','i':I+'wakey_fira_italic.ttf','bi':I+'wakey_fira_semibolditalic.ttf',
+   'da':I+'wakey_anton.ttf','db':I+'wakey_bitter_bold.ttf','dg':I+'wakey_gelasio_bold.ttf',
    'm':'/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf','ic':'/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'}
 ICON={'':'⌂','':'▤','':'◆','':'?','':'☆','':'★','':'⌕','':'←','':'↗','':'›','':'⌄','':'⌃','':'⤓','':'✕','':'✓','':'↻'}
 def key(f):
     if f.get('Icon'): return 'ic'
     if f.get('Mono'): return 'm'
-    if f.get('Display'): return 'd'
+    if f.get('Display'): return {'Wakey Bitter':'db','Wakey Gelasio':'dg'}.get(f.get('Face') or '','da')
     if f.get('Italic'): return 'bi' if f.get('Bold') else 'i'
     return 'b' if f.get('Bold') else 'r'
 cache={}

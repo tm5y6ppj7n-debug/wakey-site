@@ -41,6 +41,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import java.text.Normalizer
@@ -76,7 +80,7 @@ fun HomeScreen(c: Content, nav: Nav, news: News? = null, open: (String) -> Unit 
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        StatTile(fmt(news.discordMembers), "Membres sur le Discord", if (news.discordOnline > 0) "${fmt(news.discordOnline)} en ligne" else "Le serveur de Wakey", Color(0xFF8C9BFF), Modifier.weight(1f)) { open(news.invite) }
+                        StatTile(fmt(news.discordMembers), "Membres sur le Discord", if (news.discordOnline > 0) "${fmt(news.discordOnline)} en ligne" else "Le serveur de Wakey", Color(0xFFB7A6FF), Modifier.weight(1f)) { open(news.invite) }
                         StatTile(fmt(news.servers), "Serveurs avec Wakey", "Ajoute-le au tien", W.sun, Modifier.weight(1f)) { if (news.add.isNotEmpty()) open(news.add) }
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -112,27 +116,30 @@ fun HomeScreen(c: Content, nav: Nav, news: News? = null, open: (String) -> Unit 
 
 private fun fmt(n: Int): String = java.text.NumberFormat.getIntegerInstance(java.util.Locale.FRANCE).format(n).replace('\u202F', ' ').replace('\u00A0', ' ')
 
-/* l'en-tête de l'accueil : lever de soleil sur la nuit, comme le site */
+/* l'en-tête de l'accueil : le soleil du logo qui se lève sur la courbe d'une planète, comme sur le site */
 @Composable
 private fun Hero(c: Content) {
-    val shape = RoundedCornerShape(22.dp)
+    val shape = RoundedCornerShape(26.dp)
     Box(
-        Modifier.fillMaxWidth().clip(shape)
-            .background(Brush.linearGradient(listOf(Color(0xFF1B1F5E), Color(0xFF0F1435), Color(0xFF3A1240))))
-            .border(1.dp, W.cyan.copy(alpha = 0.35f), shape),
+        Modifier.fillMaxWidth().clip(shape).drawBehind {
+            val w = size.width; val h = size.height
+            drawRect(Brush.verticalGradient(listOf(Color(0xFF1B0B3A), Color(0xFF4A1868), Color(0xFFB8396E), Color(0xFFFF7A5A))))
+            val sc = Offset(w * 0.8f, h * 0.97f); val r = h * 0.15f
+            drawCircle(Brush.radialGradient(listOf(Color(0x88FFC08A), Color.Transparent), center = sc, radius = r * 3.4f), r * 3.4f, sc)
+            drawCircle(Brush.verticalGradient(listOf(Color(0xFFFFC94A), Color(0xFFFF4F6D)), startY = sc.y - r, endY = sc.y + r), r, sc)
+            val big = w * 1.7f; val pc = Offset(w * 0.42f, h * 0.9f + big)
+            drawCircle(Brush.radialGradient(listOf(Color(0x00C62BFF), Color(0x66FF6FB0), Color(0x00FF6FB0)), center = pc, radius = big + 18.dp.toPx()), big + 18.dp.toPx(), pc)
+            drawCircle(Color(0xFF1B0B3A), big, pc)
+            drawCircle(Color(0xFFE04BFF), big, pc, style = Stroke(width = 1.6.dp.toPx()))
+        },
     ) {
-        Box(Modifier.size(180.dp).align(Alignment.TopEnd).offset(x = 60.dp, y = (-60).dp).background(Brush.radialGradient(listOf(W.rose.copy(alpha = 0.45f), Color.Transparent)), CircleShape))
-        Box(Modifier.size(160.dp).align(Alignment.BottomStart).offset(x = (-50).dp, y = 60.dp).background(Brush.radialGradient(listOf(W.cyan.copy(alpha = 0.30f), Color.Transparent)), CircleShape))
-        Column(Modifier.padding(20.dp)) {
+        Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 44.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Image(painterResource(R.mipmap.ic_launcher_fg), contentDescription = null, modifier = Modifier.size(54.dp).background(W.bg.copy(alpha = 0.6f), RoundedCornerShape(16.dp)))
-                Column(Modifier.padding(start = 12.dp)) {
-                    Text("Wakey", style = W.h1.copy(fontSize = 30.sp, brush = Brush.horizontalGradient(listOf(Color(0xFFFFC53D), Color(0xFFFF8A3D), W.rose))))
-                    Text("Réviser, jouer, gérer ton serveur", style = W.small.copy(color = W.text.copy(alpha = 0.8f)))
-                }
+                Image(painterResource(R.mipmap.ic_launcher_fg), contentDescription = null, modifier = Modifier.size(52.dp).background(Color(0x661B0B3A), CircleShape))
+                Text("Wakey", style = TextStyle(fontFamily = Anton, fontSize = 40.sp, color = Color.White, lineHeight = 44.sp), modifier = Modifier.padding(start = 12.dp))
             }
-            Text("${c.topics.size} fiches de cours, des QCM et des guides de jeux, même sans connexion.", style = W.body.copy(color = W.muted), modifier = Modifier.padding(top = 14.dp))
-            Box(Modifier.padding(top = 14.dp).fillMaxWidth().height(3.dp).background(Brush.horizontalGradient(listOf(Color(0xFFFFC53D), W.rose, Color.Transparent)), RoundedCornerShape(2.dp)))
+            Text("Réviser, jouer, gérer ton serveur. Du réveil à minuit.", style = W.h3.copy(color = Color.White, fontSize = 17.sp), modifier = Modifier.padding(top = 12.dp))
+            Text("${c.topics.size} fiches de cours, des QCM et des guides de jeux, même sans connexion.", style = W.body.copy(color = Color(0xFFEDE4FF)), modifier = Modifier.padding(top = 6.dp))
         }
     }
 }
@@ -140,10 +147,10 @@ private fun Hero(c: Content) {
 @Composable
 private fun StatTile(value: String, label: String, sub: String, col: Color, modifier: Modifier, onClick: (() -> Unit)?) {
     val shape = RoundedCornerShape(18.dp)
-    var m = modifier.clip(shape).background(Brush.verticalGradient(listOf(col.copy(alpha = 0.16f), W.night)), shape).border(1.dp, col.copy(alpha = 0.35f), shape)
+    var m = modifier.clip(shape).background(W.night, shape).border(1.dp, W.line, shape)
     if (onClick != null) m = m.clickable { onClick() }
     Column(m.padding(14.dp)) {
-        Text(value, style = W.h1.copy(fontSize = 28.sp, color = col))
+        Text(value, style = W.big.copy(fontSize = 30.sp, color = col))
         Text(label, style = W.h3.copy(fontSize = 14.sp), modifier = Modifier.padding(top = 2.dp), maxLines = 1)
         Text(sub, style = W.small.copy(fontSize = 12.sp), maxLines = 1)
     }
@@ -151,16 +158,16 @@ private fun StatTile(value: String, label: String, sub: String, col: Color, modi
 
 @Composable
 private fun GradientButton(text: String, modifier: Modifier, onClick: () -> Unit) {
-    val shape = RoundedCornerShape(14.dp)
-    Box(modifier.clip(shape).background(Brush.horizontalGradient(listOf(Color(0xFFFFC53D), Color(0xFFFF8A3D), W.rose)), shape).clickable { onClick() }.padding(vertical = 13.dp), contentAlignment = Alignment.Center) {
-        Text(text, style = W.h3.copy(color = Color(0xFF16080F), fontSize = 15.sp))
+    val shape = RoundedCornerShape(50)
+    Box(modifier.clip(shape).background(W.sun, shape).clickable { onClick() }.padding(vertical = 13.dp), contentAlignment = Alignment.Center) {
+        Text(text, style = W.h3.copy(color = W.onSun, fontSize = 15.sp, fontWeight = FontWeight.Bold))
     }
 }
 
 @Composable
 private fun OutlineButton(text: String, modifier: Modifier, onClick: () -> Unit) {
-    val shape = RoundedCornerShape(14.dp)
-    Box(modifier.clip(shape).background(W.night, shape).border(1.dp, W.cyan.copy(alpha = 0.5f), shape).clickable { onClick() }.padding(vertical = 13.dp), contentAlignment = Alignment.Center) {
+    val shape = RoundedCornerShape(50)
+    Box(modifier.clip(shape).border(1.5.dp, W.text.copy(alpha = 0.3f), shape).clickable { onClick() }.padding(vertical = 13.dp), contentAlignment = Alignment.Center) {
         Text(text, style = W.h3.copy(fontSize = 15.sp))
     }
 }
@@ -247,8 +254,8 @@ fun TopicScreen(c: Content, nav: Nav, prefs: Prefs, subject: String, id: String)
         item { Card(accent = col) { CourseText(t.summary) } }
         t.diagram?.let { d ->
             item {
-                Box(Modifier.fillMaxWidth().background(Color(0xFF070B1E), RoundedCornerShape(14.dp)).border(1.dp, W.line, RoundedCornerShape(14.dp)).horizontalScroll(rememberScrollState()).padding(14.dp)) {
-                    Text(d, style = W.mono)
+                Box(Modifier.fillMaxWidth().background((if (W.pal.light) Color(0xFF22352E) else Color(0xFF120624)), RoundedCornerShape(14.dp)).border(1.dp, W.line, RoundedCornerShape(14.dp)).horizontalScroll(rememberScrollState()).padding(14.dp)) {
+                    Text(d, style = W.mono.copy(color = if (W.pal.light) Color(0xFFEEF4EA) else Color(0xFFFFD58A)))
                 }
             }
         }

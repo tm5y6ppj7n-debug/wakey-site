@@ -73,7 +73,13 @@ func fkey(f Font) string {
 	case f.Mono:
 		return "m"
 	case f.Display:
-		return "d"
+		switch f.Face {
+		case "Wakey Bitter":
+			return "db"
+		case "Wakey Gelasio":
+			return "dg"
+		}
+		return "da"
 	case f.Italic && f.Bold:
 		return "bi"
 	case f.Italic:
@@ -117,7 +123,8 @@ func loadTestContent(t *testing.T) *Content {
 }
 
 func testWidths(t *testing.T, c *Content) map[string]map[string]float64 {
-	cache := filepath.Join(os.TempDir(), "wakey-app-widths-"+string(c.Hash)+".json")
+	fontsSum, _ := os.ReadFile("preview/render.py") // les largeurs changent avec les polices : elles font partie de la clé
+	cache := filepath.Join(os.TempDir(), "wakey-app-widths-"+string(c.Hash)+"-"+itoa(len(fontsSum))+".json")
 	if b, err := os.ReadFile(cache); err == nil {
 		var w map[string]map[string]float64
 		if json.Unmarshal(b, &w) == nil {
