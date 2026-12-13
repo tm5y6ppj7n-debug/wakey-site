@@ -43,7 +43,7 @@ fun rich(src: String, onLink: ((String) -> Unit)? = null): AnnotatedString = bui
         append(src.substring(last, m.range.first))
         val g = m.groupValues
         when {
-            g[1].isNotEmpty() -> withStyle(SpanStyle(fontFamily = FontFamily.Monospace, background = W.cyan.copy(alpha = 0.13f), color = if (W.pal.light) Color(0xFF9B1D55) else Color(0xFFFFD58A))) { append(g[1]) }
+            g[1].isNotEmpty() -> withStyle(SpanStyle(fontFamily = FontFamily.Monospace, background = W.cyan.copy(alpha = 0.13f), color = Color(0xFF9FF0FF))) { append(g[1]) }
             g[2].isNotEmpty() -> withStyle(SpanStyle(fontWeight = FontWeight.Bold, color = W.text)) { append(g[2]) }
             g[3].isNotEmpty() -> withStyle(SpanStyle(fontStyle = FontStyle.Italic)) { append(g[3]) }
             g[4].isNotEmpty() -> {

@@ -1,6 +1,6 @@
 /* Wakey Playlists : l'outil pour ton compte Spotify. S'appuie sur les couleurs et polices du site (style.css). */
 .sp-hero{max-width:1080px;margin:0 auto;padding:0 20px}
-.sp-hero h1{font-family:var(--poster);font-weight:400;font-size:clamp(2rem,4.6vw,3.1rem);line-height:1.05;letter-spacing:-.01em;margin:.2em 0 .25em}
+.sp-hero h1{font-family:var(--poster);font-weight:700;font-size:clamp(2rem,4.6vw,3.1rem);line-height:1.05;letter-spacing:-.03em;margin:.2em 0 .25em}
 .sp-hero .lead{color:var(--muted);max-width:62ch;margin-bottom:1.2rem}
 .sp-legal{font-size:.82rem;color:var(--faint);max-width:70ch}
 #sp-app{max-width:1080px;margin:1.2rem auto 3rem;padding:0 20px}
@@ -89,7 +89,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--cyan);width:1.05em;hei
 .sp-plans .sp-plan ul{list-style:none;display:grid;gap:7px;margin:.6rem 0 1rem}
 .sp-plan li::before{content:"✓";color:var(--ok);font-weight:700;margin-right:.6em}
 .sp-soon li::before{content:"◌";color:var(--sun)}
-.sp-price{font-family:var(--poster);font-size:2.2rem;font-weight:400}
+.sp-price{font-family:var(--poster);font-size:2.2rem;font-weight:700;letter-spacing:-.02em}
 .sp-soon .sp-price{color:var(--sun);font-size:1.5rem}
 .sp-badge{font:700 .72rem var(--body);background:var(--sun);color:var(--ink);padding:2px 8px;border-radius:99px;vertical-align:middle;margin-left:6px}
 .sp-skel{height:44px;border-radius:8px;background:linear-gradient(90deg,rgba(var(--tint),.06),rgba(var(--tint),.14),rgba(var(--tint),.06));background-size:200% 100%;animation:sp-shine 1.2s linear infinite;list-style:none}

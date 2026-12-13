@@ -2,8 +2,8 @@
 
 <p align="center">
   <a href="https://discord.gg/xCFaXAQp8H"><img alt="Rejoindre le serveur Discord" src="https://img.shields.io/badge/Discord-Rejoindre%20le%20serveur-5865F2?style=for-the-badge&logo=discord&logoColor=white"></a>
-  <a href="https://wakey-bot.fr"><img alt="Le site : wakey-bot.fr" src="https://img.shields.io/badge/Site-wakey--bot.fr-FFB224?style=for-the-badge&logo=googlechrome&logoColor=white"></a>
-  <a href="../../releases/latest"><img alt="Télécharger la dernière version" src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger-Windows%2C%20Android%20et%20iPhone-FF4F6D?style=for-the-badge&logo=github&logoColor=white"></a>
+  <a href="https://wakey-bot.fr"><img alt="Le site : wakey-bot.fr" src="https://img.shields.io/badge/Site-wakey--bot.fr-8B6CFF?style=for-the-badge&logo=googlechrome&logoColor=white"></a>
+  <a href="../../releases/latest"><img alt="Télécharger la dernière version" src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger-Windows%2C%20Android%20et%20iPhone-FF4FD8?style=for-the-badge&logo=github&logoColor=white"></a>
 </p>
 
 Code public de **[wakey-bot.fr](https://wakey-bot.fr)** (guides de jeux, cours, outils) et des applis qui l'affichent.
@@ -154,12 +154,14 @@ l'essentiel.
 
 ## L'identité visuelle
 
-Le site et les applis partagent la même identité, tirée du logo : un soleil qui se lève sur la courbe d'une planète.
-Sur l'accueil du site, une scène 3D (WebGL, dans `site/script.js`) suit la journée au fil du défilement, de 07:00 à minuit.
-Chaque rubrique a son univers : les cours sur un cahier à grands carreaux (Seyès), la politique sous la lumière de midi
-dans l'hémicycle, les guides de jeux à la veillée. Les polices (Anton, Fira Sans, Bitter, Gelasio, licence SIL Open Font
-License) sont **hébergées avec le site et les applis** (`site/fonts/`, `windows/fonts/`, `android/…/res/font/`) : aucune
-requête vers Google Fonts.
+Le site et les applis partagent la même identité : **le système Wakey**, un voyage dans l'espace. Sur l'accueil du site,
+une scène 3D (WebGL écrit à la main, dans `site/espace.js`) fait avancer une caméra d'un astre à l'autre au fil du
+défilement : chaque partie du site est une escale (planète gazeuse, planète à anneaux, station, soleil Wakey, nébuleuse,
+amas d'étoiles, lune de glace, trou noir). Le bouton « Maintenir pour décoller » lance le saut en hyperespace. Les autres
+pages sont sous le même ciel étoilé, chaque rubrique avec sa lumière. Les polices (Wakey Orbite, dérivée de TeX Gyre
+Adventor sous licence GUST, et Fira Sans sous licence SIL Open Font License) sont **hébergées avec le site et les applis**
+(`site/fonts/`, `windows/fonts/`, `android/…/res/font/`) : aucune requête vers Google Fonts. Le son d'ambiance est
+synthétisé par le navigateur : aucun fichier audio, rien n'est envoyé.
 
 ## Ce qui n'est pas ici
 

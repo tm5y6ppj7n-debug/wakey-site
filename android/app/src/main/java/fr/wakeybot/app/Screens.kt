@@ -116,30 +116,37 @@ fun HomeScreen(c: Content, nav: Nav, news: News? = null, open: (String) -> Unit 
 
 private fun fmt(n: Int): String = java.text.NumberFormat.getIntegerInstance(java.util.Locale.FRANCE).format(n).replace('\u202F', ' ').replace('\u00A0', ' ')
 
-/* l'en-tête de l'accueil : le soleil du logo qui se lève sur la courbe d'une planète, comme sur le site */
+/* l'en-tête de l'accueil : comme le départ du site, le soleil Wakey se lève derrière une planète, dans l'espace */
 @Composable
 private fun Hero(c: Content) {
     val shape = RoundedCornerShape(26.dp)
     Box(
-        Modifier.fillMaxWidth().clip(shape).drawBehind {
+        Modifier.fillMaxWidth().clip(shape).border(1.dp, Color(0x33DCE2FF), shape).drawBehind {
             val w = size.width; val h = size.height
-            drawRect(Brush.verticalGradient(listOf(Color(0xFF1B0B3A), Color(0xFF4A1868), Color(0xFFB8396E), Color(0xFFFF7A5A))))
-            val sc = Offset(w * 0.8f, h * 0.97f); val r = h * 0.15f
-            drawCircle(Brush.radialGradient(listOf(Color(0x88FFC08A), Color.Transparent), center = sc, radius = r * 3.4f), r * 3.4f, sc)
-            drawCircle(Brush.verticalGradient(listOf(Color(0xFFFFC94A), Color(0xFFFF4F6D)), startY = sc.y - r, endY = sc.y + r), r, sc)
-            val big = w * 1.7f; val pc = Offset(w * 0.42f, h * 0.9f + big)
-            drawCircle(Brush.radialGradient(listOf(Color(0x00C62BFF), Color(0x66FF6FB0), Color(0x00FF6FB0)), center = pc, radius = big + 18.dp.toPx()), big + 18.dp.toPx(), pc)
-            drawCircle(Color(0xFF1B0B3A), big, pc)
-            drawCircle(Color(0xFFE04BFF), big, pc, style = Stroke(width = 1.6.dp.toPx()))
+            drawRect(Brush.verticalGradient(listOf(Color(0xFF070420), Color(0xFF0E0A33), Color(0xFF160B3D))))
+            drawCircle(Brush.radialGradient(listOf(Color(0x55FF4FD8), Color.Transparent), center = Offset(w * 0.15f, h * 0.1f), radius = w * 0.7f), w * 0.7f, Offset(w * 0.15f, h * 0.1f))
+            drawCircle(Brush.radialGradient(listOf(Color(0x4462E4FF), Color.Transparent), center = Offset(w * 0.55f, h * 0.35f), radius = w * 0.5f), w * 0.5f, Offset(w * 0.55f, h * 0.35f))
+            val rnd = java.util.Random(7L); val px = 1.dp.toPx()
+            repeat(70) { drawCircle(Color.White.copy(alpha = 0.3f + 0.6f * rnd.nextFloat()), px * (0.5f + rnd.nextFloat()), Offset(rnd.nextFloat() * w, rnd.nextFloat() * h)) }
+            // le soleil Wakey, juste au-dessus de l'horizon de la planète
+            val big = w * 1.25f; val pc = Offset(w * 1.05f, h * 0.9f + big)
+            val sc = Offset(w * 0.87f, h * 0.86f); val r = h * 0.075f
+            drawCircle(Brush.radialGradient(listOf(Color(0x99FFC46A), Color(0x33FF7A1A), Color.Transparent), center = sc, radius = r * 5f), r * 5f, sc)
+            drawCircle(Brush.radialGradient(listOf(Color(0xFFFFF4D6), Color(0xFFFFC94A), Color(0xFFFF8A1A)), center = sc, radius = r), r, sc)
+            // la planète : nuit noire, liseré rose qui s'allume du côté du soleil, villes allumées
+            drawCircle(Brush.radialGradient(listOf(Color.Transparent, Color(0x88FF6FB5), Color.Transparent), center = pc, radius = big + 16.dp.toPx()), big + 16.dp.toPx(), pc)
+            drawCircle(Brush.verticalGradient(listOf(Color(0xFF1A0F44), Color(0xFF07041A)), startY = pc.y - big, endY = pc.y - big + h * 0.4f), big, pc)
+            drawCircle(Color(0xFFFF6FB5), big, pc, style = Stroke(width = 1.6.dp.toPx()))
+            repeat(26) { drawCircle(Color(0xCCFFB86B), px * (0.6f + rnd.nextFloat()), Offset(w * (0.45f + 0.5f * rnd.nextFloat()), pc.y - big + h * (0.05f + 0.14f * rnd.nextFloat()))) }
         },
     ) {
-        Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 44.dp)) {
+        Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 62.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Image(painterResource(R.mipmap.ic_launcher_fg), contentDescription = null, modifier = Modifier.size(52.dp).background(Color(0x661B0B3A), CircleShape))
-                Text("Wakey", style = TextStyle(fontFamily = Anton, fontSize = 40.sp, color = Color.White, lineHeight = 44.sp), modifier = Modifier.padding(start = 12.dp))
+                Image(painterResource(R.mipmap.ic_launcher_fg), contentDescription = null, modifier = Modifier.size(52.dp).background(Color(0x66050314), CircleShape))
+                Text("Wakey", style = TextStyle(fontFamily = Orbite, fontWeight = FontWeight.Bold, fontSize = 38.sp, color = Color.White, lineHeight = 42.sp, letterSpacing = (-1).sp), modifier = Modifier.padding(start = 12.dp))
             }
-            Text("Réviser, jouer, gérer ton serveur. Du réveil à minuit.", style = W.h3.copy(color = Color.White, fontSize = 17.sp), modifier = Modifier.padding(top = 12.dp))
-            Text("${c.topics.size} fiches de cours, des QCM et des guides de jeux, même sans connexion.", style = W.body.copy(color = Color(0xFFEDE4FF)), modifier = Modifier.padding(top = 6.dp))
+            Text("Réviser, jouer, gérer ton serveur : tout gravite autour de Wakey.", style = W.h3.copy(color = Color.White, fontSize = 17.sp), modifier = Modifier.padding(top = 12.dp, end = 40.dp))
+            Text("${c.topics.size} fiches de cours, des QCM et des guides de jeux, même sans connexion.", style = W.body.copy(color = Color(0xFFCFD3F2)), modifier = Modifier.padding(top = 6.dp, end = 60.dp))
         }
     }
 }
@@ -254,8 +261,8 @@ fun TopicScreen(c: Content, nav: Nav, prefs: Prefs, subject: String, id: String)
         item { Card(accent = col) { CourseText(t.summary) } }
         t.diagram?.let { d ->
             item {
-                Box(Modifier.fillMaxWidth().background((if (W.pal.light) Color(0xFF22352E) else Color(0xFF120624)), RoundedCornerShape(14.dp)).border(1.dp, W.line, RoundedCornerShape(14.dp)).horizontalScroll(rememberScrollState()).padding(14.dp)) {
-                    Text(d, style = W.mono.copy(color = if (W.pal.light) Color(0xFFEEF4EA) else Color(0xFFFFD58A)))
+                Box(Modifier.fillMaxWidth().background(Color(0xFF03020C), RoundedCornerShape(14.dp)).border(1.dp, Color(0x3362E4FF), RoundedCornerShape(14.dp)).horizontalScroll(rememberScrollState()).padding(14.dp)) {
+                    Text(d, style = W.mono.copy(color = Color(0xFFD9F7FF)))
                 }
             }
         }

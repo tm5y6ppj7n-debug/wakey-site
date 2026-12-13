@@ -10,23 +10,29 @@ Pages : accueil (`index.html`), les guides de jeux (`guides/…`), toutes les fi
 la recherche Ctrl K) sont **générés** à partir de `src/guides/` : voir `src/guides/README.md` pour modifier ou ajouter un jeu.
 Sur Discord, le salon 🎖️┃call-of-duty (catégorie 🧭 GUIDE) renvoie vers ces pages.
 
-## L'accueil : « une journée avec Wakey »
-L'accueil raconte une journée de serveur, de 07:00 (le réveil) à minuit. Chaque section porte son heure :
-`<section … data-time="18:00" data-label="Soirée jeux">`. En faisant défiler la page :
-- la **scène 3D** (`<canvas id="sky">`, un shader WebGL dans `script.js`) passe de l'aube à la nuit : le soleil du logo se lève
-  sur la courbe d'une planète, traverse le ciel et se couche ; le soir, les villes de la planète s'allument, puis les étoiles et la
-  lune. Sans WebGL, le ciel de secours en CSS (`body::before`) reste affiché ;
-- l'**horloge de la journée** (dans la barre du haut) affiche l'heure du moment, et son menu permet de sauter d'un moment à l'autre.
+## L'accueil : « le voyage »
+L'accueil est un voyage dans le système Wakey (`espace.js`, du WebGL écrit à la main, sans bibliothèque) :
+- **le départ** (`<section class="launch">`) : la planète de départ, le soleil Wakey qui se lève derrière (le logo). Le bouton
+  « Maintenir pour décoller » (`#launch`) charge le saut : les étoiles s'étirent, puis la page file vers la première escale ;
+- **une escale par section** : `<section … data-stop="La planète Savoir" data-body="savoir">` et, en tête, son repère
+  `<p class="stop"><span class="stop-n">03</span><span class="stop-name">La planète Savoir</span></p>`. `data-body` choisit
+  l'astre (voir `BODIES` et `viewOf` dans `espace.js`). Chaque escale commence par un grand vide : la caméra voyage pendant
+  qu'il défile, puis reste devant l'astre tant qu'on lit la section ;
+- **le trajet** (`#route`) liste les escales et suit le vaisseau ; **le son** (`#sound`) est synthétisé par le navigateur
+  (aucun fichier) et coupé par défaut ; **le réticule** suit la souris (le vrai curseur reste affiché).
 
-Pour ajouter un moment : une nouvelle `<section>` avec `data-time` (dans l'ordre de la journée) et un `<p class="clock-tag">`
-(voir les autres sections). Les heures s'écrivent en Anton, très haut (`<time class="seg" data-seg>`, du vrai texte).
+Sur les autres pages, `espace.js` dessine seulement le ciel (galaxie, nébuleuses, étoiles en 3D), qui glisse avec la lecture et
+ne se redessine que quand on fait défiler. Sans WebGL, le ciel de secours en CSS (`body::before`, `body::after`) reste affiché.
+Avec « réduire les animations » (réglage du système), rien ne bouge tout seul : la caméra suit seulement le défilement, sans
+traînées d'étoiles. Pour tester ou filmer une position précise : ajouter `?film` à l'adresse, puis `__espace` dans la console.
 
-## L'identité : « lever de soleil »
-Palette du logo (minuit `#1b0b3a`, aurore `#ff4f6d`, soleil `#ffb224`, horizon `#c62bff`), polices hébergées dans `fonts/`
-(licence OFL) : **Anton** pour les grands titres et les heures, **Fira Sans** pour le texte. Chaque rubrique a son univers
-(`<body class="u-…">`, posé par `build-site.js`) : `u-cours` (cahier Seyès, titres en Bitter, code au tableau noir),
-`u-politique` (lumière de midi, rangées de l'hémicycle, titres en Gelasio), `u-guides` (la veillée), `u-nuit` (le reste).
-Avec « réduire les animations » (réglage du système), rien ne bouge tout seul : le ciel suit seulement le défilement.
+## L'identité : « le système Wakey »
+L'espace profond (`#050314`), trois lumières : le **plasma** `#62e4ff` (liens, repères), la **nébuleuse** `#ff4fd8` (accents),
+le **soleil Wakey** `#ffb224` (réservé aux actions). Chaque escale a sa teinte (`--tc`). Polices hébergées dans `fonts/` :
+**Wakey Orbite** pour les titres (géométrique, d'après TeX Gyre Adventor, licence GUST, renommée comme la licence le demande)
+et **Fira Sans** pour le texte (licence OFL). Le contenu est posé sur du verre sombre qui laisse deviner l'espace. Chaque
+rubrique (`<body class="u-…">`, posé par `build-site.js`) a sa lumière : `u-cours` (orange de planète), `u-politique` (bleu),
+`u-guides` (magenta de la nébuleuse), `u-nuit` (le reste).
 
 ## Réglages à faire
 1. `script.js` (bloc CONFIG en haut) : clientId, supportInvite, statsApi.

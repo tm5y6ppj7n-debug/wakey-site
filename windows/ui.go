@@ -33,42 +33,35 @@ func mix(a, b Color, t float64) Color {
 	return Color(0xFF000000 | ch(16) | ch(8) | ch(0))
 }
 
-// Les couleurs du site (site/style.css) : la palette du logo (minuit, aurore, soleil, horizon). Chaque rubrique a son
-// univers, comme sur le site : la nuit (accueil, guides, QCM), le cahier Seyès (cours), midi dans l'hémicycle (politique).
+// Les couleurs du site (site/style.css) : l'espace profond, le plasma (repères), la nébuleuse (accents), le soleil Wakey
+// (actions). Tout est dans le même espace ; chaque rubrique y a sa lumière, comme sur le site : le plasma (accueil, guides,
+// QCM), l'orange de la planète Savoir (cours), un bleu (politique).
 type theme struct {
 	Bg, Night, Night2, Night3, Line, Line2, Text, Body, Muted, Faint, Cyan, Rose, Sun, Orange, Violet, OK, Bad, Ink Color
-	Head                                                                                                            string // police des titres : Anton, Wakey Bitter (cours) ou Wakey Gelasio (politique)
+	Head                                                                                                            string // police des titres : Wakey Orbite
 	Light                                                                                                           bool
 	Name                                                                                                            string
 }
 
-var thNuit = theme{
-	Bg: 0xFF140829, Night: 0xFF1F0E42, Night2: 0xFF2A1454, Night3: 0xFF3A1C6E,
-	Line: 0x26ECE2FF, Line2: 0x4DECE2FF,
-	Text: 0xFFF6F2FF, Body: 0xFFDDD5F2, Muted: 0xFFB9ACD9, Faint: 0xFF9283B8,
-	Cyan: 0xFFFFB224, Rose: 0xFFFF4F6D, Sun: 0xFFFFB224, Orange: 0xFFFF8A3D, Violet: 0xFFC62BFF, OK: 0xFF3DDC97, Bad: 0xFFFF6B81,
-	Ink: 0xFF2A1300, Head: "Anton", Name: "nuit",
+func espace(name string, acc, acc2 Color) theme {
+	return theme{
+		Bg: 0xFF050314, Night: 0xFF0D0A2A, Night2: 0xFF151038, Night3: 0xFF221A52,
+		Line: 0x24DCE2FF, Line2: 0x47DCE2FF,
+		Text: 0xFFEEF0FF, Body: 0xFFCFD3F2, Muted: 0xFFA3A8D0, Faint: 0xFF7D82AD,
+		Cyan: acc, Rose: acc2, Sun: 0xFFFFB224, Orange: 0xFFFF8A3D, Violet: 0xFF8B6CFF, OK: 0xFF3DDC97, Bad: 0xFFFF6B81,
+		Ink: 0xFF1D1000, Head: "Wakey Orbite", Name: name,
+	}
 }
-var thCahier = theme{
-	Bg: 0xFFFBFAFF, Night: 0xFFFFFFFF, Night2: 0xFFF4F0FD, Night3: 0xFFE6DEFA,
-	Line: 0x2946308C, Line2: 0x4D46308C,
-	Text: 0xFF160A2C, Body: 0xFF3B2A5E, Muted: 0xFF5D527C, Faint: 0xFF7A6F98,
-	Cyan: 0xFFD6335A, Rose: 0xFFD6335A, Sun: 0xFFC46E00, Orange: 0xFFC46E00, Violet: 0xFF6E2BA8, OK: 0xFF13955E, Bad: 0xFFC9304A,
-	Ink: 0xFF2A1300, Head: "Wakey Bitter", Light: true, Name: "cahier",
-}
-var thMidi = theme{
-	Bg: 0xFFF3F4F8, Night: 0xFFFFFFFF, Night2: 0xFFECEEF5, Night3: 0xFFDFE3EF,
-	Line: 0x2417203D, Line2: 0x4717203D,
-	Text: 0xFF0C1430, Body: 0xFF2C3656, Muted: 0xFF545E7C, Faint: 0xFF727B97,
-	Cyan: 0xFF2F4FBF, Rose: 0xFF2F4FBF, Sun: 0xFF9A5F00, Orange: 0xFF9A5F00, Violet: 0xFF2F4FBF, OK: 0xFF14895A, Bad: 0xFFC13045,
-	Ink: 0xFF2A1300, Head: "Wakey Gelasio", Light: true, Name: "midi",
-}
-var th = thNuit
+
+var thEspace = espace("espace", 0xFF62E4FF, 0xFFFF4FD8)
+var thSavoir = espace("savoir", 0xFFFFB07A, 0xFFFF5A7A)
+var thHemicycle = espace("hemicycle", 0xFF8FB4FF, 0xFFB49CFF)
+var th = thEspace
 
 // sunBtn : le jaune soleil des boutons principaux, le même dans tous les univers
 const sunBtn Color = 0xFFFFB224
 
-// Font : Display = titres (Face : Anton, ou la police de l'univers), sinon Fira Sans (embarquée) ; Mono = Cascadia Mono
+// Font : Display = titres (Wakey Orbite), sinon Fira Sans (embarquée) ; Mono = Cascadia Mono
 type Font struct {
 	Size                              float64
 	Bold, Mono, Display, Italic, Icon bool
@@ -203,8 +196,10 @@ func (a *App) f(size float64) Font  { return Font{Size: a.px(size)} }
 func (a *App) fb(size float64) Font { return Font{Size: a.px(size), Bold: true} }
 func (a *App) fd(size float64) Font { return Font{Size: a.px(size), Display: true, Face: th.Head} }
 
-// fa : Anton, quel que soit l'univers (les heures, les grands chiffres)
-func (a *App) fa(size float64) Font { return Font{Size: a.px(size), Display: true, Face: "Anton"} }
+// fa : Wakey Orbite (les titres, l'heure, les grands chiffres)
+func (a *App) fa(size float64) Font {
+	return Font{Size: a.px(size), Display: true, Face: "Wakey Orbite"}
+}
 func (a *App) fi(size float64) Font { return Font{Size: a.px(size), Icon: true} }
 func (a *App) fm(size float64) Font { return Font{Size: a.px(size), Mono: true} }
 
@@ -420,9 +415,9 @@ func segPolys(x, y, w, h int) [7][]int {
 	}
 }
 
-// seg : une heure en Anton (h = hauteur des chiffres) ; colon faux = les deux-points pâlissent (ils battent la seconde)
+// seg : une heure en Wakey Orbite (h = hauteur des chiffres) ; colon faux = les deux-points pâlissent (ils battent la seconde)
 func (a *App) seg(c Canvas, x, y, h int, text string, col Color, colon bool) int {
-	f := Font{Size: float64(h) * 1.18, Display: true, Face: "Anton"}
+	f := Font{Size: float64(h) * 1.32, Display: true, Face: "Wakey Orbite"}
 	for _, part := range strings.SplitAfter(text, ":") {
 		if part == "" {
 			continue
@@ -453,11 +448,11 @@ func (a *App) Render(c Canvas, w, h int) {
 	a.w, a.h = w, h
 	switch a.section() {
 	case "cours":
-		th = thCahier
+		th = thSavoir
 	case "politique":
-		th = thMidi
+		th = thHemicycle
 	default:
-		th = thNuit
+		th = thEspace
 	}
 	a.hits = a.hits[:0]
 	a.clip = Rect{}
@@ -472,55 +467,46 @@ func (a *App) Render(c Canvas, w, h int) {
 	a.toast(c)
 }
 
+// le fond : l'espace, comme sur le site. Deux lueurs de nébuleuse (la lumière de la rubrique), des étoiles toujours aux
+// mêmes places ; sur l'accueil, guides et QCM, le soleil Wakey qui se lève derrière la courbe d'une planète, en bas à droite.
 func (a *App) background(c Canvas, w, h int) {
 	c.Fill(Rect{0, 0, w, h}, 0, th.Bg)
-	side, top := a.s(248), a.s(72)
-	switch th.Name {
-	case "cahier":
-		// le cahier à grands carreaux (Seyès) : une ligne fine tous les 8, une plus marquée tous les 32, la marge rouge
-		g := a.s(8)
-		for i, y := 0, top; y < h; i, y = i+1, y+g {
-			al := uint8(0x2B)
-			if i%4 == 0 {
-				al = 0x66
-			}
-			c.Fill(Rect{side, y, w - side, 1}, 0, Color(0xFF6E82D7).A(al))
+	side := a.s(248)
+	glow := func(cx, cy, r int, col Color, n int, al int) {
+		for i := n; i >= 1; i-- {
+			c.Circle(cx, cy, r*i/n, col.A(uint8(al/n)))
 		}
-		for x := side + 4*g; x < w; x += 4 * g {
-			c.Fill(Rect{x, top, 1, h - top}, 0, Color(0xFF6E82D7).A(0x38))
-		}
-		c.Fill(Rect{side + a.s(34), top, max(1, a.s(2)), h - top}, 0, Color(0xFFD6335A).A(0x80))
-	case "midi":
-		// les rangées de l'hémicycle, très légères, autour d'un point sous le bas de la fenêtre
-		cx, cy := side+(w-side)/2, h+a.s(260)
-		for r := a.s(120); r < w+h; r += a.s(56) {
-			a.ring(c, cx, cy, r, Color(0xFF17203D).A(0x10))
-		}
-	default:
-		// le soleil du logo qui se lève derrière la courbe d'une planète, en bas à droite
-		for i := 0; i < 24; i++ {
-			y0, y1 := h*i/24, h*(i+1)/24
-			c.Fill(Rect{0, y0, w, y1 - y0 + 1}, 0, mix(0xFF120625, 0xFF2E0F52, float64(i)/23))
-		}
-		glow := func(cx, cy, r int, col Color, n int) {
-			for i := n; i >= 1; i-- {
-				c.Circle(cx, cy, r*i/n, col.A(uint8(60/n)))
-			}
-		}
-		sx, sy := w-a.s(260), h-a.s(150)
-		glow(sx, sy, a.s(520), 0xFFFF6A6A, 14)
-		glow(sx, sy, a.s(200), 0xFFFFB070, 10)
-		// le disque du soleil en trois bandes, comme le logo : jaune en haut, orange, rose en bas
-		sr := a.s(44)
-		c.Circle(sx, sy, sr, 0xFFFF4F6D)
-		c.Poly(chordPts(sx, sy, sr, 0.25), 0xFFFF8A3D)
-		c.Poly(chordPts(sx, sy, sr, -0.2), 0xFFFFC94A)
-		R := max(w, h) * 2
-		pcx, pcy := side+(w-side)*42/100, h-a.s(120)+R
-		a.disc(c, pcx, pcy, R+a.s(10), Color(0xFFE04BFF).A(0x30))
-		a.disc(c, pcx, pcy, R, 0xFF170730)
-		a.ring(c, pcx, pcy, R, Color(0xFFE04BFF).A(0xB0))
 	}
+	glow(w-a.s(180), a.s(140), a.s(560), th.Rose, 14, 70)
+	glow(side+a.s(120), h-a.s(80), a.s(480), th.Cyan, 12, 50)
+	seed := uint32(20261213)
+	rnd := func() float64 { seed = seed*1664525 + 1013904223; return float64(seed>>8) / float64(1<<24) }
+	for i := 0; i < 220; i++ {
+		x, y, k := side+int(rnd()*float64(w-side)), int(rnd()*float64(h)), rnd()
+		col := Color(0xFFFFFFFF)
+		if k > 0.9 {
+			col = 0xFFFFE6C8
+		} else if k > 0.75 {
+			col = 0xFFCFE6FF
+		}
+		r := max(1, a.s(1)*int(1+k*1.6)/2)
+		c.Circle(x, y, r, col.A(uint8(60+150*k)))
+	}
+	if th.Name != "espace" {
+		return
+	}
+	sx, sy := w-a.s(250), h-a.s(132)
+	glow(sx, sy, a.s(420), 0xFFFF9A50, 14, 70)
+	glow(sx, sy, a.s(150), 0xFFFFD08A, 10, 90)
+	c.Circle(sx, sy, a.s(40), 0xFFFF8A1A)
+	c.Circle(sx, sy-a.s(2), a.s(36), 0xFFFFC94A)
+	c.Circle(sx-a.s(6), sy-a.s(8), a.s(22), 0xFFFFF1CF)
+	R := max(w, h) * 2
+	pcx, pcy := side+(w-side)*52/100, h-a.s(118)+R
+	a.disc(c, pcx, pcy, R+a.s(14), Color(0xFFFF6FB5).A(0x22))
+	a.disc(c, pcx, pcy, R+a.s(6), Color(0xFFFF6FB5).A(0x30))
+	a.disc(c, pcx, pcy, R, 0xFF0A0624)
+	a.ring(c, pcx, pcy, R, Color(0xFFFF6FB5).A(0xD0))
 }
 
 // chordPts : la partie d'un disque au-dessus de la ligne y = cy + k·r (k entre -1 et 1)

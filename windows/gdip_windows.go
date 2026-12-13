@@ -59,7 +59,7 @@ var (
 	gpPrivateAddMemoryFont     = gdiplus.NewProc("GdipPrivateAddMemoryFont")
 )
 
-// Les polices du site, embarquées (licence OFL, voir fonts/) : Anton, Fira Sans, Bitter (cours), Gelasio (politique).
+// Les polices du site, embarquées (voir fonts/) : Wakey Orbite pour les titres (licence GUST), Fira Sans pour le texte (licence OFL).
 //
 //go:embed fonts/*.ttf
 var fontFiles embed.FS
@@ -192,8 +192,8 @@ func (c *gdip) font(f Font) uintptr {
 	case f.Mono:
 		fam = c.family("Cascadia Mono", "Consolas")
 	case f.Display:
-		// les titres : Anton (le site), ou Bitter / Gelasio dans les univers des cours et de la politique ; Bahnschrift en secours
-		fam = c.family(f.Face, "Anton", "Bahnschrift SemiBold", "Bahnschrift")
+		// les titres : Wakey Orbite (comme le site) ; Bahnschrift en secours
+		fam = c.family(f.Face, "Wakey Orbite", "Bahnschrift SemiBold", "Bahnschrift")
 		if fam == 0 {
 			fam, style = c.family("Segoe UI Semibold", "Segoe UI"), 0
 		}

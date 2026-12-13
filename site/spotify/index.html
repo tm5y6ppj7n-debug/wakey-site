@@ -14,19 +14,20 @@
 <meta property="og:url" content="https://wakey-bot.fr/spotify/">
 <meta property="og:image" content="https://wakey-bot.fr/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#1b0b3a">
+<meta name="theme-color" content="#050314">
 <link rel="icon" type="image/png" sizes="48x48" href="../favicon-48.png">
 <link rel="icon" type="image/png" sizes="192x192" href="../favicon-192.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preload" href="../fonts/fira-400.woff" as="font" type="font/woff" crossorigin>
-<link rel="preload" href="../fonts/anton.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="../style.css?v=752a50eb">
+<link rel="preload" href="../fonts/orbite-700.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../style.css?v=d8a5662a">
 <!--ADSENSE--><!--/ADSENSE-->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://api.deezer.com; connect-src 'self' https://api.spotify.com https://accounts.spotify.com; img-src 'self' data: https://*.scdn.co https://*.spotifycdn.com https://*.dzcdn.net; style-src 'self' 'unsafe-inline'; font-src 'self'; form-action https://accounts.spotify.com; base-uri 'self'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
-<link rel="stylesheet" href="spotify.css?v=752a50eb"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://wakey-bot.fr/"},{"@type":"ListItem","position":2,"name":"Wakey Playlists","item":"https://wakey-bot.fr/spotify/"}]}</script>
+<link rel="stylesheet" href="spotify.css?v=d8a5662a"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://wakey-bot.fr/"},{"@type":"ListItem","position":2,"name":"Wakey Playlists","item":"https://wakey-bot.fr/spotify/"}]}</script>
 </head>
 <body class="u-nuit">
+<canvas id="sky" aria-hidden="true"></canvas>
 <div class="progress" id="progress"></div>
 <header class="nav" id="nav">
   <a href="../#top" class="brand"><img class="logo-img" src="../logo.png" alt="" width="36" height="36"><span data-bot-name>Wakey</span></a>
@@ -52,11 +53,11 @@
 <p class="sp-legal">Wakey Playlists utilise l'API officielle de Spotify mais n'est ni affilié à Spotify ni approuvé par Spotify. Spotify est une marque de Spotify AB.</p>
 </div>
 <div id="sp-app" data-client-id="afb388d888724f76b96729b7fc97047d"><noscript><p>Wakey Playlists a besoin de JavaScript.</p></noscript></div>
-<script src="spotify.js?v=752a50eb" defer></script>
+<script src="spotify.js?v=d8a5662a" defer></script>
 </main>
 <footer class="footer">
   <div class="foot-inner">
-    <div class="foot-brand"><a href="../#top" class="brand"><img class="logo-img" src="../logo.png" alt="" width="36" height="36"><span data-bot-name>Wakey</span></a><p>Le bot Discord qui veille sur votre communauté, du réveil à minuit. Et des cours gratuits pour apprendre.</p></div>
+    <div class="foot-brand"><a href="../#top" class="brand"><img class="logo-img" src="../logo.png" alt="" width="36" height="36"><span data-bot-name>Wakey</span></a><p>Le bot Discord qui veille sur votre communauté, jour et nuit. Et des cours gratuits pour apprendre.</p></div>
     <div class="foot-cols">
       <div class="foot-col"><b>Wakey</b><a href="#" data-invite>Ajouter le bot</a><a href="#" data-support>Serveur de support</a><a href="https://dashboard.wakey-bot.fr">Tableau de bord</a><a href="../#applis">Les applis</a><a href="../minecraft/">Proximité Minecraft</a><a href="../spotify/">Wakey Playlists (Spotify)</a><a href="../politique/">La politique en France</a><a href="../#features">Fonctionnalités</a><a href="../#jeux">Soirée jeux</a><a href="../#commands">Commandes</a><a href="../#backups">Backups</a><a href="../#faq">FAQ</a></div>
       <div class="foot-col"><b>Guides de jeux</b><a href="../guides/call-of-duty/">Call of Duty</a><a href="../guides/call-of-duty/zombies.html">Cartes Zombies</a><a href="../guides/call-of-duty/black-ops-7/">Black Ops 7</a><a href="../guides/minecraft/">Minecraft</a><a href="../guides/minecraft/minecraft-dungeons-2/">Dungeons II</a><a href="../guides/cyberpunk/">Cyberpunk</a><a href="../guides/cyberpunk/cyberpunk-2077/fins.html">Les fins de 2077</a><a href="../guides/valheim/">Valheim</a><a href="../guides/satisfactory/">Satisfactory</a><a href="../guides/gta/">GTA V et Online</a><a href="../guides/fortnite/">Fortnite</a><a href="../guides/green-hell/">Green Hell</a><a href="../guides/sons-of-the-forest/">Sons of the Forest</a><a href="../guides/saints-row/">Saints Row</a><a href="../guides/house-flipper/">House Flipper</a><a href="../guides/heartopia/">Heartopia</a><a href="../guides/it-takes-two/">It Takes Two</a><a href="../guides/supermarket-together/">Supermarket Together</a><a href="../guides/outlast/">Outlast</a><a href="../guides/once-human/">Once Human</a><a href="../guides/les-sims/">Les Sims</a></div>
@@ -71,6 +72,7 @@
   <p class="legal">© <span id="year"></span> <span data-bot-name>Wakey</span> · Non affilié à Discord Inc.</p>
 </footer>
 <button class="to-top" id="toTop" aria-label="Retour en haut" type="button">↑</button>
-<script src="../script.js?v=752a50eb"></script>
+<script src="../espace.js?v=d8a5662a"></script>
+<script src="../script.js?v=d8a5662a"></script>
 </body>
 </html>

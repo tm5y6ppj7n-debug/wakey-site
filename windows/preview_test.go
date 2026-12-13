@@ -73,12 +73,6 @@ func fkey(f Font) string {
 	case f.Mono:
 		return "m"
 	case f.Display:
-		switch f.Face {
-		case "Wakey Bitter":
-			return "db"
-		case "Wakey Gelasio":
-			return "dg"
-		}
 		return "da"
 	case f.Italic && f.Bold:
 		return "bi"

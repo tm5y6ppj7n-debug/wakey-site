@@ -131,7 +131,7 @@ fun App() {
                 )) {
                     NavigationBarItem(
                         selected = top == s, onClick = { nav.tab(s) }, icon = { Icon(icon, contentDescription = label) }, label = { Text(label) },
-                        colors = NavigationBarItemDefaults.colors(selectedIconColor = if (W.pal.light) Color.White else W.onSun, indicatorColor = W.sun, selectedTextColor = W.sun, unselectedIconColor = W.muted, unselectedTextColor = W.muted),
+                        colors = NavigationBarItemDefaults.colors(selectedIconColor = W.onSun, indicatorColor = W.sun, selectedTextColor = W.sun, unselectedIconColor = W.muted, unselectedTextColor = W.muted),
                     )
                 }
             }
@@ -151,7 +151,7 @@ fun App() {
 @Composable
 fun Screens(c: Content, nav: Nav, prefs: Prefs, open: (String) -> Unit, news: News? = null) {
     CompositionLocalProvider(LocalContentColor provides W.text, LocalTextStyle provides W.body) {
-        Box(Modifier.fillMaxSize().background(W.bg).seyes(W.pal == CAHIER)) { ScreenOf(c, nav, prefs, open, news) }   // le cahier Seyès derrière les cours
+        Box(Modifier.fillMaxSize().background(W.bg).etoiles()) { ScreenOf(c, nav, prefs, open, news) }   // le ciel étoilé, comme sur le site
     }
 }
 
