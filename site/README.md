@@ -27,6 +27,15 @@ autre page du site lance le saut : le contenu file vers toi, les étoiles s'éti
 pleine vitesse (`sessionStorage` « wakey-saut »). La page visée est préchargée au survol du lien. Rien de tout ça avec
 « réduire les animations », ni pour les liens externes, les ancres de la même page et les fichiers.
 
+**Rendu en pleine définition** : la scène se dessine à la taille réelle de l'écran (FHD, 1440p, 4K, jusqu'à 2x sur les écrans
+Retina). Le ciel lointain (Voie lactée, nébuleuses, galaxie) est calculé une seule fois dans un cubemap au chargement ; les
+étoiles fines, les astres et le trou noir sont calculés à chaque pixel, puis un halo (bloom) entoure les lumières. Si la
+carte graphique n'arrive pas à suivre, la définition baisse un peu (jusqu'à la moitié) et remonte dès que possible.
+
+**Le curseur** (souris seulement) : un point de lumière sous la souris, un anneau qui le suit et s'agrandit sur les liens et
+les boutons (attiré vers leur centre), une traînée de poussière d'étoiles, une onde et des étincelles au clic, et l'anneau
+qui tourne en pointillés pendant « Maintenir pour décoller ». Le vrai curseur revient dans les champs de texte.
+
 Sur les autres pages, `espace.js` dessine seulement le ciel (galaxie, nébuleuses, étoiles en 3D), qui glisse avec la lecture et
 ne se redessine que quand on fait défiler. Sans WebGL, le ciel de secours en CSS (`body::before`, `body::after`) reste affiché.
 Avec « réduire les animations » (réglage du système), rien ne bouge tout seul : la caméra suit seulement le défilement, sans

@@ -1,2 +1,2 @@
-- Site : chaque page arrive en sortant de l'hyperespace, et passer d'une page à l'autre lance un saut en pleine vitesse (contenu qui file, étoiles étirées, éclair)
-- Les pages s'ouvrent plus vite : celle d'un lien est préchargée quand on le survole
+- Site en pleine définition : l'espace se dessine à la taille réelle de l'écran (FHD, 1440p, 4K), avec un halo autour des lumières et des planètes aux bords nets ; la définition s'adapte si l'ordinateur peine
+- Nouveau curseur sur tout le site : un point de lumière, un anneau qui s'accroche aux boutons, une traînée de poussière d'étoiles et une onde au clic

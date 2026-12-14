@@ -122,14 +122,15 @@ window.WAKEY_WARP = (function () {
   /* ---------- WebGL ---------- */
   const cv = $("#sky"); if (!cv) return;
   let gl = null;
-  try { gl = cv.getContext("webgl", { alpha: false, antialias: false, depth: false, stencil: false, premultipliedAlpha: false, powerPreference: HOME ? "high-performance" : "low-power" }); } catch (e) { gl = null; }
+  const GLOPT = { alpha: false, antialias: false, depth: false, stencil: false, premultipliedAlpha: false, powerPreference: "high-performance" };
+  try { gl = cv.getContext("webgl2", GLOPT) || cv.getContext("webgl", GLOPT); } catch (e) { gl = null; }
   if (!gl) { cv.remove(); return; }
   const hp = gl.getShaderPrecisionFormat && gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER, gl.HIGH_FLOAT).precision > 0 ? "highp" : "mediump";
 
   const BG = `precision ${hp} float;
 uniform vec2 uRes;uniform float uTime,uWarp,uVeil,uVeilC,uVeilW,uTanF,uN;
 uniform vec3 uCam,uRight,uUp,uFwd,uSun;
-uniform vec4 uB[12];uniform vec4 uT[12];uniform vec3 uC1[12];uniform vec3 uC2[12];
+uniform vec4 uB[12];uniform vec4 uT[12];uniform vec3 uC1[12];uniform vec3 uC2[12];uniform samplerCube uSky;
 float h1(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
   return mix(mix(mix(h1(i),h1(i+vec3(1.,0.,0.)),f.x),mix(h1(i+vec3(0.,1.,0.)),h1(i+vec3(1.,1.,0.)),f.x),f.y),
@@ -137,28 +138,14 @@ float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
 float fbm(vec3 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*n3(p);p=p*2.07+vec3(1.7,9.2,3.1);a*=.5;}return v;}
 float fbm2(vec3 p){return .667*n3(p)+.333*n3(p*2.07+vec3(1.7,9.2,3.1));}
 float ridge(vec3 p){return 1.-abs(fbm(p)*2.-1.);}
-/* des étoiles fines, en grille sur la sphère du ciel */
+/* des étoiles fines, en grille sur la sphère du ciel (calculées à chaque pixel : nettes à toutes les tailles d'écran) */
 vec3 dust(vec3 d,float sc,float th){vec3 s=d*sc;vec3 c=floor(s);float hs=h1(c);
   vec3 o=vec3(h1(c+3.1),h1(c+7.7),h1(c+1.3))-.5;float r=length(fract(s)-.5-o*.6);
   return mix(vec3(.72,.82,1.),vec3(1.,.86,.7),h1(c+9.))*step(th,hs)*smoothstep(.22,0.,r)*(.55+.45*sin(uTime*1.3+hs*90.));}
-/* le ciel lointain : la Voie lactée et ses nuages sombres, des filaments de nébuleuse, une galaxie spirale */
+/* le ciel lointain (Voie lactée, nébuleuses, galaxie spirale) : précalculé dans le cubemap uSky (voir BAKE) */
 vec3 space(vec3 d){
-  vec3 N=normalize(vec3(.32,1.,.25));
-  float lat=dot(d,N);
-  float band=exp(-lat*lat*16.);
-  float lane=smoothstep(.45,.7,fbm(d*4.3+2.))*exp(-lat*lat*60.);
-  vec3 col=vec3(.004,.003,.014);
-  col+=mix(vec3(.16,.09,.34),vec3(.55,.34,.3),fbm2(d*6.))*band*(.18+.25*fbm(d*7.))*(1.-.85*lane);
-  float m=smoothstep(.42,.78,fbm(d*1.6+7.3));
-  float f=pow(ridge(d*2.4+1.3),7.);
-  col+=mix(vec3(.75,.12,.62),vec3(.15,.55,.95),smoothstep(.3,.7,fbm2(d*1.2-4.)))*(f*.9+.12*fbm(d*3.1))*m*.65;
-  vec3 g=normalize(vec3(.62,.24,-1.));float gd=dot(d,g);
-  if(gd>.96){vec3 gx=normalize(cross(g,vec3(0.,1.,0.)));vec3 gy=cross(gx,g);
-    vec2 q=vec2(dot(d,gx),dot(d,gy))/.075;q=mat2(.86,.5,-.5,.86)*q;q.y*=2.1;float r=length(q),a=atan(q.y,q.x);
-    float arms=pow(.5+.5*cos(2.*a-7.*log(r+.05)+uTime*.02),2.);
-    col+=mix(vec3(1.,.85,.66),vec3(.6,.5,1.),smoothstep(.0,.7,r))*exp(-r*2.4)*(.3+1.2*arms*smoothstep(.0,.3,r))*1.2;}
-  col+=dust(d,300.,.985)*.9+dust(d,140.,.994)*1.1+dust(d,520.,.96)*band*.6;
-  return col;}
+  float band=exp(-pow(dot(d,normalize(vec3(.32,1.,.25))),2.)*16.);
+  return textureCube(uSky,d).rgb*2.+dust(d,300.,.985)*.9+dust(d,140.,.994)*1.1+dust(d,520.,.96)*band*.6+dust(d,900.,.975)*band*.35;}
 float sph(vec3 ro,vec3 rd,vec3 c,float r){vec3 oc=ro-c;float b=dot(oc,rd);float h=b*b-dot(oc,oc)+r*r;if(h<0.)return -1.;return -b-sqrt(h);}
 void main(){
   vec2 uv=(gl_FragCoord.xy-.5*uRes)/uRes.y;
@@ -207,21 +194,23 @@ void main(){
             float den=(smoothstep(.42,.8,fbm(q*2.2+vec3(0.,uTime*.008,0.)))*.8+pow(ridge(q*3.+4.),6.)*.9)*fall;
             float lane=smoothstep(.55,.75,fbm2(q*4.6+1.));
             vec3 nc=mix(uC1[i],uC2[i],smoothstep(.35,.65,fbm2(q*2.6+5.)));
-            nc=mix(nc,vec3(1.,.93,.85),exp(-dot(q,q)*9.)*.8)*(1.-.75*lane);
-            acc+=nc*den*tr*stp/b.w*3.;tr*=1.-min(den*lane*stp/b.w*2.2,1.);}
+            nc=mix(nc,vec3(1.,.93,.85),exp(-dot(q,q)*9.)*.4)*(1.-.75*lane);
+            acc+=nc*den*tr*stp/b.w*1.9;tr*=1.-min(den*lane*stp/b.w*2.2,1.);}
           add+=acc*smoothstep(760.,240.,length(b.xyz-uCam));}}
       continue;}
     if(tc<=0.)continue;
     bool vis=tB>=tc-b.w*1.02;
     if(t.x>6.5){if(vis)add+=uC1[i]*(exp(-dist/(b.w*.16))*.9+exp(-dist/(b.w*.7))*.22);continue;}   /* amas d'étoiles : un cœur qui brille */
     if(t.x>1.5&&t.x<2.5){
-      if(vis)add+=uC1[i]*(exp(-max(dist-b.w,0.)/(b.w*.16))*1.5+exp(-max(dist-b.w,0.)/(b.w*1.1))*.28)*step(b.w*.999,dist);
+      float pws=tc*2.*uTanF/uRes.y;
+      if(vis)add+=uC1[i]*(exp(-max(dist-b.w,0.)/(b.w*.16))*1.5+exp(-max(dist-b.w,0.)/(b.w*1.1))*.28)*clamp((dist-b.w)/pws+.5,0.,1.);
       continue;}
     if(t.x<1.5||t.x>5.5){
       /* l'atmosphère : un liseré qui s'allume du côté du soleil (le lever de soleil du logo) */
-      if(dist>b.w&&vis){float rim=pow(max(dot(-pc/dist,Ls),0.),3.)+1.6*pow(max(dot(d,Ls),0.),6.);
-        float pw=tc*2.*uTanF/uRes.y;
-        add+=uC2[i]*exp(-(dist-b.w)/max(b.w*.05,pw*2.))*(.08+.9*rim);}
+      float pw=tc*2.*uTanF/uRes.y;
+      if(dist>b.w-pw&&vis){float rim=pow(max(dot(-pc/dist,Ls),0.),3.)+1.6*pow(max(dot(d,Ls),0.),6.);
+        /* le halo commence au bord exact de l'astre, lissé sur un pixel : pas d'escalier sur la courbe */
+        add+=uC2[i]*exp(-max(dist-b.w,0.)/max(b.w*.05,pw*2.))*(.08+.9*rim)*clamp((dist-b.w)/pw+.5,0.,1.);}
     }
     if(t.x>.5&&t.x<1.5){
       vec3 nr=normalize(vec3(sin(t.y)*.55,1.,.32));
@@ -268,7 +257,7 @@ void main(){
       s*=.6+.4*pow(mu,.5);
       s+=hC2*pow(1.-mu,3.)*(.25+1.4*smoothstep(-.1,.6,dot(n,Ls)))*.7;
     }
-    col=mix(col,s,clamp((hB.w-hD)/(hTc*2.*uTanF/uRes.y)+.5,0.,1.));   /* bord adouci (le fond est en basse résolution) */
+    col=mix(col,s,clamp((hB.w-hD)/(hTc*2.*uTanF/uRes.y)+.5,0.,1.));   /* bord des astres lissé sur un pixel */
   }
   if(front.w>0.)col=mix(col,front.rgb,front.w);
   col+=add;
@@ -282,16 +271,53 @@ void main(){
   col*=.75+.25*smoothstep(1.3,.25,length(sc-.5));
   col=1.-exp(-col*1.5);
   col=pow(col,vec3(.96,1.,1.03));
-  col+=(h1(vec3(gl_FragCoord.xy,fract(uTime)))-.5)/200.;
   gl_FragColor=vec4(col,1.);}`;
 
+  /* le ciel lointain, cuit une fois pour toutes dans un cubemap (6 faces) : il ne dépend que de la direction du regard */
+  const BAKE = `precision ${hp} float;uniform float uFace,uSize;
+float h1(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
+  return mix(mix(mix(h1(i),h1(i+vec3(1.,0.,0.)),f.x),mix(h1(i+vec3(0.,1.,0.)),h1(i+vec3(1.,1.,0.)),f.x),f.y),
+             mix(mix(h1(i+vec3(0.,0.,1.)),h1(i+vec3(1.,0.,1.)),f.x),mix(h1(i+vec3(0.,1.,1.)),h1(i+vec3(1.,1.,1.)),f.x),f.y),f.z);}
+float fbm(vec3 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*n3(p);p=p*2.07+vec3(1.7,9.2,3.1);a*=.5;}return v;}
+float fbm2(vec3 p){return .667*n3(p)+.333*n3(p*2.07+vec3(1.7,9.2,3.1));}
+float ridge(vec3 p){return 1.-abs(fbm(p)*2.-1.);}
+/* le ciel lointain : la Voie lactée et ses nuages sombres, des filaments de nébuleuse, une galaxie spirale */
+vec3 space(vec3 d){
+  vec3 N=normalize(vec3(.32,1.,.25));
+  float lat=dot(d,N);
+  float band=exp(-lat*lat*16.);
+  float lane=smoothstep(.45,.7,fbm(d*4.3+2.))*exp(-lat*lat*60.);
+  vec3 col=vec3(.004,.003,.014);
+  col+=mix(vec3(.16,.09,.34),vec3(.55,.34,.3),fbm2(d*6.))*band*(.18+.25*fbm(d*7.))*(1.-.85*lane);
+  float m=smoothstep(.42,.78,fbm(d*1.6+7.3));
+  float f=pow(ridge(d*2.4+1.3),7.);
+  col+=mix(vec3(.75,.12,.62),vec3(.15,.55,.95),smoothstep(.3,.7,fbm2(d*1.2-4.)))*(f*.9+.12*fbm(d*3.1))*m*.65;
+  vec3 g=normalize(vec3(.62,.24,-1.));float gd=dot(d,g);
+  if(gd>.96){vec3 gx=normalize(cross(g,vec3(0.,1.,0.)));vec3 gy=cross(gx,g);
+    vec2 q=vec2(dot(d,gx),dot(d,gy))/.075;q=mat2(.86,.5,-.5,.86)*q;q.y*=2.1;float r=length(q),a=atan(q.y,q.x);
+    float arms=pow(.5+.5*cos(2.*a-7.*log(r+.05)+0.),2.);
+    col+=mix(vec3(1.,.85,.66),vec3(.6,.5,1.),smoothstep(.0,.7,r))*exp(-r*2.4)*(.3+1.2*arms*smoothstep(.0,.3,r))*1.2;}
+  return col;}
+void main(){vec2 st=gl_FragCoord.xy/uSize*2.-1.;float sc=st.x,tc=st.y;vec3 d;
+  if(uFace<.5)d=vec3(1.,-tc,-sc);else if(uFace<1.5)d=vec3(-1.,-tc,sc);else if(uFace<2.5)d=vec3(sc,1.,tc);
+  else if(uFace<3.5)d=vec3(sc,-1.,-tc);else if(uFace<4.5)d=vec3(sc,-tc,1.);else d=vec3(-sc,-tc,-1.);
+  gl_FragColor=vec4(min(space(normalize(d))*.5,vec3(1.)),1.);}`;
   const VS_QUAD = "attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}";
-  /* agrandissement bicubique (B-spline en 4 lectures bilinéaires) : pas d'escaliers sur le bord des planètes */
-  const FS_BLIT = `precision mediump float;varying vec2 v;uniform sampler2D t;uniform vec2 uTex;
-void main(){vec2 st=v*uTex-.5;vec2 i=floor(st),f=st-i;
-  vec2 w0=(1.-f)*(1.-f)*(1.-f)/6.,w1=(4.-6.*f*f+3.*f*f*f)/6.,w2=(1.+3.*f+3.*f*f-3.*f*f*f)/6.,w3=f*f*f/6.;
-  vec2 g0=w0+w1,g1=w2+w3,h0=(w1/g0-1.+i+.5)/uTex,h1=(w3/g1+1.+i+.5)/uTex;
-  gl_FragColor=g0.y*(g0.x*texture2D(t,vec2(h0.x,h0.y))+g1.x*texture2D(t,vec2(h1.x,h0.y)))+g1.y*(g0.x*texture2D(t,vec2(h0.x,h1.y))+g1.x*texture2D(t,vec2(h1.x,h1.y)));}`;
+  /* halo des lumières (bloom) : les parties claires, réduites au quart, floutées, puis ajoutées à la scène */
+  const FS_DOWN = `precision mediump float;varying vec2 v;uniform sampler2D t;uniform vec2 uPx;
+void main(){vec3 c=(texture2D(t,v+uPx*vec2(-1.,-1.)).rgb+texture2D(t,v+uPx*vec2(1.,-1.)).rgb+texture2D(t,v+uPx*vec2(-1.,1.)).rgb+texture2D(t,v+uPx*vec2(1.,1.)).rgb)*.25;
+  gl_FragColor=vec4(max(c-.6,0.)*1.6,1.);}`;
+  const FS_BLUR = `precision mediump float;varying vec2 v;uniform sampler2D t;uniform vec2 uDir;
+void main(){vec3 c=texture2D(t,v).rgb*.227027;
+  c+=(texture2D(t,v+uDir*1.384615).rgb+texture2D(t,v-uDir*1.384615).rgb)*.316216;
+  c+=(texture2D(t,v+uDir*3.230769).rgb+texture2D(t,v-uDir*3.230769).rgb)*.070270;
+  gl_FragColor=vec4(c,1.);}`;
+  const FS_COMP = `precision mediump float;varying vec2 v;uniform sampler2D t,uBloom;uniform float uGlow,uSeed;
+float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233))+uSeed)*43758.5453);}
+void main(){vec3 c=texture2D(t,v).rgb+texture2D(uBloom,v).rgb*uGlow;
+  c=c/(1.+max(c-1.,0.)*.5);
+  gl_FragColor=vec4(c+(h(gl_FragCoord.xy)-.5)/255.,1.);}`;
   /* les étoiles en 3D : des points (et, en vitesse, des traits) */
   const VS_STAR = `attribute vec4 a;attribute float e;uniform mat4 uVP;uniform vec3 uCamP,uStreak;uniform float uPx,uTime,uWarp;varying vec3 vc;varying float va;
 void main(){vec3 p=a.xyz+uStreak*e;vec4 c=uVP*vec4(p,1.);gl_Position=c;
@@ -312,8 +338,9 @@ void main(){float a=va;if(uLine<.5){vec2 q=gl_PointCoord-.5;float d=length(q);a*
     for (let i = 0; i < n; i++) { const info = gl.getActiveUniform(p, i); const name = info.name.replace(/\[0\]$/, ""); u[name] = gl.getUniformLocation(p, info.name); }
     return { p, u };
   }
-  const pBg = prog(VS_QUAD, BG), pBlit = prog(VS_QUAD, FS_BLIT), pStar = prog(VS_STAR, FS_STAR);
-  if (!pBg || !pBlit || !pStar) { cv.remove(); return; }
+  const pBg = prog(VS_QUAD, BG), pStar = prog(VS_STAR, FS_STAR), pBake = prog(VS_QUAD, BAKE);
+  const pDown = prog(VS_QUAD, FS_DOWN), pBlur = prog(VS_QUAD, FS_BLUR), pComp = prog(VS_QUAD, FS_COMP);
+  if (!pBg || !pStar || !pBake || !pDown || !pBlur || !pComp) { cv.remove(); return; }
 
   const quad = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   /* étoiles : réparties le long du voyage (et un amas serré à l'escale des commandes) */
@@ -335,22 +362,52 @@ void main(){float a=va;if(uLine<.5){vec2 q=gl_PointCoord-.5;float d=length(q);a*
   const bPts = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bPts); gl.bufferData(gl.ARRAY_BUFFER, pts, gl.STATIC_DRAW);
   const bLines = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bLines); gl.bufferData(gl.ARRAY_BUFFER, lines, gl.STATIC_DRAW);
 
-  /* le fond se dessine dans une texture en basse résolution, puis s'étire sur l'écran */
-  let fbo = null, tex = null, W = 0, H = 0, bw = 0, bh = 0, px = 1;
-  function resize() {
-    px = Math.min(devicePixelRatio || 1, LOW ? 1.25 : 1.75);
-    W = Math.max(2, Math.round(innerWidth * px)); H = Math.max(2, Math.round(Math.max(innerHeight, document.documentElement.clientHeight) * px));
-    cv.width = W; cv.height = H;
-    const sc = HOME ? (LOW ? 0.42 : 0.66) : 0.45;
-    bw = Math.max(2, Math.round(W * sc / px)); bh = Math.max(2, Math.round(H * sc / px));
-    if (tex) gl.deleteTexture(tex); if (fbo) gl.deleteFramebuffer(fbo);
-    tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, bw, bh, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+  /* Rendu en pleine définition : la scène se dessine à la taille réelle de l'écran (FHD, 1440p, 4K jusqu'à 2x), dans une
+   * texture ; RS (de 0,5 à 1) ne baisse que si la carte graphique n'arrive pas à suivre (voir la boucle), et remonte dès qu'elle peut. */
+  let W = 0, H = 0, px = 1, RS = LOW ? 0.75 : 1, sw = 0, sh = 0, qw = 0, qh = 0;
+  const T = {};                                                     // textures et framebuffers : scène, halo (x2)
+  function target(name, w, h) {
+    const o = T[name] || (T[name] = { tex: gl.createTexture(), fb: gl.createFramebuffer() });
+    gl.bindTexture(gl.TEXTURE_2D, o.tex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    fbo = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, o.fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, o.tex, 0);
+    o.w = w; o.h = h;
+  }
+  function targets() {
+    sw = Math.max(2, Math.round(W * RS)); sh = Math.max(2, Math.round(H * RS));
+    qw = Math.max(2, Math.round(sw / 4)); qh = Math.max(2, Math.round(sh / 4));
+    target("scene", sw, sh); target("halo", qw, qh); target("halo2", qw, qh);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
   }
+  function resize() {
+    px = Math.min(devicePixelRatio || 1, LOW ? 1.5 : 2);
+    W = Math.max(2, Math.round(innerWidth * px)); H = Math.max(2, Math.round(Math.max(innerHeight, document.documentElement.clientHeight) * px));
+    cv.width = W; cv.height = H;
+    targets();
+  }
+
+  /* le cubemap du ciel lointain : 6 faces, cuites une seule fois (1024 px par face, 512 sur les petits appareils) */
+  const SKY = gl.createTexture();
+  (function bake() {
+    const n = LOW ? 512 : 1024, fb = gl.createFramebuffer();
+    gl.bindTexture(gl.TEXTURE_CUBE_MAP, SKY);
+    for (let f = 0; f < 6; f++) gl.texImage2D(gl.TEXTURE_CUBE_MAP_POSITIVE_X + f, 0, gl.RGBA, n, n, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.viewport(0, 0, n, n); gl.disable(gl.BLEND);
+    gl.useProgram(pBake.p); gl.uniform1f(pBake.u.uSize, n);
+    const a = gl.getAttribLocation(pBake.p, "p");
+    gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+    for (let f = 0; f < 6; f++) {
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_CUBE_MAP_POSITIVE_X + f, SKY, 0);
+      gl.uniform1f(pBake.u.uFace, f); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.deleteFramebuffer(fb);
+    gl.bindTexture(gl.TEXTURE_CUBE_MAP, SKY);
+    gl.generateMipmap(gl.TEXTURE_CUBE_MAP);
+    gl.texParameteri(gl.TEXTURE_CUBE_MAP, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_CUBE_MAP, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_CUBE_MAP, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_CUBE_MAP, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  })();
 
   /* ---------- le trajet : une escale par section [data-stop] ----------
    * s = 0 : le départ ; s = i : devant l'astre de l'escale i ; s = n + 1 : au bord du trou noir (le support, la FAQ).
@@ -424,29 +481,24 @@ void main(){float a=va;if(uLine<.5){vec2 q=gl_PointCoord-.5;float d=length(q);a*
     right = norm(cross(fwd, [0, 1, 0])); const up = cross(right, fwd);
     const warp = REDUCED ? 0 : clamp(Math.abs(E.v) * 0.9 + E.charge * 0.55 + E.boost, 0, 1);
     const tanF = Math.tan(30 * Math.PI / 180) * (1 + warp * 0.35);
-    /* 1. le fond, en basse résolution */
-    gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.viewport(0, 0, bw, bh); gl.disable(gl.BLEND);
+    /* 1. la scène (ciel, astres), à la définition de l'écran */
+    const quadOn = pr => { const a = gl.getAttribLocation(pr.p, "p"); gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0); };
+    gl.bindFramebuffer(gl.FRAMEBUFFER, T.scene.fb); gl.viewport(0, 0, sw, sh); gl.disable(gl.BLEND);
     gl.useProgram(pBg.p); const u = pBg.u;
-    gl.uniform2f(u.uRes, bw, bh); gl.uniform1f(u.uTime, time); gl.uniform1f(u.uWarp, warp); gl.uniform1f(u.uTanF, tanF);
+    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_CUBE_MAP, SKY); gl.uniform1i(u.uSky, 1); gl.activeTexture(gl.TEXTURE0);
+    gl.uniform2f(u.uRes, sw, sh); gl.uniform1f(u.uTime, time); gl.uniform1f(u.uWarp, warp); gl.uniform1f(u.uTanF, tanF);
     const launchK = HOME ? clamp(1 - E.s * 1.6, 0, 1) : 0;              // au départ le texte est centré : on assombrit le centre, ensuite la gauche
     gl.uniform1f(u.uVeil, (HOME ? (innerWidth > 900 ? 1 : 0.7) : 0.35) * (1 - launchK)); gl.uniform1f(u.uVeilC, launchK); gl.uniform1f(u.uVeilW, innerWidth > 900 ? 0.68 : 2.2);
     gl.uniform3fv(u.uCam, cam.p); gl.uniform3fv(u.uRight, right); gl.uniform3fv(u.uUp, up); gl.uniform3fv(u.uFwd, fwd); gl.uniform3fv(u.uSun, SUN);
     fillBodies(time);
     gl.uniform1f(u.uN, bodyList.length);
     if (bodyList.length) { gl.uniform4fv(u.uB, uB); gl.uniform4fv(u.uT, uT); gl.uniform3fv(u.uC1, uC1); gl.uniform3fv(u.uC2, uC2); }
-    const aQ = gl.getAttribLocation(pBg.p, "p");
-    gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.enableVertexAttribArray(aQ); gl.vertexAttribPointer(aQ, 2, gl.FLOAT, false, 0, 0);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
-    /* 2. le fond sur l'écran */
-    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H);
-    gl.useProgram(pBlit.p); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1i(pBlit.u.t, 0); gl.uniform2f(pBlit.u.uTex, bw, bh);
-    const aB = gl.getAttribLocation(pBlit.p, "p"); gl.enableVertexAttribArray(aB); gl.vertexAttribPointer(aB, 2, gl.FLOAT, false, 0, 0);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
-    /* 3. les étoiles en 3D, ajoutées à la lumière du fond */
+    quadOn(pBg); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    /* 2. les étoiles en 3D, ajoutées à la lumière de la scène */
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
     gl.useProgram(pStar.p); const s = pStar.u;
     gl.uniformMatrix4fv(s.uVP, false, viewProj(cam.p, fwd, right, up, tanF, W / H));
-    gl.uniform3fv(s.uCamP, cam.p); gl.uniform1f(s.uPx, px); gl.uniform1f(s.uTime, time); gl.uniform1f(s.uWarp, warp);
+    gl.uniform3fv(s.uCamP, cam.p); gl.uniform1f(s.uPx, px * RS); gl.uniform1f(s.uTime, time); gl.uniform1f(s.uWarp, warp);
     const aA = gl.getAttribLocation(pStar.p, "a"), aE = gl.getAttribLocation(pStar.p, "e");
     gl.bindBuffer(gl.ARRAY_BUFFER, bPts); gl.enableVertexAttribArray(aA); gl.vertexAttribPointer(aA, 4, gl.FLOAT, false, 20, 0);
     gl.enableVertexAttribArray(aE); gl.vertexAttribPointer(aE, 1, gl.FLOAT, false, 20, 16);
@@ -457,7 +509,23 @@ void main(){float a=va;if(uLine<.5){vec2 q=gl_PointCoord-.5;float d=length(q);a*
       gl.uniform3fv(s.uStreak, mul(fwd, -(4 + warp * 70) * Math.sign(E.v || 1))); gl.uniform1f(s.uLine, 1);
       gl.drawArrays(gl.LINES, 0, NSTAR * 2);
     }
-    gl.disableVertexAttribArray(aE);
+    gl.disableVertexAttribArray(aE); gl.disable(gl.BLEND);
+    /* 3. le halo : les lumières au quart de la taille, floutées deux fois dans les deux sens */
+    gl.bindFramebuffer(gl.FRAMEBUFFER, T.halo.fb); gl.viewport(0, 0, qw, qh);
+    gl.useProgram(pDown.p); gl.bindTexture(gl.TEXTURE_2D, T.scene.tex); gl.uniform1i(pDown.u.t, 0); gl.uniform2f(pDown.u.uPx, 1 / sw, 1 / sh);
+    quadOn(pDown); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.useProgram(pBlur.p); gl.uniform1i(pBlur.u.t, 0); quadOn(pBlur);
+    for (let k = 0; k < 2; k++) {
+      gl.bindFramebuffer(gl.FRAMEBUFFER, T.halo2.fb); gl.bindTexture(gl.TEXTURE_2D, T.halo.tex); gl.uniform2f(pBlur.u.uDir, (1 + k) / qw, 0); gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, T.halo.fb); gl.bindTexture(gl.TEXTURE_2D, T.halo2.tex); gl.uniform2f(pBlur.u.uDir, 0, (1 + k) / qh); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
+    /* 4. à l'écran : la scène nette + le halo + un grain invisible (pas de bandes dans les dégradés sombres) */
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H);
+    gl.useProgram(pComp.p);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, T.scene.tex); gl.uniform1i(pComp.u.t, 0);
+    gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, T.halo.tex); gl.uniform1i(pComp.u.uBloom, 2); gl.activeTexture(gl.TEXTURE0);
+    gl.uniform1f(pComp.u.uGlow, 0.5 + warp * 0.5); gl.uniform1f(pComp.u.uSeed, time % 7);
+    quadOn(pComp); gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
 
   cv.addEventListener("webglcontextlost", e => { e.preventDefault(); E.lost = true; });
@@ -478,7 +546,7 @@ void main(){float a=va;if(uLine<.5){vec2 q=gl_PointCoord-.5;float d=length(q);a*
     requestAnimationFrame(frame);
     if (document.hidden || E.paused) { prev = now; return; }
     const dt = Math.min(0.1, (now - prev) / 1000);
-    const minStep = LOW ? 32 : 15;
+    const minStep = LOW ? 30 : 12;
     if (now - E.last < minStep) return;
     prev = now;
     const goal = targetS();
@@ -492,11 +560,24 @@ void main(){float a=va;if(uLine<.5){vec2 q=gl_PointCoord-.5;float d=length(q);a*
     if (!HOME && !busy) return;                                    // pages de lecture : rien ne bouge seul
     if (HOME && REDUCED && !busy) return;
     if (HOME && !busy && now - E.last < (LOW ? 80 : 50)) return;    // au repos : la scène vit doucement (lunes, scintillement), sans user la batterie
+    const gap = now - E.last;
     E.moved = false; E.last = now;
     draw(now);
+    adapt(gap, now);
     onTick.forEach(f => f(E));
   }
   const onTick = [];
+  /* la définition s'adapte : si les images s'espacent (la carte graphique peine), RS baisse un peu ; si tout est fluide, il remonte */
+  const Q = { ema: 16.7, n: 0, since: 0 };
+  function adapt(gap, now) {
+    if (gap > 70) { Q.n = 0; return; }                            // pause ou image isolée : ça ne mesure rien
+    Q.ema += (gap - Q.ema) * 0.08; Q.n++;
+    if (Q.n < 40 || now - Q.since < 1500) return;
+    let next = RS;
+    if (Q.ema > 23 && RS > 0.5) next = Math.max(0.5, RS * 0.85);
+    else if (Q.ema < 17.8 && RS < 1) next = Math.min(1, RS * 1.1);
+    if (next !== RS) { RS = next; targets(); Q.n = 0; Q.since = now; E.moved = true; }
+  }
   requestAnimationFrame(frame);
 
   /* ---------- le son : un bourdonnement d'espace et le souffle de la vitesse (synthétisés, coupés par défaut) ---------- */
@@ -607,15 +688,123 @@ void main(){float a=va;if(uLine<.5){vec2 q=gl_PointCoord-.5;float d=length(q);a*
 
   /* pour filmer ou tester la page (?film) : arrêter la boucle et dessiner une position précise du voyage */
   if (/[?&]film\b/.test(location.search)) window.__espace = { E, draw, measure, targetS, marks: () => ({ arrive, leave, endY }), onTick };
+})();
 
-  /* ---------- le réticule qui suit la souris ---------- */
-  const ret = $("#reticle");
-  if (ret && FINE && !REDUCED) {
-    let x = innerWidth / 2, y = innerHeight / 2, tx = x, ty = y;
-    ret.hidden = false; ret.classList.add("away");
-    let seen = false;
-    addEventListener("pointermove", e => { if (!seen) { seen = true; x = e.clientX; y = e.clientY; ret.classList.remove("away"); } tx = e.clientX; ty = e.clientY; const t = e.target.closest && e.target.closest("a,button,summary,input,[role=button]"); ret.classList.toggle("on", Boolean(t)); }, { passive: true });
-    document.addEventListener("pointerleave", () => ret.classList.add("away")); document.addEventListener("pointerenter", () => ret.classList.remove("away"));
-    (function loop() { x += (tx - x) * 0.22; y += (ty - y) * 0.22; ret.style.transform = `translate(${x}px,${y}px)`; requestAnimationFrame(loop); })();
+/* ---------- Le curseur, sur toutes les pages ----------
+ * Un point de lumière pile sous la souris, un anneau qui le suit avec un peu d'inertie, une traînée de poussière d'étoiles
+ * quand on bouge, une onde et une gerbe d'étincelles au clic. Sur un bouton ou un lien, l'anneau s'agrandit et se laisse
+ * attirer vers son centre. Le vrai curseur revient dans les champs de texte. Seulement avec une souris (pas au doigt),
+ * et rien du tout avec « réduire les animations » : le curseur du système reste alors. */
+(function () {
+  "use strict";
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  const html = document.documentElement;
+  const dot = document.createElement("div"), ring = document.createElement("div"), cv = document.createElement("canvas");
+  dot.className = "curseur-point"; ring.className = "curseur-anneau"; cv.className = "curseur-poussiere";
+  for (const el of [cv, ring, dot]) { el.setAttribute("aria-hidden", "true"); document.body.append(el); }
+  const g = cv.getContext("2d");
+  let W = 0, H = 0, px = 1;
+  const size = () => { px = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * px; cv.height = H * px; };
+  size(); addEventListener("resize", size);
+
+  const P = { x: -100, y: -100 }, R = { x: -100, y: -100, s: 1 }, last = { x: 0, y: 0, t: 0 };
+  let on = false, hover = null, down = false, running = false, carry = 0;
+  const sparks = [], waves = [];
+  const PLASMA = [98, 228, 255], NEBU = [255, 79, 216], SUN = [255, 200, 110];
+  const mix = (a, b, k) => a.map((v, i) => Math.round(v + (b[i] - v) * k));
+  const INTERACTIVE = "a[href],button,summary,label[for],select,[role=button],[role=tab],[data-palette],.game,.subject,.launch-hold";
+  const TEXT = "input:not([type=button]):not([type=submit]):not([type=checkbox]):not([type=radio]):not([type=range]),textarea,[contenteditable=''],[contenteditable=true]";
+
+  function spark(x, y, vx, vy, life, big) {
+    if (sparks.length > 180) sparks.shift();
+    const k = Math.random();
+    sparks.push({ x, y, vx, vy, life, t: 0, r: (big ? 1.6 : 0.8) + Math.random() * (big ? 1.8 : 1.3), c: k > 0.92 ? SUN : mix(PLASMA, NEBU, k) });
+  }
+  function wake() { if (!running) { running = true; requestAnimationFrame(loop); } }
+
+  addEventListener("pointermove", e => {
+    if (e.pointerType && e.pointerType !== "mouse") return;
+    P.x = e.clientX; P.y = e.clientY;
+    if (!on) { on = true; R.x = P.x; R.y = P.y; last.x = P.x; last.y = P.y; html.classList.add("curseur"); }
+    const t = e.target;
+    const field = t.closest && t.closest(TEXT);
+    html.classList.toggle("curseur-texte", Boolean(field));
+    hover = field ? null : (t.closest && t.closest(INTERACTIVE));
+    ring.classList.toggle("vise", Boolean(hover));
+    // la traînée : une étincelle tous les quelques pixels parcourus, qui part un peu à l'opposé du mouvement
+    const dx = P.x - last.x, dy = P.y - last.y, d = Math.hypot(dx, dy);
+    carry += d;
+    let n = 0;
+    while (carry > 7 && n < 4) {
+      carry -= 7; n++;
+      const k = Math.random();
+      spark(last.x + dx * k, last.y + dy * k, -dx * 0.6 + (Math.random() - 0.5) * 40, -dy * 0.6 + (Math.random() - 0.5) * 40 + 12, 0.45 + Math.random() * 0.5, false);
+    }
+    last.x = P.x; last.y = P.y;
+    wake();
+  }, { passive: true });
+  addEventListener("pointerdown", e => {
+    if (!on || (e.pointerType && e.pointerType !== "mouse")) return;
+    down = true; ring.classList.add("presse");
+    waves.push({ x: e.clientX, y: e.clientY, t: 0 });
+    for (let i = 0; i < 16; i++) {
+      const a = (i / 16) * Math.PI * 2 + Math.random() * 0.3, v = 110 + Math.random() * 170;
+      spark(e.clientX, e.clientY, Math.cos(a) * v, Math.sin(a) * v, 0.5 + Math.random() * 0.4, true);
+    }
+    wake();
+  }, { passive: true });
+  addEventListener("pointerup", () => { down = false; ring.classList.remove("presse"); wake(); }, { passive: true });
+  // la souris sort de la fenêtre (ou passe dans une vidéo intégrée) : le curseur s'efface
+  document.addEventListener("mouseout", e => { if (!e.relatedTarget) html.classList.add("curseur-dehors"); });
+  document.addEventListener("mouseover", () => html.classList.remove("curseur-dehors"));
+  addEventListener("blur", () => html.classList.add("curseur-dehors"));
+
+  let prev = performance.now();
+  function loop(now) {
+    const dt = Math.min(0.05, (now - prev) / 1000); prev = now;
+    // l'anneau suit le point ; sur un bouton, il est attiré vers son centre
+    let tx = P.x, ty = P.y;
+    if (hover && hover.isConnected) {
+      const b = hover.getBoundingClientRect();
+      if (b.width < 420 && b.height < 160) { tx += (b.left + b.width / 2 - P.x) * 0.35; ty += (b.top + b.height / 2 - P.y) * 0.35; }
+    }
+    const k = 1 - Math.exp(-dt * 16);
+    R.x += (tx - R.x) * k; R.y += (ty - R.y) * k;
+    const charging = hover && hover.classList && hover.classList.contains("charging");
+    dot.style.transform = `translate3d(${P.x}px,${P.y}px,0)`;
+    ring.style.transform = `translate3d(${R.x}px,${R.y}px,0)`;
+    ring.classList.toggle("charge", Boolean(charging));
+    if (charging && Math.random() < 0.5) {                   // « Maintenir pour décoller » : la poussière est aspirée vers le centre
+      const a = Math.random() * Math.PI * 2, r = 60 + Math.random() * 40;
+      spark(P.x + Math.cos(a) * r, P.y + Math.sin(a) * r, -Math.cos(a) * r * 2.2, -Math.sin(a) * r * 2.2, 0.42, false);
+    }
+    // la poussière d'étoiles et les ondes
+    g.setTransform(px, 0, 0, px, 0, 0);
+    g.clearRect(0, 0, W, H);
+    g.globalCompositeOperation = "lighter";
+    for (let i = sparks.length - 1; i >= 0; i--) {
+      const s = sparks[i];
+      s.t += dt;
+      if (s.t >= s.life) { sparks.splice(i, 1); continue; }
+      s.vx *= 1 - dt * 2.6; s.vy *= 1 - dt * 2.6;
+      s.x += s.vx * dt; s.y += s.vy * dt;
+      const a = 1 - s.t / s.life, r = s.r * (0.5 + a * 0.5);
+      g.fillStyle = `rgba(${s.c[0]},${s.c[1]},${s.c[2]},${(a * 0.18).toFixed(3)})`;
+      g.beginPath(); g.arc(s.x, s.y, r * 3.2, 0, 6.2832); g.fill();
+      g.fillStyle = `rgba(${Math.min(255, s.c[0] + 90)},${Math.min(255, s.c[1] + 90)},${Math.min(255, s.c[2] + 90)},${a.toFixed(3)})`;
+      g.beginPath(); g.arc(s.x, s.y, r, 0, 6.2832); g.fill();
+    }
+    for (let i = waves.length - 1; i >= 0; i--) {
+      const w = waves[i];
+      w.t += dt;
+      if (w.t > 0.6) { waves.splice(i, 1); continue; }
+      const q = w.t / 0.6, e = 1 - Math.pow(1 - q, 3);
+      g.strokeStyle = `rgba(150,235,255,${(0.7 * (1 - q)).toFixed(3)})`; g.lineWidth = 2 * (1 - q) + 0.5;
+      g.beginPath(); g.arc(w.x, w.y, 6 + e * 58, 0, 6.2832); g.stroke();
+    }
+    g.globalCompositeOperation = "source-over";
+    const settled = Math.abs(tx - R.x) < 0.3 && Math.abs(ty - R.y) < 0.3 && !sparks.length && !waves.length && !charging;
+    if (settled) { running = false; return; }
+    requestAnimationFrame(loop);
   }
 })();
