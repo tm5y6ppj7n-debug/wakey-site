@@ -21,6 +21,12 @@ L'accueil est un voyage dans le système Wakey (`espace.js`, du WebGL écrit à 
 - **le trajet** (`#route`) liste les escales et suit le vaisseau ; **le son** (`#sound`) est synthétisé par le navigateur
   (aucun fichier) et coupé par défaut ; **le réticule** suit la souris (le vrai curseur reste affiché).
 
+**Entrée et changement de page** (`WAKEY_WARP` en tête d'`espace.js`, styles `html.arrive`, `html.jump`, `html.leaving`) :
+chaque page arrive en sortant de l'hyperespace (les étoiles freinent, le contenu se pose en sortant du flou). Un lien vers une
+autre page du site lance le saut : le contenu file vers toi, les étoiles s'étirent, un éclair, et la page suivante arrive en
+pleine vitesse (`sessionStorage` « wakey-saut »). La page visée est préchargée au survol du lien. Rien de tout ça avec
+« réduire les animations », ni pour les liens externes, les ancres de la même page et les fichiers.
+
 Sur les autres pages, `espace.js` dessine seulement le ciel (galaxie, nébuleuses, étoiles en 3D), qui glisse avec la lecture et
 ne se redessine que quand on fait défiler. Sans WebGL, le ciel de secours en CSS (`body::before`, `body::after`) reste affiché.
 Avec « réduire les animations » (réglage du système), rien ne bouge tout seul : la caméra suit seulement le défilement, sans

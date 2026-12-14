@@ -1029,3 +1029,22 @@ body:not(.home) .page{position:relative}
 }
 
 .guide-card b{font-family:var(--poster);font-weight:700;letter-spacing:-.015em}
+
+/* ===== Entrée et passage d'une page à l'autre (espace.js : WAKEY_WARP) =====
+ * html.arrive : la page sort de l'hyperespace, le contenu se pose en sortant du flou.
+ * html.jump   : on arrive d'une autre page du site, en pleine vitesse : l'éclair s'éteint, puis le contenu se pose.
+ * html.leaving : un lien vers une autre page : le contenu file vers soi, l'éclair grandit. */
+.warp-flash{position:fixed;inset:0;z-index:500;pointer-events:none;opacity:0;
+  background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.95),rgba(170,225,255,.75) 18%,rgba(139,108,255,.35) 45%,rgba(5,3,20,0) 75%)}
+html.arrive body>:is(.nav,main,.footer,.page,.ticker){animation:warp-arrive 1.05s cubic-bezier(.16,.84,.28,1) .12s backwards}
+html.arrive.jump body>:is(.nav,main,.footer,.page,.ticker){animation-duration:1.35s;animation-delay:.42s}
+html.arrive body>.nav{animation-name:warp-arrive-nav}
+html.jump .warp-flash{animation:warp-flash-in 1s ease-out both}
+html.leaving body>:is(.nav,main,.footer,.page,.ticker,.route,.sound){animation:warp-leave .7s cubic-bezier(.55,0,.75,.2) forwards;pointer-events:none}
+html.leaving .warp-flash{animation:warp-flash-out .72s ease-in forwards}
+@keyframes warp-arrive{from{opacity:0;transform:scale(.9);filter:blur(10px)}60%{opacity:1}}
+@keyframes warp-arrive-nav{from{opacity:0;transform:translateY(-14px)}}
+@keyframes warp-leave{to{opacity:0;transform:scale(1.18);filter:blur(16px)}}
+@keyframes warp-flash-in{from{opacity:1}to{opacity:0}}
+@keyframes warp-flash-out{0%,45%{opacity:0;transform:scale(.4)}100%{opacity:1;transform:scale(1.6)}}
+@media(prefers-reduced-motion:reduce){.warp-flash{display:none}html.arrive body>*,html.leaving body>*{animation:none!important}}

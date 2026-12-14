@@ -6,6 +6,55 @@
  * Rendu : le fond (galaxie, nébuleuses, astres, trou noir) en demi-résolution dans une texture, puis les étoiles en vraie 3D
  * par-dessus, à pleine résolution. Sans WebGL, le ciel de secours en CSS reste affiché. « Réduire les animations » : rien ne
  * bouge tout seul, la caméra suit seulement le défilement, sans warp. Le son est synthétisé (aucun fichier) et coupé par défaut. */
+/* ---------- Entrée et passage d'une page à l'autre ----------
+ * Chaque page arrive en sortant de l'hyperespace : les étoiles freinent, le contenu se pose (CSS : html.arrive).
+ * Un lien vers une autre page du site : le contenu file vers toi, les étoiles s'étirent, un éclair, et la page suivante
+ * arrive à son tour en pleine vitesse (html.arrive.jump). Rien de tout ça avec « réduire les animations ». */
+window.WAKEY_WARP = (function () {
+  "use strict";
+  const html = document.documentElement;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const api = { boost: null, out: false, jump: false };
+  let jumped = false;
+  try { jumped = sessionStorage.getItem("wakey-saut") === "1"; sessionStorage.removeItem("wakey-saut"); } catch (e) { /* stockage indisponible */ }
+  api.jump = jumped;
+  if (reduced) return api;
+  const flash = document.createElement("div");
+  flash.className = "warp-flash"; flash.setAttribute("aria-hidden", "true");
+  document.body.append(flash);
+  html.classList.add("arrive"); if (jumped) html.classList.add("jump");
+  setTimeout(() => html.classList.remove("arrive", "jump"), jumped ? 2200 : 1700);
+  const FILE = /\.(exe|apk|ipa|jar|mcpack|zip|pdf|png|jpe?g|webp|svg|txt|json|xml|mp4|woff2?)$/i;
+  function internal(a, e) {
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return null;
+    if ((a.target && a.target !== "_self") || a.hasAttribute("download") || a.hasAttribute("data-invite")) return null;
+    let u; try { u = new URL(a.href, location.href); } catch (err) { return null; }
+    if (u.origin !== location.origin || !/^https?:$/.test(u.protocol) || FILE.test(u.pathname)) return null;
+    if (u.pathname === location.pathname && u.search === location.search) return null;   // une ancre de la même page
+    return u;
+  }
+  document.addEventListener("click", e => {
+    const a = e.target.closest && e.target.closest("a[href]");
+    const u = internal(a, e); if (!u || api.out) return;
+    e.preventDefault();
+    api.out = true; html.classList.remove("arrive", "jump"); html.classList.add("leaving");
+    if (api.boost) api.boost(true);
+    try { sessionStorage.setItem("wakey-saut", "1"); } catch (err) { /* tant pis : arrivée normale */ }
+    setTimeout(() => { location.href = u.href; }, 720);
+  });
+  // la page suivante se charge pendant qu'on survole le lien
+  const seen = new Set();
+  document.addEventListener("pointerover", e => {
+    const a = e.target.closest && e.target.closest("a[href]"); if (!a) return;
+    const u = internal(a, { button: 0 }); if (!u) return;
+    const k = u.origin + u.pathname; if (seen.has(k) || seen.size > 20) return; seen.add(k);
+    const l = document.createElement("link"); l.rel = "prefetch"; l.href = k; document.head.append(l);
+  }, { passive: true });
+  // retour arrière depuis le cache : la page doit réapparaître telle quelle
+  addEventListener("pageshow", e => { if (e.persisted) { api.out = false; html.classList.remove("leaving"); if (api.boost) api.boost(false); } });
+  return api;
+})();
+
 (function () {
   "use strict";
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -13,6 +62,7 @@
   const FINE = matchMedia("(hover: hover) and (pointer: fine)").matches;
   const HOME = document.body.classList.contains("home");
   const LOW = innerWidth < 760 || (navigator.hardwareConcurrency || 8) <= 4;
+  const WARP = window.WAKEY_WARP || { jump: false };
   const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* stockage indisponible */ } } };
 
   /* ---------- petits calculs 3D ---------- */
@@ -417,6 +467,8 @@ void main(){float a=va;if(uLine<.5){vec2 q=gl_PointCoord-.5;float d=length(q);a*
   addEventListener("scroll", () => { E.moved = true; }, { passive: true });
   if (FINE && !REDUCED) addEventListener("pointermove", e => { E.mx = e.clientX / innerWidth * 2 - 1; E.my = e.clientY / innerHeight * 2 - 1; E.moved = true; }, { passive: true });
   resize(); measure(); E.s = targetS();
+  if (!REDUCED) E.boost = WARP.jump ? 1.15 : 0.7;
+  WARP.boost = out => { E.warpOut = out; E.moved = true; };
   draw(performance.now());
   document.documentElement.classList.add("has-sky");
 
@@ -434,7 +486,7 @@ void main(){float a=va;if(uLine<.5){vec2 q=gl_PointCoord-.5;float d=length(q);a*
     E.s = REDUCED ? goal : E.s + (goal - E.s) * (1 - Math.exp(-dt * 3.2));
     E.v = REDUCED ? 0 : E.v + ((E.s - before) / Math.max(dt, 1e-3) - E.v) * 0.25;
     if (E.holding) E.charge = Math.min(1, E.charge + dt / 1.25); else E.charge = Math.max(0, E.charge - dt * 2.5);
-    E.boost = Math.max(0, E.boost - dt * 0.55);
+    E.boost = E.warpOut ? Math.min(1.2, E.boost + dt * 2.4) : Math.max(0, E.boost - dt * (WARP.jump ? 0.5 : 0.8));
     wobble[0] += ((E.mx || 0) - wobble[0]) * 0.05; wobble[1] += ((E.my || 0) - wobble[1]) * 0.05;
     const busy = Math.abs(goal - E.s) > 1e-4 || Math.abs(E.v) > 1e-3 || E.charge > 0 || E.boost > 0 || E.moved;
     if (!HOME && !busy) return;                                    // pages de lecture : rien ne bouge seul

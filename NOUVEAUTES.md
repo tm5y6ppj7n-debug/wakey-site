@@ -1,3 +1,2 @@
-- Cours d'espagnol et d'allemand au lycée (LV2 / LVB, de la Seconde à la Terminale) : temps du passé, subjonctif, hypothèse, subordonnées, Konjunktiv II, thèmes du programme, civilisation, méthodes
-- Cours d'espagnol et d'allemand au collège (de la 5e à la 3e) : se présenter, le présent, ser et estar, les genres, la place du verbe, les modaux, le passé
-- Guides revérifiés le 13 décembre : Fête hivernale de Fortnite confirmée pour le 17 décembre, Saison 2 de Modern Warfare 4 attendue en janvier, correctif Minecraft 26.4.1 en test, FICSMAS 2026 dans Satisfactory
+- Site : chaque page arrive en sortant de l'hyperespace, et passer d'une page à l'autre lance un saut en pleine vitesse (contenu qui file, étoiles étirées, éclair)
+- Les pages s'ouvrent plus vite : celle d'un lien est préchargée quand on le survole
