@@ -1,2 +1,3 @@
-- Site en pleine définition : l'espace se dessine à la taille réelle de l'écran (FHD, 1440p, 4K), avec un halo autour des lumières et des planètes aux bords nets ; la définition s'adapte si l'ordinateur peine
-- Nouveau curseur sur tout le site : un point de lumière, un anneau qui s'accroche aux boutons, une traînée de poussière d'étoiles et une onde au clic
+- Politique : l'actualité au 17 décembre (budgets 2027 adoptés en nouvelle lecture après huit motions de censure rejetées, Écologistes ralliés à Jean-Luc Mélenchon, pourvoi de Marine Le Pen examiné le 4 mars 2027, consultation sur les dates de la présidentielle, dernier sondage Ifop)
+- Guides revérifiés le 17 décembre : Fête hivernale de Fortnite (jusqu'au 8 janvier) et mise à jour 44.10, correctif de MW4 du 14 décembre, Noël dans Once Human, saison 8 de The Outlast Trials, correctif Minecraft 26.4.1 en test, packs offerts des Sims 4
+- Cours : Parcoursup 2027, la carte des formations ouvre le 17 décembre ; EMC : la vie politique mise à jour
