@@ -1,3 +1,5 @@
-- Politique : l'actualité au 17 décembre (budgets 2027 adoptés en nouvelle lecture après huit motions de censure rejetées, Écologistes ralliés à Jean-Luc Mélenchon, pourvoi de Marine Le Pen examiné le 4 mars 2027, consultation sur les dates de la présidentielle, dernier sondage Ifop)
-- Guides revérifiés le 17 décembre : Fête hivernale de Fortnite (jusqu'au 8 janvier) et mise à jour 44.10, correctif de MW4 du 14 décembre, Noël dans Once Human, saison 8 de The Outlast Trials, correctif Minecraft 26.4.1 en test, packs offerts des Sims 4
-- Cours : Parcoursup 2027, la carte des formations ouvre le 17 décembre ; EMC : la vie politique mise à jour
+- 🐧 Nouvelle appli Wakey pour Linux : paquet .deb (Debian, Ubuntu, Mint…) et archive .tar.gz pour toutes les distributions, PC amd64 et arm64, sous X11 ou Wayland, avec les mises à jour depuis l'appli
+- 🎄 Fortnite : la Fête hivernale et la mise à jour 44.10 (14 cadeaux, boss Post Malone, quatre nouveaux Sprites), double XP le 19 décembre
+- ��️ Minecraft : le correctif Java 26.4.1 est sorti le 17 décembre
+- 🗳️ Politique : les quatre dernières motions de censure sur les budgets 2027, ce 18 décembre
+- 🎓 Parcoursup : la carte des formations est ouverte depuis le 17 décembre

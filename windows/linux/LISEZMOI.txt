@@ -1,0 +1,34 @@
+Wakey pour Linux
+================
+
+Les cours (du collège au supérieur), les guides de jeux, les QCM et la politique en France de
+https://wakey-bot.fr, dans une vraie appli : lisible sans connexion, mise à jour toute seule.
+
+LANCER
+  Double-clic sur « wakey » (ou ./wakey dans un terminal).
+  Au premier lancement, Wakey s'ajoute au menu des applications : cherche « Wakey ».
+
+ÇA MARCHE OÙ ?
+  PC 64 bits Intel ou AMD (fichiers « amd64 ») ou ARM 64 bits (fichiers « arm64 »).
+  Bureaux X11 et Wayland (grâce à XWayland, présent par défaut) : KDE Plasma, GNOME, Xfce,
+  Cinnamon, MATE… Rien à installer : le programme contient tout (polices, logo, contenu).
+
+MISES À JOUR
+  Quand une nouvelle version sort, un bouton « Mettre à jour » apparaît dans l'appli : elle
+  télécharge la nouvelle version sur GitHub, vérifie son empreinte SHA-256, la met à la place
+  de ce fichier et se relance.
+
+LE PAQUET .deb (Debian, Ubuntu, Linux Mint, Pop!_OS…)
+  Plus simple : double-clic sur Wakey-linux-amd64.deb, ou dans un terminal :
+    sudo apt install ./Wakey-linux-amd64.deb
+  Wakey est alors installé pour tous les utilisateurs (/usr/bin/wakey). Pour les mises à jour,
+  l'appli demande ton mot de passe (pkexec), comme le centre de logiciels.
+  Désinstaller : sudo apt remove wakey
+
+CE QUE L'APPLI GARDE SUR TON PC (dans ~/.config/Wakey, rien n'est envoyé)
+  le contenu du site (pour le lire hors ligne), tes favoris, tes fiches récentes, tes records
+  de QCM et la taille de la fenêtre.
+  Ce qu'elle demande à Internet, sans compte ni identifiant : le contenu de wakey-bot.fr, les
+  actualités de Wakey et la dernière version de l'appli sur GitHub.
+
+Licences : voir LICENCES.txt (polices Fira Sans, Wakey Orbite, DejaVu, Noto Emoji ; bibliothèques Go).

@@ -1,5 +1,6 @@
-# À chaque mise à jour (fichier VERSION modifié) : GitHub construit l'appli Windows (Wakey.exe), l'APK Android et l'IPA
-# iPhone/iPad (non signée, à installer avec Sideloadly ou AltStore) depuis ce code, puis publie une release avec les
+# À chaque mise à jour (fichier VERSION modifié) : GitHub construit l'appli Windows (Wakey.exe), l'appli Linux (.deb et
+# .tar.gz, PC amd64 et arm64), l'APK Android et l'IPA iPhone/iPad (non signée, à installer avec Sideloadly ou AltStore)
+# depuis ce code, puis publie une release avec les
 # fichiers et leurs empreintes SHA-256. Si l'IPA échoue (Mac de GitHub indisponible), la release part quand même sans elle :
 # « Re-run failed jobs » dans l'onglet Actions la complète ensuite.
 # Signature de l'APK (facultative) : secrets ANDROID_KEYSTORE_B64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS,
@@ -69,6 +70,9 @@ jobs:
           cache: false
       - name: Appli Windows
         run: VERSION="$(cat VERSION)" bash windows/build.sh
+      - name: Appli Linux (.deb et .tar.gz, amd64 et arm64)
+        continue-on-error: true
+        run: VERSION="$(cat VERSION)" bash windows/build-linux.sh
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -112,6 +116,7 @@ jobs:
         run: |
           v=$(cat VERSION); mkdir out
           cp windows/dist/Wakey.exe out/Wakey.exe
+          lx=""; if ls windows/dist/Wakey-linux-* >/dev/null 2>&1; then cp windows/dist/Wakey-linux-* out/; lx=$'\n- **Linux** : `Wakey-linux-amd64.deb` pour Debian, Ubuntu, Linux Mint… (double-clic, ou `sudo apt install ./Wakey-linux-amd64.deb`), ou `Wakey-linux-amd64.tar.gz` pour toutes les distributions (décompresse, puis double-clic sur `wakey`). Fichiers `arm64` pour les PC ARM. X11 ou Wayland, rien d\'autre à installer.'; else echo "::warning::appli Linux non construite"; fi
           if ls android/app/build/outputs/apk/release/*.apk >/dev/null 2>&1; then cp android/app/build/outputs/apk/release/*.apk out/Wakey-android.apk; kind="signée"
           elif ls android/app/build/outputs/apk/debug/*.apk >/dev/null 2>&1; then cp android/app/build/outputs/apk/debug/*.apk out/Wakey-android-test.apk; kind="de test (signature de débogage : désinstalle la version du Play Store avant)"
           else kind="absente de cette version (la construction a échoué : voir l'onglet Actions)"; echo "::warning::APK non construite"; fi
@@ -120,7 +125,7 @@ jobs:
           (cd out && sha256sum * > SHA256SUMS.txt)
           sums=$(sed 's/^/    /' out/SHA256SUMS.txt)
           news=""; if [ -s NOUVEAUTES.md ]; then news=$(printf '## Ce qui change\n\n%s\n\n## Les fichiers\n\n' "$(head -c 4000 NOUVEAUTES.md)"); fi
-          notes=$(printf '%s\n\nConstruit par GitHub depuis ce code (commit %s).\n\n- **Wakey.exe** : appli Windows 10/11 (cours, guides de jeux, QCM, hors ligne compris), rien à installer.\n- **APK Android** : appli %s.%s\n\nEmpreintes SHA-256 :\n\n%s\n\nVérifier sur Windows : `certutil -hashfile Wakey.exe SHA256`' "$news" "${GITHUB_SHA::7}" "$kind" "$ipa$mc" "$sums")
+          notes=$(printf '%s\n\nConstruit par GitHub depuis ce code (commit %s).\n\n- **Wakey.exe** : appli Windows 10/11 (cours, guides de jeux, QCM, hors ligne compris), rien à installer.%s\n- **APK Android** : appli %s.%s\n\nEmpreintes SHA-256 :\n\n%s\n\nVérifier sur Windows : `certutil -hashfile Wakey.exe SHA256` ; sur Linux : `sha256sum -c SHA256SUMS.txt --ignore-missing`' "$news" "${GITHUB_SHA::7}" "$lx" "$kind" "$ipa$mc" "$sums")
           if gh release view "v$v" >/dev/null 2>&1; then
             # relance (par exemple après un IPA manquant) : on complète la release existante au lieu d'échouer
             gh release upload "v$v" out/* --clobber && gh release edit "v$v" --notes "$notes" --latest

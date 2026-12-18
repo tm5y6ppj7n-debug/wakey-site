@@ -1,9 +1,9 @@
-# Wakey : le site et les applis Android, Windows et iPhone
+# Wakey : le site et les applis Android, Windows, Linux et iPhone
 
 <p align="center">
   <a href="https://discord.gg/xCFaXAQp8H"><img alt="Rejoindre le serveur Discord" src="https://img.shields.io/badge/Discord-Rejoindre%20le%20serveur-5865F2?style=for-the-badge&logo=discord&logoColor=white"></a>
   <a href="https://wakey-bot.fr"><img alt="Le site : wakey-bot.fr" src="https://img.shields.io/badge/Site-wakey--bot.fr-8B6CFF?style=for-the-badge&logo=googlechrome&logoColor=white"></a>
-  <a href="../../releases/latest"><img alt="Télécharger la dernière version" src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger-Windows%2C%20Android%20et%20iPhone-FF4FD8?style=for-the-badge&logo=github&logoColor=white"></a>
+  <a href="../../releases/latest"><img alt="Télécharger la dernière version" src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger-Windows%2C%20Linux%2C%20Android%20et%20iPhone-FF4FD8?style=for-the-badge&logo=github&logoColor=white"></a>
 </p>
 
 Code public de **[wakey-bot.fr](https://wakey-bot.fr)** (guides de jeux, cours, outils) et des applis qui l'affichent.
@@ -15,15 +15,16 @@ Il est publié pour que chacun puisse vérifier ce qu'il contient : rien de cach
 | `android/` | L'appli Android : elle affiche le contenu du site (`site/app` : cours, guides, QCM, politique), hors ligne compris. |
 | `minecraft/` | Le plugin du chat de proximité Minecraft (Java : Paper, Spigot, Purpur, Geyser) et l'add-on Bedrock. Mode d'emploi : [wakey-bot.fr/minecraft](https://wakey-bot.fr/minecraft/). |
 | `ios/` | L'appli iPhone / iPad : le site wakey-bot.fr dans une appli (les liens externes s'ouvrent dans Safari). |
-| `windows/` | L'appli Windows (`Wakey.exe`) : une appli native (Go, fenêtre Win32 dessinée avec GDI+, aucune dépendance) qui affiche les cours, les guides de jeux, les QCM et la politique du site, hors ligne compris. |
+| `windows/` | Les applis Windows (`Wakey.exe`) et Linux (`wakey`) : une appli native en Go qui affiche les cours, les guides de jeux, les QCM et la politique du site, hors ligne compris. Sous Windows, une fenêtre Win32 dessinée avec GDI+, sans dépendance ; sous Linux, une fenêtre X11 que l'appli dessine elle-même, programme statique (les bibliothèques Go utilisées, xgb et x/image, sont dans `windows/vendor/`). |
 
 ## Télécharger
 
-Chaque version est dans les **[Releases](../../releases)** : `Wakey.exe` (Windows), l'APK Android et l'IPA iPhone (non signée : à installer avec Sideloadly ou AltStore), avec leurs
+Chaque version est dans les **[Releases](../../releases)** : `Wakey.exe` (Windows), l'appli Linux (paquet `.deb` et archive `.tar.gz`, PC 64 bits
+Intel/AMD ou ARM), l'APK Android et l'IPA iPhone (non signée : à installer avec Sideloadly ou AltStore), avec leurs
 empreintes SHA-256. Ils sont **construits par GitHub depuis ce code** (Actions → « Version ») : tu peux lire
 exactement ce qu'ils font. L'appli Android se met à jour par le Play Store ou par une nouvelle release.
 
-Sommaire : [Android](#installer-sur-android) · [iPhone / iPad](#installer-sur-iphone--ipad) · [Windows](#installer-sur-windows) · [Plugin Minecraft](#plugin-minecraft--le-chat-de-proximité)
+Sommaire : [Android](#installer-sur-android) · [iPhone / iPad](#installer-sur-iphone--ipad) · [Windows](#installer-sur-windows) · [Linux](#installer-sur-linux) · [Plugin Minecraft](#plugin-minecraft--le-chat-de-proximité)
 
 ## Installer sur Android
 
@@ -100,8 +101,9 @@ L'appli Windows n'a rien à installer : lance `Wakey.exe`. Range-le d'abord où 
 `Documents\Wakey`) : au premier lancement, Wakey se met dans le **menu Démarrer**, et tu le retrouves ensuite en
 tapant « Wakey » dans la **recherche Windows** (tu peux aussi l'épingler à la barre des tâches avec un clic droit). Si tu
 déplaces `Wakey.exe`, relance-le une fois depuis son nouvel endroit : le raccourci suit. Elle garde le contenu sur le PC (`%APPDATA%\Wakey`) avec tes
-favoris et tes records de QCM, et ne lit que deux adresses publiques : `wakey-bot.fr/app/version.json` (le contenu
-a-t-il changé ?) et la dernière release de ce dépôt (une nouvelle version ?). Elle propose alors de se mettre à jour :
+favoris et tes records de QCM, et ne lit que trois adresses publiques : `wakey-bot.fr/app/version.json` (le contenu
+a-t-il changé ?), `wakey-bot.fr/api/actualites` (les nouveautés de Wakey) et la dernière release de ce dépôt (une
+nouvelle version ?). Elle propose alors de se mettre à jour :
 le nouveau `Wakey.exe` n'est installé que si son empreinte SHA-256 correspond à celle de la release. Aucun compte,
 aucune statistique, rien n'est envoyé.
 
@@ -109,6 +111,38 @@ Vérifier un fichier sur Windows :
 
 ```
 certutil -hashfile Wakey.exe SHA256
+```
+
+## Installer sur Linux
+
+La même appli que sous Windows : les cours, les guides de jeux, les QCM et la politique, lisibles hors ligne. Elle
+marche sur les bureaux **X11 et Wayland** (grâce à XWayland, présent par défaut : KDE Plasma, GNOME, Xfce, Cinnamon,
+MATE…), et il n'y a **rien d'autre à installer** : le programme contient tout (polices, logo, contenu). Prends les
+fichiers `amd64` pour un PC Intel ou AMD, `arm64` pour un PC ARM.
+
+**Debian, Ubuntu, Linux Mint, Pop!_OS…** : télécharge `Wakey-linux-amd64.deb` et ouvre-le (double-clic), ou dans un
+terminal :
+
+```
+sudo apt install ./Wakey-linux-amd64.deb
+```
+
+Wakey est alors dans le **menu des applications**. Quand une nouvelle version sort, l'appli propose de se mettre à jour
+et demande ton mot de passe (pkexec) pour installer le nouveau paquet. Désinstaller : `sudo apt remove wakey`.
+
+**Toutes les distributions** : télécharge `Wakey-linux-amd64.tar.gz`, décompresse-la là où tu veux garder l'appli
+(par exemple `~/Applications`), puis lance `wakey` (double-clic, ou `./wakey` dans un terminal). Au premier lancement,
+Wakey s'ajoute au **menu des applications** (`~/.local/share/applications/wakey.desktop`) ; si tu déplaces le dossier,
+relance-la une fois depuis son nouvel endroit. Les mises à jour remplacent le fichier `wakey` sur place.
+
+Comme sous Windows, elle garde le contenu, tes favoris et tes records de QCM sur le PC (`~/.config/Wakey`), ne lit que
+les trois mêmes adresses publiques, et une nouvelle version n'est installée que si son empreinte SHA-256 correspond à
+celle de la release.
+
+Vérifier les fichiers sur Linux (dans le dossier des téléchargements, avec `SHA256SUMS.txt`) :
+
+```
+sha256sum -c SHA256SUMS.txt --ignore-missing
 ```
 
 
@@ -147,8 +181,8 @@ publique, candidat, programme, agenda), les programmes pour 2027 comparés thèm
 amendements par groupe, le dernier grand sondage et le calendrier jusqu'au second tour. Même grille pour tous, ordre
 objectif (nombre d'élus ou ordre alphabétique), et chaque chiffre renvoie à sa source. Chaque parti a aussi sa propre page
 (`wakey-bot.fr/politique/rn/`, `…/lfi/`, `…/lr/`…) : histoire, résultats électoraux, programme, votes et amendements de
-son groupe, agenda. Page sans publicité, accessible depuis le menu du site (« Politique »). Les applis Windows et
-Android ont aussi leur rubrique Politique (qui gouverne, actualité, calendrier, fiche et programme de chaque parti,
+son groupe, agenda. Page sans publicité, accessible depuis le menu du site (« Politique »). Les applis Windows,
+Linux et Android ont aussi leur rubrique Politique (qui gouverne, actualité, calendrier, fiche et programme de chaque parti,
 sondage, Assemblée), lisible hors ligne, et le cours d'EMC « La vie politique en France avant 2027 » en reprend
 l'essentiel.
 
@@ -160,7 +194,9 @@ défilement : chaque partie du site est une escale (planète gazeuse, planète �
 amas d'étoiles, lune de glace, trou noir). Le bouton « Maintenir pour décoller » lance le saut en hyperespace. Les autres
 pages sont sous le même ciel étoilé, chaque rubrique avec sa lumière. Les polices (Wakey Orbite, dérivée de TeX Gyre
 Adventor sous licence GUST, et Fira Sans sous licence SIL Open Font License) sont **hébergées avec le site et les applis**
-(`site/fonts/`, `windows/fonts/`, `android/…/res/font/`) : aucune requête vers Google Fonts. Le son d'ambiance est
+(`site/fonts/`, `windows/fonts/`, `android/…/res/font/`) : aucune requête vers Google Fonts. L'appli Linux embarque
+aussi trois polices de secours renommées (`windows/fonts/extra/` : symboles et lettres grecques de DejaVu, chiffres
+alignés de DejaVu Mono, emojis de Noto Emoji), avec leurs licences. Le son d'ambiance est
 synthétisé par le navigateur : aucun fichier audio, rien n'est envoyé.
 
 ## Ce qui n'est pas ici

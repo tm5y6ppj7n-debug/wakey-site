@@ -1,8 +1,9 @@
-// Ce que l'appli garde sur le PC (%APPDATA%\Wakey) et ce qu'elle demande à Internet :
-//   - content.json : la dernière version du contenu (wakey-bot.fr/app/content.json), sinon celle livrée dans le .exe ;
+// Ce que l'appli garde sur le PC (%APPDATA%\Wakey sous Windows, ~/.config/Wakey sous Linux) et ce qu'elle demande à Internet :
+//   - content.json : la dernière version du contenu (wakey-bot.fr/app/content.json), sinon celle livrée dans l'appli ;
 //   - prefs.json : favoris, fiches récentes, records des QCM, position de la fenêtre (rien d'autre, rien n'est envoyé) ;
 //   - news.json : les dernières actualités de Wakey, pour les afficher hors ligne ;
-//   - raccourci.txt : où était Wakey.exe quand le raccourci du menu Démarrer a été fait (shortcut_windows.go) ;
+//   - raccourci.txt : où était Wakey.exe quand le raccourci du menu Démarrer a été fait (shortcut_windows.go) ; sous Linux,
+//     l'entrée du menu des applications (~/.local/share/applications/wakey.desktop, desktop_linux.go) ;
 //   - trois lectures publiques, sans compte ni identifiant : wakey-bot.fr/app/version.json (le contenu a-t-il changé ?),
 //     wakey-bot.fr/api/actualites (nouveautés, serveur Discord, chiffres) et la dernière release GitHub du dépôt public
 //     (une nouvelle version de l'appli ?).
@@ -19,6 +20,7 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strconv"
 	"strings"
 	"sync"
@@ -197,7 +199,7 @@ func fetch(url string, limit int64) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-	req.Header.Set("User-Agent", "WakeyWindows/"+version)
+	req.Header.Set("User-Agent", "Wakey"+platformName()+"/"+version)
 	if strings.Contains(url, "api.github.com") {
 		req.Header.Set("Accept", "application/vnd.github+json")
 	}
@@ -252,6 +254,7 @@ type release struct {
 	Page    string
 	Exe     string
 	Sums    string
+	Files   map[string]string // tous les fichiers de la release (nom → lien)
 }
 
 func latestRelease() (*release, error) {
@@ -270,8 +273,9 @@ func latestRelease() (*release, error) {
 	if err := json.Unmarshal(b, &r); err != nil {
 		return nil, err
 	}
-	rel := &release{Version: strings.TrimPrefix(r.Tag, "v"), Page: r.URL}
+	rel := &release{Version: strings.TrimPrefix(r.Tag, "v"), Page: r.URL, Files: map[string]string{}}
 	for _, as := range r.Assets {
+		rel.Files[as.Name] = as.URL
 		switch as.Name {
 		case "Wakey.exe":
 			rel.Exe = as.URL
@@ -287,6 +291,17 @@ func newer(rel, cur string) bool {
 	a, err1 := strconv.ParseInt(rel, 10, 64)
 	b, err2 := strconv.ParseInt(cur, 10, 64)
 	return err1 == nil && err2 == nil && a > b
+}
+
+// platformName : Windows ou Linux (l'en-tête User-Agent des requêtes de l'appli)
+func platformName() string {
+	switch runtime.GOOS {
+	case "windows":
+		return "Windows"
+	case "linux":
+		return "Linux"
+	}
+	return runtime.GOOS
 }
 
 func versionDate(v string) string {

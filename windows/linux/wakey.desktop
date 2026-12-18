@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Wakey
+GenericName=Cours, guides et QCM
+Comment=Les cours, les guides de jeux, les QCM et la politique de wakey-bot.fr, lisibles hors ligne
+Exec=/usr/bin/wakey
+Icon=wakey
+Terminal=false
+Categories=Education;Game;
+Keywords=cours;guides;qcm;jeux;politique;wakey;
+StartupWMClass=Wakey

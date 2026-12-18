@@ -1,0 +1,24 @@
+# github.com/jezek/xgb v1.3.1
+## explicit; go 1.11
+github.com/jezek/xgb
+github.com/jezek/xgb/render
+github.com/jezek/xgb/shm
+github.com/jezek/xgb/xproto
+# golang.org/x/image v0.19.0 => github.com/golang/image v0.19.0
+## explicit; go 1.18
+golang.org/x/image/draw
+golang.org/x/image/font
+golang.org/x/image/font/opentype
+golang.org/x/image/font/sfnt
+golang.org/x/image/math/f64
+golang.org/x/image/math/fixed
+golang.org/x/image/vector
+# golang.org/x/text v0.17.0 => github.com/golang/text v0.17.0
+## explicit; go 1.18
+golang.org/x/text/encoding
+golang.org/x/text/encoding/charmap
+golang.org/x/text/encoding/internal
+golang.org/x/text/encoding/internal/identifier
+golang.org/x/text/transform
+# golang.org/x/image => github.com/golang/image v0.19.0
+# golang.org/x/text => github.com/golang/text v0.17.0
