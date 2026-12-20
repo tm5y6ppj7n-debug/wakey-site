@@ -1,5 +1,5 @@
-- 🐧 Nouvelle appli Wakey pour Linux : paquet .deb (Debian, Ubuntu, Mint…) et archive .tar.gz pour toutes les distributions, PC amd64 et arm64, sous X11 ou Wayland, avec les mises à jour depuis l'appli
-- 🎄 Fortnite : la Fête hivernale et la mise à jour 44.10 (14 cadeaux, boss Post Malone, quatre nouveaux Sprites), double XP le 19 décembre
-- ��️ Minecraft : le correctif Java 26.4.1 est sorti le 17 décembre
-- 🗳️ Politique : les quatre dernières motions de censure sur les budgets 2027, ce 18 décembre
-- 🎓 Parcoursup : la carte des formations est ouverte depuis le 17 décembre
+- Site : le voyage dans l'espace reste complet même quand l'appareil demande de réduire les animations (bouton ✨ Effets en bas à gauche pour le rallumer)
+- Site : plus de publicité automatique sur l'accueil, qui cassait le trajet dans l'espace
+- Politique au 21 décembre : budgets 2027 définitivement adoptés le 18 décembre, décision attendue sur les dates de la présidentielle, Gabriel Attal renonce à la primaire
+- Guides : Fortnite (Sprite gelé le 24 décembre, mise à jour 44.20 le 8 janvier) et Modern Warfare 4 (Saison 2 attendue début janvier)
+- Cours d'EMC : la fin du parcours des budgets 2027 et le rôle du Conseil constitutionnel

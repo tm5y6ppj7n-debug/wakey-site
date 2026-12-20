@@ -10,10 +10,20 @@
  * Chaque page arrive en sortant de l'hyperespace : les étoiles freinent, le contenu se pose (CSS : html.arrive).
  * Un lien vers une autre page du site : le contenu file vers toi, les étoiles s'étirent, un éclair, et la page suivante
  * arrive à son tour en pleine vitesse (html.arrive.jump). Rien de tout ça avec « réduire les animations ». */
+/* « Réduire les animations » de l'appareil (Windows : effets d'animation coupés, iPhone : réduire les animations) : le voyage
+ * devient sobre. Le bouton « ✨ Effets » (en bas à gauche, montré seulement dans ce cas) remet le voyage complet sur ce
+ * navigateur (localStorage wakey-effets) ; il se recoupe d'un clic. */
+window.WAKEY_CALME = (function () {
+  let force = false; try { force = localStorage.getItem("wakey-effets") === "1"; } catch (e) { /* stockage indisponible */ }
+  const sys = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduced = sys && !force;
+  document.documentElement.classList.add(reduced ? "calme" : "mouvement");
+  return { sys, force, reduced };
+})();
 window.WAKEY_WARP = (function () {
   "use strict";
   const html = document.documentElement;
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduced = window.WAKEY_CALME.reduced;
   const api = { boost: null, out: false, jump: false };
   let jumped = false;
   try { jumped = sessionStorage.getItem("wakey-saut") === "1"; sessionStorage.removeItem("wakey-saut"); } catch (e) { /* stockage indisponible */ }
@@ -58,7 +68,7 @@ window.WAKEY_WARP = (function () {
 (function () {
   "use strict";
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const REDUCED = window.WAKEY_CALME.reduced;
   const FINE = matchMedia("(hover: hover) and (pointer: fine)").matches;
   const HOME = document.body.classList.contains("home");
   const LOW = innerWidth < 760 || (navigator.hardwareConcurrency || 8) <= 4;
@@ -616,6 +626,15 @@ void main(){float a=va;if(uLine<.5){vec2 q=gl_PointCoord-.5;float d=length(q);a*
     return { set, speed, whoosh, get on() { return on; } };
   })();
   onTick.push(e => Sound.speed(clamp(Math.abs(e.v) * 0.9 + e.charge * 0.6 + e.boost, 0, 1)));
+  if (window.WAKEY_CALME.sys) {          // l'appareil demande moins d'animations : on propose de remettre le voyage complet
+    const fx = document.createElement("button");
+    fx.type = "button"; fx.className = "sound effets-btn"; fx.setAttribute("aria-pressed", String(window.WAKEY_CALME.force));
+    fx.innerHTML = '<span aria-hidden="true" class="fx-ico">✨</span><span class="fx-txt"></span>';
+    fx.querySelector(".fx-txt").textContent = window.WAKEY_CALME.force ? "Effets complets" : "Activer les effets";
+    fx.title = window.WAKEY_CALME.force ? "Revenir au voyage sobre (réglage « réduire les animations » de l'appareil)" : "Ton appareil demande de réduire les animations : touche pour retrouver le voyage complet";
+    fx.addEventListener("click", () => { store.set("wakey-effets", window.WAKEY_CALME.force ? "0" : "1"); location.reload(); });
+    document.body.append(fx);
+  }
   const sndBtn = $("#sound");
   if (sndBtn) {
     const show = () => { sndBtn.setAttribute("aria-pressed", String(Sound.on)); sndBtn.querySelector("span").textContent = Sound.on ? "Son activé" : "Son coupé"; };
@@ -697,7 +716,7 @@ void main(){float a=va;if(uLine<.5){vec2 q=gl_PointCoord-.5;float d=length(q);a*
  * et rien du tout avec « réduire les animations » : le curseur du système reste alors. */
 (function () {
   "use strict";
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  if (window.WAKEY_CALME.reduced || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
   const html = document.documentElement;
   const dot = document.createElement("div"), ring = document.createElement("div"), cv = document.createElement("canvas");
   dot.className = "curseur-point"; ring.className = "curseur-anneau"; cv.className = "curseur-poussiere";
