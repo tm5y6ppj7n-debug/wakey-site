@@ -268,7 +268,7 @@ initStats();
 /* ============================================================================================================
  *  Nouveautés d'interface : démo de chat, visite des modules, QCM jouable, recherche rapide, suivi de lecture
  * ============================================================================================================ */
-const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const REDUCED = window.WAKEY_CALME ? window.WAKEY_CALME.reduced : matchMedia("(prefers-reduced-motion: reduce)").matches;
 const pause = ms => new Promise(r => setTimeout(r, REDUCED ? 0 : ms));
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const shuffled = a => { const r = [...a]; for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
@@ -586,7 +586,7 @@ function toast(text) {
   $$(".g-toc-m a").forEach(a => a.addEventListener("click", e => {
     const d = a.closest("details"), t = document.getElementById(a.hash.slice(1)); if (!t) return;
     e.preventDefault(); if (d) d.open = false;
-    t.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    t.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "start" });
     history.pushState(null, "", a.hash);
   }));
   mark();
