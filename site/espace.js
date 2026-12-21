@@ -1,10 +1,12 @@
 /* Wakey : l'espace.
  * - Accueil : un voyage. Le défilement fait avancer une caméra 3D dans le système Wakey ; chaque partie du site est une escale
  *   (<section data-stop="Nom" data-body="savoir">) devant un astre : planètes, station, soleil Wakey, nébuleuse, amas, trou noir.
- *   « Maintenir pour décoller » lance le saut en hyperespace. Quand on défile vite, les étoiles s'étirent (warp).
+ *   À l'ouverture, le décollage part tout seul (voir « Le décollage automatique ») : lever de soleil, compte à rebours, mise à
+ *   feu, tunnel d'hyperespace, puis arrivée devant la première escale. Quand on défile vite, les étoiles s'étirent (warp).
  * - Toutes les autres pages : le même ciel étoilé, qui glisse doucement avec la lecture.
- * Rendu : le fond (galaxie, nébuleuses, astres, trou noir) en demi-résolution dans une texture, puis les étoiles en vraie 3D
- * par-dessus, à pleine résolution. Sans WebGL, le ciel de secours en CSS reste affiché. « Réduire les animations » : rien ne
+ * Rendu : l'image fait au moins 1920 pixels de long (Full HD), jusqu'à la 4K selon l'écran. Les étoiles, les traits de vitesse et
+ * les effets sont toujours dessinés à cette taille ; seul le fond (ciel, astres) peut être calculé un peu plus petit puis
+ * reprécisé, quand la carte graphique ne tient pas 60 images par seconde. Sans WebGL, le ciel de secours en CSS reste affiché. « Réduire les animations » : rien ne
  * bouge tout seul, la caméra suit seulement le défilement, sans warp. Le son est synthétisé (aucun fichier) et coupé par défaut. */
 /* ---------- Entrée et passage d'une page à l'autre ----------
  * Chaque page arrive en sortant de l'hyperespace : les étoiles freinent, le contenu se pose (CSS : html.arrive).
@@ -24,7 +26,7 @@ window.WAKEY_WARP = (function () {
   "use strict";
   const html = document.documentElement;
   const reduced = window.WAKEY_CALME.reduced;
-  const api = { boost: null, out: false, jump: false };
+  const api = { boost: null, out: false, jump: false, launch: "" };
   let jumped = false;
   try { jumped = sessionStorage.getItem("wakey-saut") === "1"; sessionStorage.removeItem("wakey-saut"); } catch (e) { /* stockage indisponible */ }
   api.jump = jumped;
@@ -32,8 +34,13 @@ window.WAKEY_WARP = (function () {
   const flash = document.createElement("div");
   flash.className = "warp-flash"; flash.setAttribute("aria-hidden", "true");
   document.body.append(flash);
-  html.classList.add("arrive"); if (jumped) html.classList.add("jump");
-  setTimeout(() => html.classList.remove("arrive", "jump"), jumped ? 2200 : 1700);
+  /* sur l'accueil, c'est le décollage qui fait l'entrée (« long », ou « court » en venant d'une autre page du site) ; il est décidé
+   * tout en haut de index.html, avant le premier affichage, pour que la page ne se montre pas une fraction de seconde avant */
+  api.launch = html.classList.contains("decollage") ? window.WAKEY_DECOLLAGE || "" : "";
+  if (!api.launch) {
+    html.classList.add("arrive"); if (jumped) html.classList.add("jump");
+    setTimeout(() => html.classList.remove("arrive", "jump"), jumped ? 2200 : 1700);
+  }
   const FILE = /\.(exe|apk|ipa|jar|mcpack|zip|pdf|png|jpe?g|webp|svg|txt|json|xml|mp4|woff2?)$/i;
   function internal(a, e) {
     if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return null;
@@ -130,11 +137,13 @@ window.WAKEY_WARP = (function () {
   }
 
   /* ---------- WebGL ---------- */
-  const cv = $("#sky"); if (!cv) return;
+  const cv = $("#sky");
+  const sansVol = () => { document.documentElement.classList.remove("decollage"); };      // pas de 3D : la page s'affiche normalement
+  if (!cv) { sansVol(); return; }
   let gl = null;
   const GLOPT = { alpha: false, antialias: false, depth: false, stencil: false, premultipliedAlpha: false, powerPreference: "high-performance" };
   try { gl = cv.getContext("webgl2", GLOPT) || cv.getContext("webgl", GLOPT); } catch (e) { gl = null; }
-  if (!gl) { cv.remove(); return; }
+  if (!gl) { cv.remove(); sansVol(); return; }
   const hp = gl.getShaderPrecisionFormat && gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER, gl.HIGH_FLOAT).precision > 0 ? "highp" : "mediump";
 
   const BG = `precision ${hp} float;
@@ -255,13 +264,19 @@ void main(){
       s+=vec3(1.,.72,.4)*city*(1.-smoothstep(-.2,.15,dot(n,L)))*3.;
     }else{
       vec3 ax=normalize(vec3(sin(hT.y),cos(hT.y),.15));
-      float lat=dot(n,ax);
-      float w=fbm(vec3(n*3.)+vec3(0.,0.,uTime*.01));
-      float l2=lat+.07*(w-.5)+.025*sin(lat*40.+w*8.);
+      float lat=dot(n,ax);float ro=uTime*.012,cr=cos(ro),sr=sin(ro);
+      vec3 m=n*cr+cross(ax,n)*sr+ax*lat*(1.-cr);                       /* l'astre tourne sur son axe */
+      vec3 e1=(m-normalize(vec3(.30,-.34,.90)))*vec3(1.,2.1,1.);float eye=length(e1);
+      float w=fbm(m*2.6+ax*lat*4.);
+      float tu=fbm(m*3.4+ax*lat*17.+w*1.7);                     /* les vents : du bruit étiré le long des bandes */
+      float fi=fbm(m*9.+ax*lat*42.+tu*2.6);
+      float l2=lat+.045*(w-.5)+.055*(tu-.5);
       float bands=.5+.5*sin(l2*26.)*cos(l2*11.+1.3);
-      vec3 base=mix(hC1,hC2,bands);
-      base=mix(base,hC1*.55,smoothstep(.55,.85,fbm2(n*7.+w))*.5);
-      s=base*(.035+.965*lit);
+      vec3 base=mix(hC1,hC2,clamp(bands*.82+(tu-.5)*.75+.06,0.,1.));
+      float sto=smoothstep(.34,.10,eye);                               /* une grande tempête ovale */
+      base=mix(base,mix(hC2,vec3(1.),.35)*(.72+.4*sin(eye*46.-uTime*.25+tu*5.)*.5+.2),sto*.75);
+      base*=.72+.56*fi;
+      s=base*(.03+.97*lit);
     }
     if(!(hT.x>1.5&&hT.x<3.5)){
       s*=.6+.4*pow(mu,.5);
@@ -315,26 +330,121 @@ void main(){vec2 st=gl_FragCoord.xy/uSize*2.-1.;float sc=st.x,tc=st.y;vec3 d;
   gl_FragColor=vec4(min(space(normalize(d))*.5,vec3(1.)),1.);}`;
   const VS_QUAD = "attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}";
   /* halo des lumières (bloom) : les parties claires, réduites au quart, floutées, puis ajoutées à la scène */
-  const FS_DOWN = `precision mediump float;varying vec2 v;uniform sampler2D t;uniform vec2 uPx;
+  const FS_DOWN = `precision ${hp} float;varying vec2 v;uniform sampler2D t;uniform vec2 uPx;
 void main(){vec3 c=(texture2D(t,v+uPx*vec2(-1.,-1.)).rgb+texture2D(t,v+uPx*vec2(1.,-1.)).rgb+texture2D(t,v+uPx*vec2(-1.,1.)).rgb+texture2D(t,v+uPx*vec2(1.,1.)).rgb)*.25;
   gl_FragColor=vec4(max(c-.6,0.)*1.6,1.);}`;
-  const FS_BLUR = `precision mediump float;varying vec2 v;uniform sampler2D t;uniform vec2 uDir;
+  const FS_BLUR = `precision ${hp} float;varying vec2 v;uniform sampler2D t;uniform vec2 uDir;
 void main(){vec3 c=texture2D(t,v).rgb*.227027;
   c+=(texture2D(t,v+uDir*1.384615).rgb+texture2D(t,v-uDir*1.384615).rgb)*.316216;
   c+=(texture2D(t,v+uDir*3.230769).rgb+texture2D(t,v-uDir*3.230769).rgb)*.070270;
   gl_FragColor=vec4(c,1.);}`;
-  const FS_COMP = `precision mediump float;varying vec2 v;uniform sampler2D t,uBloom;uniform float uGlow,uSeed;
+  const FS_COMP = `precision ${hp} float;varying vec2 v;uniform sampler2D t,uBloom,uRays;uniform float uGlow,uSeed,uRay;
 float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233))+uSeed)*43758.5453);}
 void main(){vec3 c=texture2D(t,v).rgb+texture2D(uBloom,v).rgb*uGlow;
+  if(uRay>0.)c+=texture2D(uRays,v).rgb*uRay;
   c=c/(1.+max(c-1.,0.)*.5);
   gl_FragColor=vec4(c+(h(gl_FragCoord.xy)-.5)/255.,1.);}`;
+  /* le fond (calculé à RS fois la définition) porté à la définition de l'image, et reprécisé s'il a été agrandi */
+  const FS_UP = `precision ${hp} float;varying vec2 v;uniform sampler2D t;uniform vec2 uPx;uniform float uSharp;
+void main(){vec3 c=texture2D(t,v).rgb;
+  if(uSharp>0.){vec3 n=texture2D(t,v+vec2(uPx.x,0.)).rgb+texture2D(t,v-vec2(uPx.x,0.)).rgb+texture2D(t,v+vec2(0.,uPx.y)).rgb+texture2D(t,v-vec2(0.,uPx.y)).rgb;
+    c=clamp(c+(c*4.-n)*uSharp,0.,1.);}
+  gl_FragColor=vec4(c,1.);}`;
+  /* rayons de soleil : la lumière du halo tirée depuis le soleil (il est caché par la planète, les rayons passent autour) */
+  const FS_RAYS = `precision ${hp} float;varying vec2 v;uniform sampler2D t;uniform vec2 uSunP;uniform float uSeed;
+float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233))+uSeed)*43758.5453);}
+void main(){vec2 st=(uSunP-v)/26.*.92;vec2 p=v+st*h(gl_FragCoord.xy);vec3 c=vec3(0.);float w=1.;
+  for(int i=0;i<26;i++){c+=texture2D(t,p).rgb*w;w*=.955;p+=st;}
+  gl_FragColor=vec4(c*.075*vec3(1.,.8,.62),1.);}`;
+  /* ---------- le décollage (accueil) ----------
+   * la matière du plasma : un bruit qui se répète sans couture, cuit une fois dans une texture (nuages, vents, filaments, fibres).
+   * Le tunnel n'a plus qu'à la lire : il reste fluide en pleine définition, même sur une petite carte graphique. */
+  const FS_GRAIN = `precision ${hp} float;varying vec2 v;
+float h(vec2 p,float s){p=fract(p*vec2(.1031,.1030)+s*.137);p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*7.13+p.y*3.7);}
+float n2(vec2 x,float P,float s){vec2 i=floor(x),f=fract(x);f=f*f*f*(f*(f*6.-15.)+10.);
+  return mix(mix(h(mod(i,P),s),h(mod(i+vec2(1.,0.),P),s),f.x),mix(h(mod(i+vec2(0.,1.),P),s),h(mod(i+vec2(1.,1.),P),s),f.x),f.y);}
+float fbm(vec2 u,float P,float s){float a=.5,r=0.;for(int i=0;i<5;i++){r+=a*n2(u*P,P,s+float(i));P*=2.;a*=.5;}return r/.969;}
+void main(){float w=fbm(v,8.,3.);float n=fbm(v+vec2(w,fbm(v,8.,11.))*.12,8.,21.);
+  float r=1.-abs(fbm(v+vec2(n,w)*.08,8.,31.)*2.-1.);
+  gl_FragColor=vec4(w,n,r,n2(v*32.,32.,51.));}`;
+  /* le tunnel d'hyperespace : un cylindre de plasma qui défile, des filaments, et la lumière de la sortie qui grandit au fond */
+  const FS_TUN = `precision ${hp} float;uniform sampler2D uN;uniform vec2 uRes,uC;uniform float uDist,uTime,uRoll,uHue,uExit,uMix;
+vec3 pal(float k){k=clamp(k,0.,1.);                       /* plasma, orbite, nébuleuse, soleil : les lumières du site */
+  vec3 a=mix(vec3(.10,.55,1.),vec3(.40,.24,1.),smoothstep(0.,.4,k));
+  a=mix(a,vec3(1.,.20,.74),smoothstep(.4,.72,k));return mix(a,vec3(1.,.60,.18),smoothstep(.72,1.,k));}
+void main(){
+  vec2 uv=(gl_FragCoord.xy-.5*uRes)/uRes.y-uC;
+  float r=length(uv);float a=atan(uv.y,uv.x);
+  float z=.42/(r+.055);
+  float tw=a+uRoll+.22*sin(z*.55-uTime*1.1)+.10*z;
+  float u=tw/6.2831853;                                  /* un tour = un nombre entier de répétitions : aucune couture */
+  float q=z*1.35-uDist;
+  float w=texture2D(uN,vec2(u,q*.055)).r;                /* le plasma : une couche emporte l'autre */
+  float n=texture2D(uN,vec2(u*2.+w*.22,q*.085+w*.24)).g;
+  float rid=texture2D(uN,vec2(u*2.+.37,q*.048+n*.12)).b;
+  float det=texture2D(uN,vec2(u*5.+n*.3,q*.20)).r;
+  float f1=texture2D(uN,vec2(u*5.,q*.0066)).a,f2=texture2D(uN,vec2(u*13.,q*.0095)).a;    /* les fibres, étirées dans le sens de la vitesse */
+  float fil=pow(rid,11.);
+  float cloud=smoothstep(.34,.74,n)*(.25+1.25*det);
+  float fib=pow(f1,6.)*1.7+pow(f2,8.)*2.2;
+  float k=uHue*.60-.06+n*.34+.20*sin(tw*2.+z*.35);
+  vec3 c1=pal(k),c2=pal(k+.26);
+  float wall=smoothstep(.02,.34,r);                       /* le fond du tunnel se perd dans la lumière, les parois sont nettes */
+  vec3 col=c1*cloud*.62+c2*fil*.95+mix(c1,vec3(1.),.5)*fib*(.20+.6*cloud);
+  col*=wall*(.55+.65*smoothstep(1.15,.25,r));
+  col+=pal(uHue*.62+.05)*.05/(r+.10);
+  /* la sortie : un point blanc, puis un soleil */
+  float e=.006+uExit*.24*min(1.,uRes.x/uRes.y*1.1);
+  col+=vec3(1.,.95,.88)*exp(-r*r/(e*e))*(.8+uExit*1.4)+pal(uHue*.62+.3)*exp(-r/(e*1.7+.02))*(.35+uExit);
+  col=1.-exp(-col*1.3);
+  gl_FragColor=vec4(col*uMix,uMix);}`;
+  /* les traits de vitesse : de vrais rubans de lumière (deux triangles chacun), en perspective autour du point de fuite */
+  const VS_TRAIT = `attribute vec4 a;attribute vec2 e;uniform float uDist,uLen,uF,uAsp,uHue,uThin,uRoll;uniform vec2 uC,uRes;varying vec2 vq;varying vec4 vc;
+void main(){float L=46.;float z=mod(a.z*L-uDist*(5.+a.w*4.),L)+.35;float zt=z+uLen*(1.6+a.w*2.6);
+  float an=a.x+uRoll;vec2 o=vec2(cos(an),sin(an))*a.y;
+  vec2 h=o*uF/z,t=o*uF/zt;
+  vec2 d=h-t;float dl=max(length(d),1e-5);vec2 n=vec2(-d.y,d.x)/dl;
+  float w0=uThin*(1.5+a.w*2.4)*3.2/z;float wpx=clamp(w0,uThin*1.5,uThin*6.);
+  vec2 p=mix(h+d/dl*wpx/uRes.y,t,e.y)+n*e.x*wpx/uRes.y*mix(1.,.35,e.y);
+  gl_Position=vec4((p.x+uC.x*2.)/uAsp,p.y+uC.y*2.,0.,1.);
+  float s=fract(a.w*9.7);
+  vec3 base=mix(vec3(.55,.82,1.),vec3(.72,.58,1.),smoothstep(0.,.5,uHue+s*.4-.2));base=mix(base,vec3(1.,.55,.85),smoothstep(.45,.9,uHue+s*.4-.2));base=mix(base,vec3(1.,.93,.82),step(.72,s));
+  vc=vec4(base,smoothstep(L,L*.62,z)*smoothstep(.35,1.3,z)*(.45+.75*a.w)*min(w0/wpx+.18,1.));vq=e;}`;
+  const FS_TRAIT = `precision mediump float;varying vec2 vq;varying vec4 vc;uniform float uAlpha;
+void main(){float x=1.-abs(vq.x);float a=x*x*(1.-vq.y)*(1.-vq.y);gl_FragColor=vec4((vc.rgb+vec3(.5)*x*x*(1.-vq.y))*a*vc.a*uAlpha,1.);}`;
+  /* l'image finale pendant le décollage : onde de choc (elle tord l'image), flou de vitesse et dispersion des couleurs vers les
+   * bords, traînée horizontale des lumières fortes, rayons, éclair, ouverture depuis le noir */
+  const FS_POST = `precision ${hp} float;varying vec2 v;uniform sampler2D t,uBloom,uRays,uStr;uniform float uGlow,uSeed,uAsp,uAb,uZoom,uExpo,uFlash,uRay,uStrK;uniform vec3 uShock;uniform vec2 uC;
+float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233))+uSeed)*43758.5453);}
+void main(){
+  vec2 c0=.5+uC/vec2(uAsp,1.);vec2 q=(v-c0)*vec2(uAsp,1.);float r=length(q);vec2 n=q/max(r,1e-4);
+  float k=(r-uShock.x)/uShock.z;float ring=exp(-k*k);
+  vec2 uv=v-n/vec2(uAsp,1.)*ring*uShock.y*(.35-k*.9);
+  vec2 dc=uv-c0;float edge=smoothstep(.02,.75,r);
+  float j=h(gl_FragCoord.xy);vec3 c=vec3(0.),ws=vec3(0.);
+  for(int i=0;i<9;i++){float s=(float(i)+j)/9.;
+    vec3 w=vec3(clamp(1.5-abs(s*4.-3.),0.,1.),clamp(1.5-abs(s*4.-2.),0.,1.),clamp(1.5-abs(s*4.-1.),0.,1.))+.12;
+    c+=texture2D(t,c0+dc*(1.+(uAb*(s-.5)-uZoom*s)*edge)).rgb*w;ws+=w;}
+  c/=ws;
+  c+=texture2D(uBloom,uv).rgb*uGlow;
+  if(uRay>0.)c+=texture2D(uRays,uv).rgb*uRay;
+  if(uStrK>0.)c+=texture2D(uStr,uv).rgb*vec3(.45,.72,1.)*uStrK;
+  c+=vec3(.62,.82,1.)*pow(ring,3.)*uShock.y*4.5;
+  float fr=r/min(1.,uAsp*1.15);c+=mix(vec3(1.,.62,.28),vec3(1.,.95,.88),exp(-fr*fr*7.))*uFlash*(.10+1.2*exp(-fr*fr*5.5));
+  c=c/(1.+max(c-1.,0.)*.5);
+  c*=uExpo;
+  gl_FragColor=vec4(c+(h(gl_FragCoord.xy+3.)-.5)/255.,1.);}`;
   /* les étoiles en 3D : des points (et, en vitesse, des traits) */
-  const VS_STAR = `attribute vec4 a;attribute float e;uniform mat4 uVP;uniform vec3 uCamP,uStreak;uniform float uPx,uTime,uWarp;varying vec3 vc;varying float va;
+  const VS_STAR = `attribute vec4 a;attribute float e;uniform mat4 uVP;uniform vec3 uCamP,uStreak;uniform float uPx,uTime,uWarp;uniform vec4 uB[12];uniform vec4 uT[12];varying vec3 vc;varying float va;
 void main(){vec3 p=a.xyz+uStreak*e;vec4 c=uVP*vec4(p,1.);gl_Position=c;
   float dist=max(length(a.xyz-uCamP),.5);float s=fract(a.w*7.13);
   gl_PointSize=clamp((1.2+2.6*s*s)*uPx*90./dist,1.,7.*uPx);
   vc=mix(vec3(.62,.75,1.),mix(vec3(1.,.95,.88),vec3(1.,.72,.5),step(.82,s)),step(.45,s));
-  va=clamp(160./dist,.25,1.)*(.7+.3*sin(uTime*(1.+s*3.)+a.w*40.))*(1.-e*.85);}`;
+  va=clamp(160./dist,.25,1.)*(.7+.3*sin(uTime*(1.+s*3.)+a.w*40.))*(1.-e*.85);
+  /* cachée si un astre plein est devant elle */
+  vec3 d=a.xyz-uCamP;float dl=length(d);d/=max(dl,1e-3);
+  for(int i=0;i<12;i++){if(uB[i].w<=0.||uT[i].x>6.5||(uT[i].x>4.5&&uT[i].x<5.5))continue;
+    vec3 v=uB[i].xyz-uCamP;float tc=dot(v,d);if(tc>0.&&tc<dl&&dot(v,v)-tc*tc<uB[i].w*uB[i].w)va=0.;}}`;
   const FS_STAR = `precision mediump float;varying vec3 vc;varying float va;uniform float uLine;
 void main(){float a=va;if(uLine<.5){vec2 q=gl_PointCoord-.5;float d=length(q);a*=smoothstep(.5,.0,d);a+=smoothstep(.12,.0,d)*va*.6;}
   gl_FragColor=vec4(vc*a,a);}`;
@@ -350,7 +460,11 @@ void main(){float a=va;if(uLine<.5){vec2 q=gl_PointCoord-.5;float d=length(q);a*
   }
   const pBg = prog(VS_QUAD, BG), pStar = prog(VS_STAR, FS_STAR), pBake = prog(VS_QUAD, BAKE);
   const pDown = prog(VS_QUAD, FS_DOWN), pBlur = prog(VS_QUAD, FS_BLUR), pComp = prog(VS_QUAD, FS_COMP);
-  if (!pBg || !pStar || !pBake || !pDown || !pBlur || !pComp) { cv.remove(); return; }
+  const pUp = prog(VS_QUAD, FS_UP), pRays = HOME && !REDUCED ? prog(VS_QUAD, FS_RAYS) : null;
+  if (!pBg || !pStar || !pBake || !pDown || !pBlur || !pComp || !pUp) { cv.remove(); sansVol(); return; }
+  const FX = HOME && !REDUCED ? { tun: prog(VS_QUAD, FS_TUN), trait: prog(VS_TRAIT, FS_TRAIT), post: prog(VS_QUAD, FS_POST) } : null;
+  const pGrain = FX ? prog(VS_QUAD, FS_GRAIN) : null;
+  const fxOk = Boolean(FX && FX.tun && FX.trait && FX.post && pRays && pGrain);
 
   const quad = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   /* étoiles : réparties le long du voyage (et un amas serré à l'escale des commandes) */
@@ -372,9 +486,23 @@ void main(){float a=va;if(uLine<.5){vec2 q=gl_PointCoord-.5;float d=length(q);a*
   const bPts = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bPts); gl.bufferData(gl.ARRAY_BUFFER, pts, gl.STATIC_DRAW);
   const bLines = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bLines); gl.bufferData(gl.ARRAY_BUFFER, lines, gl.STATIC_DRAW);
 
-  /* Rendu en pleine définition : la scène se dessine à la taille réelle de l'écran (FHD, 1440p, 4K jusqu'à 2x), dans une
-   * texture ; RS (de 0,5 à 1) ne baisse que si la carte graphique n'arrive pas à suivre (voir la boucle), et remonte dès qu'elle peut. */
-  let W = 0, H = 0, px = 1, RS = LOW ? 0.75 : 1, sw = 0, sh = 0, qw = 0, qh = 0;
+  /* les traits de vitesse du décollage : angle, rayon, profondeur, hasard ; et le coin du ruban */
+  const NTR = LOW ? 750 : 1500;
+  let bTr = null;
+  if (fxOk) {
+    const d = new Float32Array(NTR * 36), C6 = [[-1, 0], [1, 0], [-1, 1], [-1, 1], [1, 0], [1, 1]];
+    for (let i = 0; i < NTR; i++) {
+      const v = [rnd() * 6.2832, 0.55 + Math.pow(rnd(), 0.8) * 7.5, rnd(), rnd()];
+      C6.forEach((c, k) => d.set([v[0], v[1], v[2], v[3], c[0], c[1]], (i * 6 + k) * 6));
+    }
+    bTr = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bTr); gl.bufferData(gl.ARRAY_BUFFER, d, gl.STATIC_DRAW);
+  }
+
+  /* Rendu en pleine définition : l'image a la taille réelle de l'écran, et au moins 1920 pixels de long (Full HD) même sur un
+   * petit écran ; 4K au plus. RS (de 0,5 à 1) ne concerne que le fond (ciel, astres), le seul calcul lourd : il ne baisse que si
+   * la carte graphique ne suit pas (voir la boucle), et remonte dès qu'elle peut. La dernière valeur est gardée pour la visite suivante. */
+  const RSMIN = LOW ? 0.45 : 0.5;
+  let W = 0, H = 0, px = 1, RS = clamp(parseFloat(store.get("wakey-rs")) || (LOW ? 0.7 : 1), RSMIN, 1), sw = 0, sh = 0, qw = 0, qh = 0;
   const T = {};                                                     // textures et framebuffers : scène, halo (x2)
   function target(name, w, h) {
     const o = T[name] || (T[name] = { tex: gl.createTexture(), fb: gl.createFramebuffer() });
@@ -387,12 +515,17 @@ void main(){float a=va;if(uLine<.5){vec2 q=gl_PointCoord-.5;float d=length(q);a*
   }
   function targets() {
     sw = Math.max(2, Math.round(W * RS)); sh = Math.max(2, Math.round(H * RS));
-    qw = Math.max(2, Math.round(sw / 4)); qh = Math.max(2, Math.round(sh / 4));
-    target("scene", sw, sh); target("halo", qw, qh); target("halo2", qw, qh);
+    if (!T.fond || T.fond.w !== sw || T.fond.h !== sh) target("fond", sw, sh);
+    if (!T.scene || T.scene.w !== W || T.scene.h !== H) {
+      qw = Math.max(2, Math.round(W / 4)); qh = Math.max(2, Math.round(H / 4));
+      target("scene", W, H); target("halo", qw, qh); target("halo2", qw, qh);
+      if (fxOk) { target("rayons", qw, qh); target("strie", qw >> 1, qh >> 1); target("strie2", qw >> 1, qh >> 1); }
+    }
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
   }
   function resize() {
-    px = Math.min(devicePixelRatio || 1, LOW ? 1.5 : 2);
+    const dpr = devicePixelRatio || 1, fhd = 1920 / Math.max(innerWidth, innerHeight);
+    px = Math.min(LOW ? Math.min(Math.max(dpr, 1), Math.max(1.5, fhd)) : Math.max(dpr, fhd), 2.5, Math.sqrt(8.3e6 / Math.max(1, innerWidth * innerHeight)));
     W = Math.max(2, Math.round(innerWidth * px)); H = Math.max(2, Math.round(Math.max(innerHeight, document.documentElement.clientHeight) * px));
     cv.width = W; cv.height = H;
     targets();
@@ -419,6 +552,18 @@ void main(){float a=va;if(uLine<.5){vec2 q=gl_PointCoord-.5;float d=length(q);a*
     gl.texParameteri(gl.TEXTURE_CUBE_MAP, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_CUBE_MAP, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
   })();
 
+  let GRAIN = null;
+  if (fxOk) {
+    const n = 512, fb = gl.createFramebuffer(); GRAIN = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, GRAIN); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, n, n, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, GRAIN, 0);
+    gl.viewport(0, 0, n, n); gl.disable(gl.BLEND); gl.useProgram(pGrain.p);
+    const a = gl.getAttribLocation(pGrain.p, "p"); gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+    gl.drawArrays(gl.TRIANGLES, 0, 3); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.deleteFramebuffer(fb);
+  }
+
   /* ---------- le trajet : une escale par section [data-stop] ----------
    * s = 0 : le départ ; s = i : devant l'astre de l'escale i ; s = n + 1 : au bord du trou noir (le support, la FAQ).
    * Chaque escale commence par un grand vide : la caméra voyage pendant qu'il défile (de « on quitte » à « on arrive »),
@@ -429,7 +574,7 @@ void main(){float a=va;if(uLine<.5){vec2 q=gl_PointCoord-.5;float d=length(q);a*
   let frames = keys.map(viewOf);
   const wobble = [0, 0];                                            // la souris fait légèrement pivoter la caméra
   let arrive = [], leave = [], endY = 1;
-  const topOf = el => el.getBoundingClientRect().top + scrollY;
+  const topOf = el => { let y = 0; for (; el; el = el.offsetParent) y += el.offsetTop; return y; };      // la place dans la page, sans les animations en cours
   function measure() {
     const vh = innerHeight;
     arrive = stops.map(el => { const tag = $(".stop", el) || el; return Math.max(1, topOf(tag) - vh * 0.62); });
@@ -469,7 +614,7 @@ void main(){float a=va;if(uLine<.5){vec2 q=gl_PointCoord-.5;float d=length(q);a*
   }
 
   /* ---------- état du voyage ---------- */
-  const E = { s: 0, v: 0, charge: 0, boost: 0, t0: performance.now(), last: 0, lost: false, moved: true };
+  const E = { s: 0, v: 0, charge: 0, boost: 0, t0: performance.now(), last: 0, lost: false, moved: true, on: false, fx: null, step: null };
   const bodyList = HOME ? Object.entries(BODIES).filter(([, b]) => b.type >= 0) : [];
   const uB = new Float32Array(48), uT = new Float32Array(48), uC1 = new Float32Array(36), uC2 = new Float32Array(36);
   function fillBodies(time) {
@@ -480,113 +625,180 @@ void main(){float a=va;if(uLine<.5){vec2 q=gl_PointCoord-.5;float d=length(q);a*
     });
   }
 
+  const quadOn = pr => { const a = gl.getAttribLocation(pr.p, "p"); gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0); };
+  const pass = (pr, dst, w, h) => { gl.bindFramebuffer(gl.FRAMEBUFFER, dst); gl.viewport(0, 0, w, h); gl.useProgram(pr.p); quadOn(pr); };
+  const tex = (unit, t, loc) => { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t); gl.uniform1i(loc, unit); gl.activeTexture(gl.TEXTURE0); };
+  const tri = () => gl.drawArrays(gl.TRIANGLES, 0, 3);
+
   function draw(now) {
     if (E.lost) return;
     const time = (now - E.t0) / 1000;
+    const F = E.fx || null;                                        // le décollage en cours : ses effets à cet instant (voir plus bas)
     const cam = camAt(E.s);
+    if (F && F.dy) cam.p = add(cam.p, [0, F.dy, 0]);
     let fwd = norm(sub(cam.l, cam.p));
-    const yaw = wobble[0] * 0.05, pitch = -wobble[1] * 0.035;
+    let yaw = wobble[0] * 0.05, pitch = -wobble[1] * 0.035;
+    if (F && F.shake) {                                            // les vibrations du moteur : trois sinus qui ne se répètent pas
+      const k = F.shake * 0.012;
+      yaw += k * (Math.sin(time * 61) + 0.6 * Math.sin(time * 97 + 1)); pitch += k * (Math.sin(time * 73 + 2) + 0.6 * Math.sin(time * 113));
+    }
     let right = norm(cross(fwd, [0, 1, 0]));
     fwd = norm(add(fwd, add(mul(right, yaw), [0, pitch, 0])));
-    right = norm(cross(fwd, [0, 1, 0])); const up = cross(right, fwd);
-    const warp = REDUCED ? 0 : clamp(Math.abs(E.v) * 0.9 + E.charge * 0.55 + E.boost, 0, 1);
-    const tanF = Math.tan(30 * Math.PI / 180) * (1 + warp * 0.35);
-    /* 1. la scène (ciel, astres), à la définition de l'écran */
-    const quadOn = pr => { const a = gl.getAttribLocation(pr.p, "p"); gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0); };
-    gl.bindFramebuffer(gl.FRAMEBUFFER, T.scene.fb); gl.viewport(0, 0, sw, sh); gl.disable(gl.BLEND);
-    gl.useProgram(pBg.p); const u = pBg.u;
-    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_CUBE_MAP, SKY); gl.uniform1i(u.uSky, 1); gl.activeTexture(gl.TEXTURE0);
-    gl.uniform2f(u.uRes, sw, sh); gl.uniform1f(u.uTime, time); gl.uniform1f(u.uWarp, warp); gl.uniform1f(u.uTanF, tanF);
+    right = norm(cross(fwd, [0, 1, 0])); let up = cross(right, fwd);
+    if (F && F.roll) { const c = Math.cos(F.roll), n = Math.sin(F.roll), r0 = right; right = add(mul(r0, c), mul(up, n)); up = add(mul(up, c), mul(r0, -n)); }
+    const warp = REDUCED ? 0 : F ? F.warp : clamp(Math.abs(E.v) * 0.9 + E.charge * 0.55 + E.boost, 0, 1);
+    const tanF = Math.tan(30 * Math.PI / 180) * (F ? F.fov : 1 + warp * 0.35);
+    const tun = F ? F.tun : 0;
     const launchK = HOME ? clamp(1 - E.s * 1.6, 0, 1) : 0;              // au départ le texte est centré : on assombrit le centre, ensuite la gauche
-    gl.uniform1f(u.uVeil, (HOME ? (innerWidth > 900 ? 1 : 0.7) : 0.35) * (1 - launchK)); gl.uniform1f(u.uVeilC, launchK); gl.uniform1f(u.uVeilW, innerWidth > 900 ? 0.68 : 2.2);
-    gl.uniform3fv(u.uCam, cam.p); gl.uniform3fv(u.uRight, right); gl.uniform3fv(u.uUp, up); gl.uniform3fv(u.uFwd, fwd); gl.uniform3fv(u.uSun, SUN);
-    fillBodies(time);
-    gl.uniform1f(u.uN, bodyList.length);
-    if (bodyList.length) { gl.uniform4fv(u.uB, uB); gl.uniform4fv(u.uT, uT); gl.uniform3fv(u.uC1, uC1); gl.uniform3fv(u.uC2, uC2); }
-    quadOn(pBg); gl.drawArrays(gl.TRIANGLES, 0, 3);
-    /* 2. les étoiles en 3D, ajoutées à la lumière de la scène */
-    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
-    gl.useProgram(pStar.p); const s = pStar.u;
-    gl.uniformMatrix4fv(s.uVP, false, viewProj(cam.p, fwd, right, up, tanF, W / H));
-    gl.uniform3fv(s.uCamP, cam.p); gl.uniform1f(s.uPx, px * RS); gl.uniform1f(s.uTime, time); gl.uniform1f(s.uWarp, warp);
-    const aA = gl.getAttribLocation(pStar.p, "a"), aE = gl.getAttribLocation(pStar.p, "e");
-    gl.bindBuffer(gl.ARRAY_BUFFER, bPts); gl.enableVertexAttribArray(aA); gl.vertexAttribPointer(aA, 4, gl.FLOAT, false, 20, 0);
-    gl.enableVertexAttribArray(aE); gl.vertexAttribPointer(aE, 1, gl.FLOAT, false, 20, 16);
-    gl.uniform3f(s.uStreak, 0, 0, 0); gl.uniform1f(s.uLine, 0);
-    gl.drawArrays(gl.POINTS, 0, NSTAR);
-    if (warp > 0.03) {
-      gl.bindBuffer(gl.ARRAY_BUFFER, bLines); gl.vertexAttribPointer(aA, 4, gl.FLOAT, false, 20, 0); gl.vertexAttribPointer(aE, 1, gl.FLOAT, false, 20, 16);
-      gl.uniform3fv(s.uStreak, mul(fwd, -(4 + warp * 70) * Math.sign(E.v || 1))); gl.uniform1f(s.uLine, 1);
-      gl.drawArrays(gl.LINES, 0, NSTAR * 2);
+    const veil = F ? F.veil : 1;
+    /* 1. le fond (ciel, astres), à RS fois la définition de l'image */
+    gl.disable(gl.BLEND);
+    if (tun < 1) {
+      pass(pBg, T.fond.fb, sw, sh); const u = pBg.u;
+      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_CUBE_MAP, SKY); gl.uniform1i(u.uSky, 1); gl.activeTexture(gl.TEXTURE0);
+      gl.uniform2f(u.uRes, sw, sh); gl.uniform1f(u.uTime, time); gl.uniform1f(u.uWarp, F ? 0 : warp); gl.uniform1f(u.uTanF, tanF);
+      gl.uniform1f(u.uVeil, (HOME ? (innerWidth > 900 ? 1 : 0.7) : 0.35) * (1 - launchK) * veil); gl.uniform1f(u.uVeilC, launchK * veil); gl.uniform1f(u.uVeilW, innerWidth > 900 ? 0.68 : 2.2);
+      gl.uniform3fv(u.uCam, cam.p); gl.uniform3fv(u.uRight, right); gl.uniform3fv(u.uUp, up); gl.uniform3fv(u.uFwd, fwd); gl.uniform3fv(u.uSun, SUN);
+      fillBodies(time);
+      gl.uniform1f(u.uN, bodyList.length);
+      if (bodyList.length) { gl.uniform4fv(u.uB, uB); gl.uniform4fv(u.uT, uT); gl.uniform3fv(u.uC1, uC1); gl.uniform3fv(u.uC2, uC2); }
+      tri();
     }
-    gl.disableVertexAttribArray(aE); gl.disable(gl.BLEND);
+    if (tun > 0) {                                                  // le tunnel d'hyperespace, par-dessus puis seul
+      pass(FX.tun, T.fond.fb, sw, sh); const u = FX.tun.u;
+      if (tun < 1) { gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); }
+      tex(5, GRAIN, u.uN); gl.uniform2f(u.uRes, sw, sh); gl.uniform2f(u.uC, F.cx, F.cy); gl.uniform1f(u.uDist, F.dist); gl.uniform1f(u.uTime, time);
+      gl.uniform1f(u.uRoll, F.spin); gl.uniform1f(u.uHue, F.hue); gl.uniform1f(u.uExit, F.exit); gl.uniform1f(u.uMix, tun);
+      tri(); gl.disable(gl.BLEND);
+    }
+    pass(pUp, T.scene.fb, W, H);
+    tex(0, T.fond.tex, pUp.u.t); gl.uniform2f(pUp.u.uPx, 1 / sw, 1 / sh); gl.uniform1f(pUp.u.uSharp, RS < 0.97 ? 0.16 : 0); tri();
+    /* 2. les étoiles en 3D, toujours à pleine définition, ajoutées à la lumière de la scène */
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
+    if (tun < 1) {
+      gl.useProgram(pStar.p); const s = pStar.u;
+      gl.uniformMatrix4fv(s.uVP, false, viewProj(cam.p, fwd, right, up, tanF, W / H));
+      if (s.uB) { gl.uniform4fv(s.uB, uB); gl.uniform4fv(s.uT, uT); }
+      gl.uniform3fv(s.uCamP, cam.p); gl.uniform1f(s.uPx, px * (1 - tun)); gl.uniform1f(s.uTime, time); gl.uniform1f(s.uWarp, warp);
+      const aA = gl.getAttribLocation(pStar.p, "a"), aE = gl.getAttribLocation(pStar.p, "e");
+      gl.bindBuffer(gl.ARRAY_BUFFER, bPts); gl.enableVertexAttribArray(aA); gl.vertexAttribPointer(aA, 4, gl.FLOAT, false, 20, 0);
+      gl.enableVertexAttribArray(aE); gl.vertexAttribPointer(aE, 1, gl.FLOAT, false, 20, 16);
+      gl.uniform3f(s.uStreak, 0, 0, 0); gl.uniform1f(s.uLine, 0);
+      gl.drawArrays(gl.POINTS, 0, NSTAR);
+      if (warp > 0.03) {
+        gl.bindBuffer(gl.ARRAY_BUFFER, bLines); gl.vertexAttribPointer(aA, 4, gl.FLOAT, false, 20, 0); gl.vertexAttribPointer(aE, 1, gl.FLOAT, false, 20, 16);
+        gl.uniform3fv(s.uStreak, mul(fwd, -(4 + warp * 70) * Math.sign(E.v || 1))); gl.uniform1f(s.uLine, 1);
+        gl.drawArrays(gl.LINES, 0, NSTAR * 2);
+      }
+      gl.disableVertexAttribArray(aA); gl.disableVertexAttribArray(aE);
+    }
+    if (F && F.trait > 0.004) {                                     // les traits de vitesse
+      const p = FX.trait, s = p.u; gl.useProgram(p.p);
+      const aA = gl.getAttribLocation(p.p, "a"), aE = gl.getAttribLocation(p.p, "e");
+      gl.bindBuffer(gl.ARRAY_BUFFER, bTr);
+      gl.enableVertexAttribArray(aA); gl.vertexAttribPointer(aA, 4, gl.FLOAT, false, 24, 0); gl.enableVertexAttribArray(aE); gl.vertexAttribPointer(aE, 2, gl.FLOAT, false, 24, 16);
+      gl.uniform1f(s.uDist, F.dist); gl.uniform1f(s.uLen, F.len); gl.uniform1f(s.uF, 1 / tanF); gl.uniform1f(s.uAsp, W / H); gl.uniform2f(s.uRes, W, H);
+      gl.uniform2f(s.uC, F.cx, F.cy); gl.uniform1f(s.uHue, F.hue); gl.uniform1f(s.uThin, Math.max(1, H / 1080)); gl.uniform1f(s.uRoll, F.spin * 0.6); gl.uniform1f(s.uAlpha, F.trait);
+      gl.drawArrays(gl.TRIANGLES, 0, NTR * 6);
+      gl.disableVertexAttribArray(aA); gl.disableVertexAttribArray(aE);
+    }
+    gl.disable(gl.BLEND);
     /* 3. le halo : les lumières au quart de la taille, floutées deux fois dans les deux sens */
-    gl.bindFramebuffer(gl.FRAMEBUFFER, T.halo.fb); gl.viewport(0, 0, qw, qh);
-    gl.useProgram(pDown.p); gl.bindTexture(gl.TEXTURE_2D, T.scene.tex); gl.uniform1i(pDown.u.t, 0); gl.uniform2f(pDown.u.uPx, 1 / sw, 1 / sh);
-    quadOn(pDown); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    pass(pDown, T.halo.fb, qw, qh); tex(0, T.scene.tex, pDown.u.t); gl.uniform2f(pDown.u.uPx, 1 / W, 1 / H); tri();
+    const blur = (dst, src, x, y, w, h) => { gl.bindFramebuffer(gl.FRAMEBUFFER, dst.fb); gl.viewport(0, 0, w, h); gl.bindTexture(gl.TEXTURE_2D, src.tex); gl.uniform2f(pBlur.u.uDir, x, y); tri(); };
     gl.useProgram(pBlur.p); gl.uniform1i(pBlur.u.t, 0); quadOn(pBlur);
-    for (let k = 0; k < 2; k++) {
-      gl.bindFramebuffer(gl.FRAMEBUFFER, T.halo2.fb); gl.bindTexture(gl.TEXTURE_2D, T.halo.tex); gl.uniform2f(pBlur.u.uDir, (1 + k) / qw, 0); gl.drawArrays(gl.TRIANGLES, 0, 3);
-      gl.bindFramebuffer(gl.FRAMEBUFFER, T.halo.fb); gl.bindTexture(gl.TEXTURE_2D, T.halo2.tex); gl.uniform2f(pBlur.u.uDir, 0, (1 + k) / qh); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    for (let k = 0; k < 2; k++) { blur(T.halo2, T.halo, (1 + k) / qw, 0, qw, qh); blur(T.halo, T.halo2, 0, (1 + k) / qh, qw, qh); }
+    if (F && F.strie > 0) {                                         // les lumières fortes s'étalent à l'horizontale, comme dans un objectif de cinéma
+      const w = qw >> 1, h = qh >> 1;
+      blur(T.strie, T.halo, 1.5 / w, 0, w, h); blur(T.strie2, T.strie, 5 / w, 0, w, h); blur(T.strie, T.strie2, 14 / w, 0, w, h); blur(T.strie2, T.strie, 30 / w, 0, w, h);
+    }
+    /* les rayons du soleil, tant qu'on est au départ */
+    let ray = 0;
+    if (fxOk && tun < 1) {
+      const d = sub(SUN, cam.p), z = dot(d, fwd), k = (F ? F.rays : 1) * clamp(1 - E.s * 2.2, 0, 1) * (1 - tun);
+      if (z > 0 && k > 0.01) {
+        const sx = 0.5 + 0.5 * dot(d, right) / (z * tanF * W / H), sy = 0.5 + 0.5 * dot(d, up) / (z * tanF);
+        ray = k * smooth(clamp(1.5 - Math.hypot(sx - 0.5, sy - 0.5), 0, 1));
+        if (ray > 0.01) { pass(pRays, T.rayons.fb, qw, qh); tex(0, T.halo.tex, pRays.u.t); gl.uniform2f(pRays.u.uSunP, sx, sy); gl.uniform1f(pRays.u.uSeed, time % 5); tri(); } else ray = 0;
+      }
     }
     /* 4. à l'écran : la scène nette + le halo + un grain invisible (pas de bandes dans les dégradés sombres) */
-    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H);
-    gl.useProgram(pComp.p);
-    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, T.scene.tex); gl.uniform1i(pComp.u.t, 0);
-    gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, T.halo.tex); gl.uniform1i(pComp.u.uBloom, 2); gl.activeTexture(gl.TEXTURE0);
-    gl.uniform1f(pComp.u.uGlow, 0.5 + warp * 0.5); gl.uniform1f(pComp.u.uSeed, time % 7);
-    quadOn(pComp); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    const out = F ? FX.post : pComp, o = out.u;
+    pass(out, null, W, H);
+    tex(0, T.scene.tex, o.t); tex(2, T.halo.tex, o.uBloom); tex(3, ray ? T.rayons.tex : T.halo.tex, o.uRays);
+    gl.uniform1f(o.uGlow, F ? F.glow : 0.5 + warp * 0.5); gl.uniform1f(o.uSeed, time % 7); gl.uniform1f(o.uRay, ray * 0.9);
+    if (F) {
+      tex(4, F.strie > 0 ? T.strie2.tex : T.halo.tex, o.uStr); gl.uniform1f(o.uStrK, F.strie);
+      gl.uniform1f(o.uAsp, W / H); gl.uniform1f(o.uAb, F.ab); gl.uniform1f(o.uZoom, F.zoom); gl.uniform1f(o.uExpo, F.expo); gl.uniform1f(o.uFlash, F.flash);
+      gl.uniform3f(o.uShock, F.shR, F.shA, F.shW); gl.uniform2f(o.uC, F.cx, F.cy);
+    }
+    tri();
   }
 
   cv.addEventListener("webglcontextlost", e => { e.preventDefault(); E.lost = true; });
   cv.addEventListener("webglcontextrestored", () => location.reload());
-  addEventListener("resize", () => { resize(); ASPECT = innerWidth / Math.max(1, innerHeight); frames = keys.map(viewOf); measure(); E.moved = true; });
+  addEventListener("resize", () => { ASPECT = innerWidth / Math.max(1, innerHeight); frames = keys.map(viewOf); resize(); measure(); E.moved = true; });
   if ("ResizeObserver" in window) new ResizeObserver(() => { measure(); E.moved = true; }).observe(document.body);
   addEventListener("scroll", () => { E.moved = true; }, { passive: true });
   if (FINE && !REDUCED) addEventListener("pointermove", e => { E.mx = e.clientX / innerWidth * 2 - 1; E.my = e.clientY / innerHeight * 2 - 1; E.moved = true; }, { passive: true });
   resize(); measure(); E.s = targetS();
-  if (!REDUCED) E.boost = WARP.jump ? 1.15 : 0.7;
+  if (!REDUCED && !WARP.launch) E.boost = WARP.jump ? 1.15 : 0.7;
   WARP.boost = out => { E.warpOut = out; E.moved = true; };
-  draw(performance.now());
+  if (!WARP.launch || !fxOk) draw(performance.now());
   document.documentElement.classList.add("has-sky");
 
-  /* boucle : 60 images/s pendant le voyage (30 sur les petits appareils) ; sur les autres pages, seulement quand on fait défiler */
+  /* boucle : à la cadence de l'écran dès que quelque chose bouge ; au repos, la scène vit doucement ; sur les autres pages, on ne
+   * dessine que pendant le défilement */
   let prev = performance.now();
   function frame(now) {
     requestAnimationFrame(frame);
-    if (document.hidden || E.paused) { prev = now; return; }
+    if (document.hidden || E.paused) { prev = now; Q.n = 0; return; }
+    Q.raf += (clamp(now - (Q.last || now), 4, 40) - Q.raf) * 0.05; Q.last = now;
+    if (now - E.last < (Q.half ? 13 : 4)) return;
     const dt = Math.min(0.1, (now - prev) / 1000);
-    const minStep = LOW ? 30 : 12;
-    if (now - E.last < minStep) return;
     prev = now;
-    const goal = targetS();
-    const before = E.s;
-    E.s = REDUCED ? goal : E.s + (goal - E.s) * (1 - Math.exp(-dt * 3.2));
-    E.v = REDUCED ? 0 : E.v + ((E.s - before) / Math.max(dt, 1e-3) - E.v) * 0.25;
-    if (E.holding) E.charge = Math.min(1, E.charge + dt / 1.25); else E.charge = Math.max(0, E.charge - dt * 2.5);
-    E.boost = E.warpOut ? Math.min(1.2, E.boost + dt * 2.4) : Math.max(0, E.boost - dt * (WARP.jump ? 0.5 : 0.8));
+    const flying = E.step ? E.step(Math.min(0.25, dt)) : false;      // le décollage tient les commandes
+    if (!flying) {
+      const goal = targetS();
+      const before = E.s;
+      E.s = REDUCED ? goal : E.s + (goal - E.s) * (1 - Math.exp(-dt * 3.2));
+      E.v = REDUCED ? 0 : E.v + ((E.s - before) / Math.max(dt, 1e-3) - E.v) * 0.25;
+      E.boost = E.warpOut ? Math.min(1.2, E.boost + dt * 2.4) : Math.max(0, E.boost - dt * (WARP.jump ? 0.5 : 0.8));
+      E.far = Math.abs(goal - E.s) > 1e-4 || Math.abs(E.v) > 1e-3;
+    }
     wobble[0] += ((E.mx || 0) - wobble[0]) * 0.05; wobble[1] += ((E.my || 0) - wobble[1]) * 0.05;
-    const busy = Math.abs(goal - E.s) > 1e-4 || Math.abs(E.v) > 1e-3 || E.charge > 0 || E.boost > 0 || E.moved;
-    if (!HOME && !busy) return;                                    // pages de lecture : rien ne bouge seul
-    if (HOME && REDUCED && !busy) return;
-    if (HOME && !busy && now - E.last < (LOW ? 80 : 50)) return;    // au repos : la scène vit doucement (lunes, scintillement), sans user la batterie
+    const busy = flying || E.far || E.boost > 0 || E.moved;
+    if (!busy) {
+      Q.n = 0;                                                     // au repos, l'écart entre deux images est voulu : il ne dit rien de la carte graphique
+      if (!HOME || REDUCED) return;                                // pages de lecture : rien ne bouge seul
+      if (now - E.last < (LOW ? 66 : 33)) return;
+    }
     const gap = now - E.last;
     E.moved = false; E.last = now;
     draw(now);
-    adapt(gap, now);
+    if (busy) adapt(gap, now);
     onTick.forEach(f => f(E));
   }
   const onTick = [];
-  /* la définition s'adapte : si les images s'espacent (la carte graphique peine), RS baisse un peu ; si tout est fluide, il remonte */
-  const Q = { ema: 16.7, n: 0, since: 0 };
+  /* La définition du fond s'adapte, seulement pendant qu'on dessine en continu : si les images s'espacent, RS baisse ; si tout est
+   * fluide, il remonte (jamais pendant le décollage : changer de taille se verrait). Si baisser ne change rien (écran ou économie
+   * d'énergie limités à 30 images par seconde), on revient à la meilleure définition et on n'y touche plus. */
+  const Q = { ema: 16.7, n: 0, since: 0, raf: 16.7, last: 0, half: false, was: 0, from: 1, fail: 0, lock: false, slow: 0 };
   function adapt(gap, now) {
-    if (gap > 70) { Q.n = 0; return; }                            // pause ou image isolée : ça ne mesure rien
-    Q.ema += (gap - Q.ema) * 0.08; Q.n++;
-    if (Q.n < 40 || now - Q.since < 1500) return;
+    if (gap > 90 && ++Q.slow < 6) return;                         // une image isolée (chargement, onglet) ne mesure rien ; six de suite, si
+    if (gap <= 90) Q.slow = 0;
+    Q.ema = Q.n ? Q.ema + (gap - Q.ema) * 0.12 : gap; Q.n++;
+    if (Q.lock || Q.n < (E.on ? 14 : 30) || now - Q.since < (E.on ? 350 : 1200)) return;
     let next = RS;
-    if (Q.ema > 23 && RS > 0.5) next = Math.max(0.5, RS * 0.85);
-    else if (Q.ema < 17.8 && RS < 1) next = Math.min(1, RS * 1.1);
-    if (next !== RS) { RS = next; targets(); Q.n = 0; Q.since = now; E.moved = true; }
+    if (Q.was && Q.ema > Q.was * 0.93 && Math.abs(Q.ema - 33.4) < 3) Q.fail++; else { Q.fail = 0; Q.from = RS; }
+    if (Q.fail >= 2) { next = Q.from; Q.lock = true; }
+    else {
+      Q.was = 0;
+      if (Q.ema > 21 && RS > RSMIN) { next = Math.max(RSMIN, RS * clamp(Math.sqrt(16.7 / Q.ema), 0.7, 0.9)); Q.was = Q.ema; }
+      else if (Q.ema < 17.8 && RS < 1 && !E.on) next = Math.min(1, RS * 1.12);
+      else if (Q.raf < 12 && Q.ema > Q.raf * 1.35) Q.half = true;  // écran 120 Hz et plus que la carte ne suit pas : 60 images régulières valent mieux que 90 en saccades
+    }
+    if (next !== RS) { RS = next; targets(); Q.n = 0; Q.since = now; E.moved = true; if (!Q.lock) store.set("wakey-rs", RS.toFixed(2)); }
   }
   requestAnimationFrame(frame);
 
@@ -623,7 +835,20 @@ void main(){float a=va;if(uLine<.5){vec2 q=gl_PointCoord-.5;float d=length(q);a*
       const o = ctx.createOscillator(); o.type = "sawtooth"; o.frequency.setValueAtTime(40, t); o.frequency.exponentialRampToValueAtTime(320, t + 1.2); const og = ctx.createGain(); og.gain.setValueAtTime(0.0001, t); og.gain.exponentialRampToValueAtTime(0.06, t + 1); og.gain.exponentialRampToValueAtTime(0.0001, t + 2);
       src.connect(f).connect(g).connect(master); o.connect(og).connect(master); src.start(t); o.start(t); o.stop(t + 2.4);
     }
-    return { set, speed, whoosh, get on() { return on; } };
+    /* le décollage : un bip par seconde du compte à rebours, le grondement de la mise à feu, le choc sourd de l'arrivée */
+    function bip(last) {
+      if (!on || !ctx) return;
+      const t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain(); o.type = "sine"; o.frequency.setValueAtTime(last ? 880 : 587, t);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.16, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.34);
+      o.connect(g).connect(master); o.start(t); o.stop(t + 0.4);
+    }
+    function boum(k) {
+      if (!on || !ctx) return;
+      const t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain(); o.type = "sine"; o.frequency.setValueAtTime(130, t); o.frequency.exponentialRampToValueAtTime(28, t + 0.9);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.8 * k, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.5);
+      o.connect(g).connect(master); o.start(t); o.stop(t + 1.6);
+    }
+    return { set, speed, whoosh, bip, boum, get on() { return on; } };
   })();
   onTick.push(e => Sound.speed(clamp(Math.abs(e.v) * 0.9 + e.charge * 0.6 + e.boost, 0, 1)));
   if (window.WAKEY_CALME.sys) {          // l'appareil demande moins d'animations : on propose de remettre le voyage complet
@@ -640,6 +865,12 @@ void main(){float a=va;if(uLine<.5){vec2 q=gl_PointCoord-.5;float d=length(q);a*
     const show = () => { sndBtn.setAttribute("aria-pressed", String(Sound.on)); sndBtn.querySelector("span").textContent = Sound.on ? "Son activé" : "Son coupé"; };
     sndBtn.hidden = false;
     sndBtn.addEventListener("click", () => { Sound.set(!Sound.on); store.set("wakey-son", Sound.on ? "1" : "0"); show(); });
+    /* le son choisi à la dernière visite revient ; les navigateurs ne le laissent partir qu'au premier geste (clic, touche) */
+    if (store.get("wakey-son") === "1" && HOME && !REDUCED) {
+      Sound.set(true);
+      const geste = () => { if (Sound.on) Sound.set(true); };
+      addEventListener("pointerdown", geste, { once: true, passive: true }); addEventListener("keydown", geste, { once: true });
+    }
     show();
   }
 
@@ -656,30 +887,171 @@ void main(){float a=va;if(uLine<.5){vec2 q=gl_PointCoord-.5;float d=length(q);a*
   }
   const stopY = el => { const i = stops.indexOf(el); return i >= 0 ? arrive[i] + (leave[i] - arrive[i]) * 0.02 : 0; };
 
-  /* ---------- « Maintenir pour décoller » ---------- */
-  const hold = $("#launch");
-  if (hold && HOME) {
-    let timer = 0;
-    const done = () => {
-      E.holding = false; E.charge = 0; E.boost = 1; Sound.whoosh();
-      hold.classList.remove("charging"); hold.style.setProperty("--p", "0");
-      document.body.classList.add("launched"); setTimeout(() => document.body.classList.remove("launched"), 2400);
-      if (stops[0]) flyTo(stopY(stops[0]), 2200);
+  /* ---------- Le décollage automatique ----------
+   * À l'ouverture de l'accueil : le soleil se lève derrière la planète, le titre s'allume, 3, 2, 1, mise à feu, le tunnel
+   * d'hyperespace, puis l'arrivée devant la première escale. Rien à toucher, et rien d'autre à faire pendant ces 7 secondes : la
+   * page est masquée et le défilement tenu (seul le bouton du son répond). En venant d'une autre page du site, on arrive déjà en
+   * hyperespace : 2,5 secondes. Pas de décollage pour un lien vers une partie de la page (/#jeux), un retour en arrière, ou
+   * avec « réduire les animations ».
+   * Une seule horloge (t) : la 3D (fx) et les textes (WAAPI, en pause, calés sur t) avancent ensemble, à toute cadence d'image. */
+  const VOL = (() => {
+    const K = { titre: 0.45, compte: 1.3, pas: 0.7, feu: 3.4, tunnel: 4.05, saut: 4.9, sortie: 5.75, fin: 7.5 };
+    const seg = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
+    const out3 = x => 1 - Math.pow(1 - x, 3), outExpo = x => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * x));
+    const bump = (t, at, up, down) => (t < at ? smooth(seg(t, at - up, at)) : Math.exp(-(t - at) / down));
+    const html = document.documentElement, sec = $(".launch"), count = $("#count"), hero = stops[0];
+    let t = 0, seen = 0, run = false, wait = false, dist = 0, sLand = 1, landed = 0, anims = [], marks = [], lockY = 0, guard = 0, bars = null, words = null, title0 = "";
+
+    /* tout ce que la 3D doit savoir à l'instant t */
+    function fx(t) {
+      const c = Math.pow(seg(t, K.compte + 0.5, K.feu), 2), after = t - K.feu, ex = t - K.sortie;
+      const tun = smooth(seg(t, K.feu + 0.22, K.tunnel + 0.2)) * (1 - smooth(seg(t, K.sortie - 0.03, K.sortie + 0.3)));
+      const go = Math.pow(seg(t, K.feu - 0.1, K.tunnel + 0.35), 2), brake = ex > 0 ? Math.exp(-ex * 4.4) : 1;
+      const speed = (c * 0.05 + go) * brake;
+      const flash = Math.max(bump(t, K.feu + 0.05, 0.09, 0.22) * 0.75, bump(t, K.sortie, 0.14, 0.22) * 0.28);
+      const sh2 = ex > 0;
+      return {
+        speed, tun, dist,
+        dy: -25 * (1 - out3(seg(t, 0.1, K.feu))), veil: 1 - smooth(seg(t, K.feu, K.feu + 0.5)) * (1 - smooth(seg(t, K.sortie + 0.5, K.fin))),
+        shake: c * 0.3 + (after > 0 ? Math.exp(-after * 1.7) * 1.15 + 0.22 * go * brake : 0),
+        fov: (1 - c * 0.12) * (1 + 0.75 * smooth(seg(t, K.feu, K.tunnel + 0.2)) * (ex > 0 ? 1 - outExpo(seg(ex, 0, 1.35)) : 1)),
+        warp: clamp(c * 0.25 + go * brake, 0, 1), trait: clamp(c * 0.35 + go * 1.15, 0, 1.15) * (ex > 0 ? Math.exp(-ex * 3.2) : 1), len: 0.05 + 2.7 * go * brake + c * 0.25,
+        hue: seg(t, K.tunnel - 0.3, K.sortie), exit: Math.pow(seg(t, K.tunnel + 0.45, K.sortie + 0.05), 3.2),
+        spin: 0.55 * seg(t, K.feu, K.sortie) + 0.9 * Math.pow(seg(t, K.tunnel, K.sortie), 2), roll: Math.sin(Math.PI * seg(t, K.feu, K.sortie + 0.9)) * -0.16,
+        cx: Math.sin(t * 1.7) * 0.05 * tun, cy: Math.cos(t * 1.3) * 0.035 * tun,
+        zoom: c * 0.035 + bump(t, K.feu + 0.18, 0.2, 0.35) * 0.24 + 0.10 * tun + bump(t, K.sortie, 0.14, 0.22) * 0.30,
+        ab: 0.004 + c * 0.016 + bump(t, K.feu + 0.1, 0.12, 0.5) * 0.05 + 0.030 * tun + bump(t, K.sortie, 0.1, 0.4) * 0.05,
+        shR: sh2 ? out3(seg(ex, 0, 1.15)) * 1.5 : out3(seg(after, 0, 1)) * 1.35, shW: sh2 ? 0.10 + 0.10 * seg(ex, 0, 1) : 0.05 + 0.13 * seg(after, 0, 1),
+        shA: sh2 ? 0.075 * (1 - seg(ex, 0, 1.15)) : after > 0 ? 0.13 * (1 - seg(after, 0, 1)) : 0,
+        flash: K.court ? Math.max(flash, Math.exp(-seen * 5) * 0.8) : flash, expo: K.court ? 1 : smooth(seg(seen, 0, 1.1)), rays: 0.35 + 0.75 * out3(seg(t, 0.2, 2.6)) + c * 0.7,
+        glow: 0.5 + c * 0.35 + 0.18 * tun + bump(t, K.sortie, 0.2, 0.6) * 0.35, strie: (0.55 * out3(seg(t, 0.2, 2)) + c * 0.5 + tun * 0.35) * (1 - smooth(seg(t, K.sortie + 0.5, K.fin))),
+      };
+    }
+    /* où est la caméra sur le trajet : au départ, puis elle s'élance ; à la sortie elle fonce vers l'escale et freine */
+    const place = t => (t < K.saut ? 0.44 * Math.pow(seg(t, K.feu - 0.05, K.tunnel + 0.3), 2.2) : sLand - (sLand - 0.52) * (1 - outExpo(seg(t, K.sortie - 0.12, K.fin))));
+
+    /* l'arrivée : la première escale bien cadrée (son contenu à l'écran, l'astre à côté ou au-dessus) */
+    function landY() {
+      const tag = $(".stop", hero) || hero, box = $(".hero-text", hero) || hero, vh = innerHeight, nav = 76;
+      const free = Math.max(0, vh - nav - box.offsetHeight);
+      return Math.max(0, Math.round(topOf(tag) - (ASPECT < 0.95 ? vh * 0.36 : nav + Math.max(12, free * 0.45))));
+    }
+
+    /* ---- les textes ---- */
+    const A = (el, kf, at, dur, easing, fill) => { if (!el || !el.animate) return; const a = el.animate(kf, { delay: at * 1000, duration: dur * 1000, easing: easing || "linear", fill: fill || "both" }); a.pause(); a.currentTime = 0; anims.push(a); };
+    const SORT = "cubic-bezier(.6,0,.9,.35)";                      // les sorties ne s'appliquent qu'à partir de leur heure (fill forwards)
+    function scene() {
+      const h1 = $("h1", sec), logo = $(".launch-logo", sec), lead = $(".launch-lead", sec), port = ASPECT < 0.95;
+      if (!K.court) {
+        if (!words) {                                              // un mot = un bloc : l'approche des lettres reste celle de la police
+          title0 = h1.innerHTML; h1.setAttribute("aria-label", h1.textContent);
+          h1.innerHTML = h1.textContent.split(" ").map(w => `<span class="mot" aria-hidden="true">${w}</span>`).join(" ");
+          words = $$(".mot", h1);
+        }
+        const cx = innerWidth / 2, cy = innerHeight * 0.5;
+        A(logo, [{ opacity: 0, transform: "scale(.4)" }, { opacity: 1, transform: "none" }], 0.25, 1, "cubic-bezier(.2,1.3,.4,1)");
+        words.forEach((w, i) => {
+          A(w, [{ opacity: 0, transform: "translateY(.42em) scale(.94)", color: "#ff8a2a" }, { opacity: 1, transform: "none", color: "#ffc36b", offset: 0.55 }, { opacity: 1, transform: "none", color: "#ffffff" }], K.titre + i * 0.13, 1.15, "cubic-bezier(.16,.84,.28,1)");
+          const b = w.getBoundingClientRect(), dx = b.left + b.width / 2 - cx, dy = b.top + b.height / 2 - cy, z = 3.4 + i * 0.35;       // à la mise à feu, chaque mot passe de part et d'autre du vaisseau
+          A(w, [{ transform: "none", opacity: 1 }, { opacity: 1, offset: 0.3 }, { opacity: 0, offset: 0.82 }, { transform: `translate3d(${(dx * z).toFixed(0)}px,${(dy * z - 40).toFixed(0)}px,0) scale(${z})`, opacity: 0 }], K.feu + 0.02 + i * 0.02, 0.52, SORT, "forwards");
+        });
+        A(lead, [{ opacity: 0, transform: "translateY(18px)" }, { opacity: 1, transform: "none" }], K.titre + 0.55, 0.9, "cubic-bezier(.16,.84,.28,1)");
+        A(lead, [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(46vh) scale(2.6)" }], K.feu, 0.45, SORT, "forwards");
+        A(logo, [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(-60vh) scale(3.6)" }], K.feu, 0.5, SORT, "forwards");
+        if (count) {
+          A(count, [{ opacity: 0, transform: "scale(.7)" }, { opacity: 1, transform: "none" }], K.compte - 0.35, 0.5, "cubic-bezier(.2,1.3,.4,1)");
+          A(count, [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "scale(5)" }], K.feu, 0.5, "cubic-bezier(.3,.6,.4,1)", "forwards");
+          A($(".p", count), [{ strokeDashoffset: 289.03 }, { strokeDashoffset: 0 }], K.compte, K.feu - K.compte, "cubic-bezier(.5,.1,.7,.9)");
+          $$("b", count).forEach((b, i) => {
+            const at = K.compte + i * K.pas;
+            A(b, [{ opacity: 0, transform: "scale(2.1)" }, { opacity: 1, transform: "none", offset: 0.28 }, { opacity: 1, transform: "none", offset: 0.72 }, { opacity: 0, transform: "scale(.6)" }], at, K.pas, "cubic-bezier(.3,.1,.3,1)");
+          });
+          $$("i", count).forEach((o, i) => A(o, [{ opacity: 0.9, transform: "scale(1)" }, { opacity: 0, transform: "scale(1.95)" }], K.compte + i * K.pas, K.pas * 1.25, "cubic-bezier(.1,.6,.3,1)"));
+        }
+      }
+      // l'arrivée : la première escale s'assemble devant soi, de gauche à droite, pendant que la planète freine
+      const parts = [...$$(".hero-text > *", hero), $(".hero-visual", hero)].filter(Boolean);
+      parts.forEach((el, i) => {
+        const vis = el.classList.contains("hero-visual");
+        A(el, [{ opacity: 0, transform: vis ? `perspective(1200px) translate3d(${port ? 0 : 90}px,30px,-420px) rotateY(${port ? 0 : -22}deg)` : "translateY(34px) scale(1.07)" }, { opacity: 1, offset: 0.6 }, { opacity: 1, transform: vis ? "perspective(1200px) translate3d(0,0,0) rotateY(0deg)" : "none" }],
+          K.sortie + 0.34 + (vis ? 0.12 : i * 0.075), vis ? 1.25 : 0.85, "cubic-bezier(.16,.84,.28,1)");
+      });
+      A($("#nav"), [{ opacity: 0, transform: "translateY(-100%)" }, { opacity: 1, transform: "none" }], K.sortie + 0.75, 0.7, "cubic-bezier(.16,.84,.28,1)");
+      // les bandes de cinéma se referment au lancement et s'ouvrent à l'arrivée
+      if (bars) bars.forEach((b, i) => A(b, [{ transform: "none" }, { transform: `translateY(${i ? 100 : -100}%)` }], K.sortie + 0.25, 0.8, "cubic-bezier(.6,0,.2,1)"));
+    }
+
+    /* ---- la page est tenue pendant le vol ---- */
+    const KEYS = new Set([" ", "ArrowDown", "ArrowUp", "ArrowLeft", "ArrowRight", "PageDown", "PageUp", "Home", "End"]);
+    const stopEv = e => { if (!(e.target.closest && e.target.closest("#sound"))) { e.preventDefault(); e.stopPropagation(); } };
+    const stopKey = e => {
+      if (e.target.closest && e.target.closest("#sound") && (e.key === " " || e.key === "Enter")) return;
+      e.stopImmediatePropagation(); if (KEYS.has(e.key) || (e.key.toLowerCase() === "k" && (e.ctrlKey || e.metaKey))) e.preventDefault();
     };
-    const start = e => {
-      if (e && e.button > 0) return;
-      if (REDUCED) { done(); return; }
-      E.holding = true; hold.classList.add("charging");
-      const t0 = performance.now();
-      cancelAnimationFrame(timer);
-      (function tick(now) { const p = clamp((now - t0) / 1250, 0, 1); hold.style.setProperty("--p", p.toFixed(3)); if (!E.holding) return; if (p >= 1) done(); else timer = requestAnimationFrame(tick); })(t0);
-    };
-    const stop = () => { if (!E.holding) return; E.holding = false; hold.classList.remove("charging"); hold.style.setProperty("--p", "0"); };
-    hold.addEventListener("pointerdown", e => { hold.setPointerCapture && hold.setPointerCapture(e.pointerId); start(e); });
-    hold.addEventListener("pointerup", stop); hold.addEventListener("pointercancel", stop); hold.addEventListener("lostpointercapture", stop);
-    hold.addEventListener("keydown", e => { if ((e.key === " " || e.key === "Enter") && !e.repeat) { e.preventDefault(); start(); } });
-    hold.addEventListener("keyup", e => { if (e.key === " " || e.key === "Enter") stop(); });
-    hold.addEventListener("contextmenu", e => e.preventDefault());
+    const stopScroll = () => { if (Math.abs(scrollY - lockY) > 1) scrollTo({ top: lockY, behavior: "instant" }); };
+    const OPT = { passive: false, capture: true };
+    function hold(on) {
+      const f = on ? addEventListener : removeEventListener;
+      f("wheel", stopEv, OPT); f("touchmove", stopEv, OPT); f("click", stopEv, OPT); f("keydown", stopKey, true); f("scroll", stopScroll, { passive: true });
+    }
+    const jump = y => { lockY = y; scrollTo({ top: y, behavior: "instant" }); };
+
+    function start(mode, now) {
+      if (!fxOk || !sec || !hero || E.on) return false;
+      K.court = mode === "court";
+      window.WAKEY_VOL = true; html.classList.remove("arrive", "jump"); html.classList.add("decollage"); html.classList.remove("escale");
+      if (!bars) { bars = ["haut", "bas"].map(c => { const d = document.createElement("div"); d.className = "vol-bande " + c; d.setAttribute("aria-hidden", "true"); document.body.append(d); return d; }); }
+      hold(true); jump(0);
+      E.on = true; run = false; wait = true; landed = 0; dist = 0; t = K.court ? K.tunnel + 0.2 : 0; seen = 0;
+      marks = K.court ? [] : [[K.compte, () => Sound.bip()], [K.compte + K.pas, () => Sound.bip()], [K.compte + 2 * K.pas, () => Sound.bip(true)], [K.feu - 0.12, () => { Sound.boum(1); Sound.whoosh(); }]];
+      marks.push([K.sortie - 0.02, () => Sound.boum(0.7)]);
+      clearTimeout(guard); E.fx = fx(t);
+      const go = () => { if (wait) { wait = false; anims.forEach(a => a.cancel()); anims = []; scene(); run = true; prev = performance.now(); } };
+      if (now) { go(); return true; }
+      // « quand la page est chargée » : polices et images là, la carte graphique prête ; au pire 2,5 secondes
+      const loaded = document.readyState === "complete" ? Promise.resolve() : new Promise(r => addEventListener("load", r, { once: true }));
+      Promise.race([Promise.all([loaded, document.fonts ? document.fonts.ready : 0]), new Promise(r => setTimeout(r, 2500))]).then(go);
+      return true;
+    }
+    function land() {                                              // au cœur du tunnel, sans que rien ne se voie : la page passe à la première escale
+      landed = 1; html.classList.add("escale"); measure(); jump(landY()); sLand = targetS();
+    }
+    function end() {
+      if (!E.on) return;
+      if (!landed) land();
+      E.on = run = wait = false; E.fx = null; E.charge = 0; E.boost = 0; E.v = 0; E.s = targetS(); E.moved = true;
+      hold(false); clearTimeout(guard);
+      html.classList.remove("decollage", "escale"); anims.forEach(a => a.cancel()); anims = [];
+      sec.style.translate = "";
+      if (words) { const h1 = $("h1", sec); h1.innerHTML = title0; h1.removeAttribute("aria-label"); words = null; }
+      window.WAKEY_VOL = false; dispatchEvent(new Event("wakey:pose"));
+    }
+    function step(dt) {
+      if (!E.on) return false;
+      seen += dt; if (run) t += dt;
+      if (t >= K.fin) { end(); return false; }
+      if (!landed && t >= K.saut) { land(); }
+      while (marks.length && t >= marks[0][0]) marks.shift()[1]();
+      E.fx = fx(t); dist += E.fx.speed * dt * 3.1; E.fx.dist = dist;
+      E.s = place(t); E.v = 0; E.charge = E.fx.warp; E.boost = 0;
+      anims.forEach(a => { a.currentTime = t * 1000; });
+      const k = E.fx.shake * (t < K.saut ? 1 : 0) * 5; sec.style.translate = k > 0.05 ? `${(Math.sin(t * 83) * k).toFixed(2)}px ${(Math.sin(t * 97 + 1) * k).toFixed(2)}px` : "";
+      if (run && !guard) guard = setTimeout(() => { if (!document.hidden) end(); }, 16000);      // garde-fou : un appareil à bout de souffle n'est jamais bloqué
+      return true;
+    }
+    return { start, step, end, K, fx, get t() { return t; }, seek(x) { while (t < x - 1e-6 && E.on) step(Math.min(1 / 60, x - t)); }, get wait() { return wait; } };
+  })();
+  E.step = dt => VOL.step(dt);
+  if (WARP.launch) {
+    if ("scrollRestoration" in history) { history.scrollRestoration = "manual"; addEventListener("pagehide", () => { history.scrollRestoration = "auto"; }); }
+    if (!VOL.start(WARP.launch)) { sansVol(); draw(performance.now()); }
+  }
+  /* « Revoir le décollage » ; avec « réduire les animations », le même bouton remet le voyage complet sur ce navigateur */
+  const again = $("#launch");
+  if (again && HOME) {
+    if (REDUCED) again.textContent = "✨ Lancer le voyage complet";
+    if (REDUCED || fxOk) again.hidden = false;
+    again.addEventListener("click", () => { if (REDUCED) { store.set("wakey-effets", "1"); scrollTo(0, 0); location.reload(); } else VOL.start("long", true); });
   }
 
   /* ---------- le trajet (à droite) : toutes les escales, la position du vaisseau ---------- */
@@ -706,7 +1078,8 @@ void main(){float a=va;if(uLine<.5){vec2 q=gl_PointCoord-.5;float d=length(q);a*
   }
 
   /* pour filmer ou tester la page (?film) : arrêter la boucle et dessiner une position précise du voyage */
-  if (/[?&]film\b/.test(location.search)) window.__espace = { E, draw, measure, targetS, marks: () => ({ arrive, leave, endY }), onTick };
+  if (/[?&]film\b/.test(location.search)) E.paused = true;
+  if (E.paused) window.__espace = { E, draw, measure, targetS, VOL, taille: () => ({ W, H, px, RS, sw, sh }), marks: () => ({ arrive, leave, endY }), onTick };
 })();
 
 /* ---------- Le curseur, sur toutes les pages ----------
@@ -731,7 +1104,7 @@ void main(){float a=va;if(uLine<.5){vec2 q=gl_PointCoord-.5;float d=length(q);a*
   const sparks = [], waves = [];
   const PLASMA = [98, 228, 255], NEBU = [255, 79, 216], SUN = [255, 200, 110];
   const mix = (a, b, k) => a.map((v, i) => Math.round(v + (b[i] - v) * k));
-  const INTERACTIVE = "a[href],button,summary,label[for],select,[role=button],[role=tab],[data-palette],.game,.subject,.launch-hold";
+  const INTERACTIVE = "a[href],button,summary,label[for],select,[role=button],[role=tab],[data-palette],.game,.subject";
   const TEXT = "input:not([type=button]):not([type=submit]):not([type=checkbox]):not([type=radio]):not([type=range]),textarea,[contenteditable=''],[contenteditable=true]";
 
   function spark(x, y, vx, vy, life, big) {
@@ -789,14 +1162,8 @@ void main(){float a=va;if(uLine<.5){vec2 q=gl_PointCoord-.5;float d=length(q);a*
     }
     const k = 1 - Math.exp(-dt * 16);
     R.x += (tx - R.x) * k; R.y += (ty - R.y) * k;
-    const charging = hover && hover.classList && hover.classList.contains("charging");
     dot.style.transform = `translate3d(${P.x}px,${P.y}px,0)`;
     ring.style.transform = `translate3d(${R.x}px,${R.y}px,0)`;
-    ring.classList.toggle("charge", Boolean(charging));
-    if (charging && Math.random() < 0.5) {                   // « Maintenir pour décoller » : la poussière est aspirée vers le centre
-      const a = Math.random() * Math.PI * 2, r = 60 + Math.random() * 40;
-      spark(P.x + Math.cos(a) * r, P.y + Math.sin(a) * r, -Math.cos(a) * r * 2.2, -Math.sin(a) * r * 2.2, 0.42, false);
-    }
     // la poussière d'étoiles et les ondes
     g.setTransform(px, 0, 0, px, 0, 0);
     g.clearRect(0, 0, W, H);
@@ -822,7 +1189,7 @@ void main(){float a=va;if(uLine<.5){vec2 q=gl_PointCoord-.5;float d=length(q);a*
       g.beginPath(); g.arc(w.x, w.y, 6 + e * 58, 0, 6.2832); g.stroke();
     }
     g.globalCompositeOperation = "source-over";
-    const settled = Math.abs(tx - R.x) < 0.3 && Math.abs(ty - R.y) < 0.3 && !sparks.length && !waves.length && !charging;
+    const settled = Math.abs(tx - R.x) < 0.3 && Math.abs(ty - R.y) < 0.3 && !sparks.length && !waves.length;
     if (settled) { running = false; return; }
     requestAnimationFrame(loop);
   }

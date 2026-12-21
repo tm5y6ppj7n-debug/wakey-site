@@ -17,7 +17,12 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/fira-400.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="fonts/orbite-700.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="style.css?v=4c1011fb">
+<link rel="stylesheet" href="style.css?v=af70f562">
+<script>/* le décollage automatique (espace.js) se décide avant le premier affichage, pour que la page n'apparaisse pas avant lui */
+(function(){var h=document.documentElement,r=matchMedia("(prefers-reduced-motion: reduce)").matches,n=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0],m="long";
+try{if(localStorage.getItem("wakey-effets")==="1")r=false;if(sessionStorage.getItem("wakey-saut")==="1")m="court"}catch(e){}
+if(r||!/^(#(top)?)?$/.test(location.hash)||(n&&n.type==="back_forward"))m="";
+window.WAKEY_DECOLLAGE=m;if(m){h.classList.add("decollage");setTimeout(function(){if(!window.WAKEY_VOL)h.classList.remove("decollage")},8000)}})()</script>
 <!--ADSENSE--><!--/ADSENSE-->
 </head>
 <body class="home">
@@ -44,11 +49,13 @@
     <img class="launch-logo" src="logo.png" alt="" width="96" height="96">
     <h1 id="t-launch">Votre serveur Discord, en orbite.</h1>
     <p class="launch-lead">Modération, musique, niveaux, tickets, soirées jeux, cours et guides : tout gravite autour de <span data-bot-name>Wakey</span>, le bot Discord tout-en-un.</p>
-    <button class="launch-hold" id="launch" type="button" aria-describedby="launch-help">
-      <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/><circle class="p" cx="50" cy="50" r="46"/></svg>
-      <span>Maintenir<br>pour décoller</span>
-    </button>
-    <p class="launch-alt" id="launch-help">Reste appuyé sur le bouton, ou fais défiler la page. <a href="#" data-invite>Ajouter Wakey à Discord</a></p>
+    <div class="launch-foot">
+      <div class="launch-cta">
+        <a href="#" class="btn primary lg" data-invite>Ajouter Wakey à Discord</a>
+        <button class="btn ghost lg" id="launch" type="button" hidden>Revoir le décollage</button>
+      </div>
+      <div class="launch-count" id="count" aria-hidden="true"><i></i><i></i><i></i><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/><circle class="p" cx="50" cy="50" r="46"/></svg><b>3</b><b>2</b><b>1</b></div>
+    </div>
   </section>
 
   <section class="hero" id="bord" data-stop="Le poste de bord" data-body="relais">
@@ -508,8 +515,8 @@
   </div>
   <p class="legal">© <span id="year"></span> <span data-bot-name>Wakey</span> · Non affilié à Discord Inc.</p>
 </footer>
-<script src="data.js?v=4c1011fb"></script>
-<script src="espace.js?v=4c1011fb"></script>
-<script src="script.js?v=4c1011fb"></script>
+<script src="data.js?v=af70f562"></script>
+<script src="espace.js?v=af70f562"></script>
+<script src="script.js?v=af70f562"></script>
 </body>
 </html>

@@ -331,7 +331,9 @@ function toast(text) {
   }
   chips.forEach(c => c.addEventListener("click", () => { touched = true; run(c.dataset.demo); }));
   feed.scrollTop = feed.scrollHeight;
-  if (!REDUCED) setTimeout(() => { if (!touched && !document.hidden) run("osi"); }, 2600);       // une commande se joue seule, pour montrer comment ça marche
+  // une commande se joue seule, pour montrer comment ça marche (une fois arrivé, si la page s'ouvre sur le décollage)
+  const seule = ms => setTimeout(() => { if (!touched && !document.hidden) run("osi"); }, ms);
+  if (!REDUCED) { if (window.WAKEY_VOL) addEventListener("wakey:pose", () => seule(700), { once: true }); else seule(2600); }
 })();
 
 /* ---------- Visite des modules ---------- */
