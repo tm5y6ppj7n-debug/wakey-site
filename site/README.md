@@ -12,8 +12,10 @@ Sur Discord, le salon 🎖️┃call-of-duty (catégorie 🧭 GUIDE) renvoie ver
 
 ## L'accueil : « le voyage »
 L'accueil est un voyage dans le système Wakey (`espace.js`, du WebGL écrit à la main, sans bibliothèque) :
-- **le départ** (`<section class="launch">`) : la planète de départ, le soleil Wakey qui se lève derrière (le logo). Le bouton
-  « Maintenir pour décoller » (`#launch`) charge le saut : les étoiles s'étirent, puis la page file vers la première escale ;
+- **le départ** (`<section class="launch">`) : la planète de départ, le soleil Wakey qui se lève derrière (le logo), et **le
+  décollage automatique** (`VOL` dans `espace.js`) : dès que la page est chargée, lever de soleil, 3, 2, 1, mise à feu, tunnel
+  d'hyperespace, puis arrivée devant la première escale. 7,5 secondes (`K` : toutes les heures de la séquence) ; pendant ce
+  temps la page est masquée et le défilement tenu, seul le bouton du son répond. « Revoir le décollage » (`#launch`) le relance ;
 - **une escale par section** : `<section … data-stop="La planète Savoir" data-body="savoir">` et, en tête, son repère
   `<p class="stop"><span class="stop-n">03</span><span class="stop-name">La planète Savoir</span></p>`. `data-body` choisit
   l'astre (voir `BODIES` et `viewOf` dans `espace.js`). Chaque escale commence par un grand vide : la caméra voyage pendant
@@ -26,20 +28,29 @@ chaque page arrive en sortant de l'hyperespace (les étoiles freinent, le conten
 autre page du site lance le saut : le contenu file vers toi, les étoiles s'étirent, un éclair, et la page suivante arrive en
 pleine vitesse (`sessionStorage` « wakey-saut »). La page visée est préchargée au survol du lien. Rien de tout ça avec
 « réduire les animations », ni pour les liens externes, les ancres de la même page et les fichiers.
+Sur l'accueil, c'est le décollage qui fait l'entrée. Il est décidé par le petit script en tête d'`index.html`, avant le premier
+affichage (`html.decollage`, `window.WAKEY_DECOLLAGE`) : `long` à l'ouverture ou au rechargement, `court` (2,5 secondes, on est
+déjà dans le tunnel) en venant d'une autre page du site, et rien pour un lien vers une partie de la page (`/#jeux`), un retour en
+arrière, ou avec « réduire les animations » (le bouton devient alors « Lancer le voyage complet »). Garde-fous : sans WebGL la
+page s'affiche normalement, le chargement est attendu 2,5 secondes au plus, et la page est toujours rendue au bout de 16 secondes.
+Une seule horloge (`t`) règle la 3D (`fx(t)`) et les textes (animations WAAPI en pause, calées sur `t`). À la fin, l'événement
+`wakey:pose` part (la démo du chat l'attend).
 
-**Rendu en pleine définition** : la scène se dessine à la taille réelle de l'écran (FHD, 1440p, 4K, jusqu'à 2x sur les écrans
-Retina). Le ciel lointain (Voie lactée, nébuleuses, galaxie) est calculé une seule fois dans un cubemap au chargement ; les
+**Rendu en pleine définition** : l'image a la taille réelle de l'écran, et au moins 1920 pixels de long (Full HD) même sur un
+petit écran ou un téléphone, 4K au plus. Le ciel lointain (Voie lactée, nébuleuses, galaxie) est calculé une seule fois dans un cubemap au chargement ; les
 étoiles fines, les astres et le trou noir sont calculés à chaque pixel, puis un halo (bloom) entoure les lumières. Si la
-carte graphique n'arrive pas à suivre, la définition baisse un peu (jusqu'à la moitié) et remonte dès que possible.
+carte graphique n'arrive pas à suivre, seul le fond (ciel, astres) est calculé plus petit (jusqu'à la moitié) puis reprécisé ;
+les étoiles, les traits de vitesse et les effets restent à pleine définition, et le fond remonte dès que possible. La mesure ne se
+fait que pendant qu'on dessine en continu (jamais au repos), et la valeur est gardée (`localStorage` « wakey-rs »).
 
 **Le curseur** (souris seulement) : un point de lumière sous la souris, un anneau qui le suit et s'agrandit sur les liens et
-les boutons (attiré vers leur centre), une traînée de poussière d'étoiles, une onde et des étincelles au clic, et l'anneau
-qui tourne en pointillés pendant « Maintenir pour décoller ». Le vrai curseur revient dans les champs de texte.
+les boutons (attiré vers leur centre), une traînée de poussière d'étoiles, une onde et des étincelles au clic. Le vrai curseur revient dans les champs de texte.
 
 Sur les autres pages, `espace.js` dessine seulement le ciel (galaxie, nébuleuses, étoiles en 3D), qui glisse avec la lecture et
 ne se redessine que quand on fait défiler. Sans WebGL, le ciel de secours en CSS (`body::before`, `body::after`) reste affiché.
 Avec « réduire les animations » (réglage du système), rien ne bouge tout seul : la caméra suit seulement le défilement, sans
-traînées d'étoiles. Pour tester ou filmer une position précise : ajouter `?film` à l'adresse, puis `__espace` dans la console.
+traînées d'étoiles. Pour tester ou filmer une position précise : ajouter `?film` à l'adresse (la boucle est arrêtée),
+puis `__espace` dans la console : `__espace.VOL.seek(4.6); __espace.draw(performance.now())` montre le décollage à 4,6 secondes.
 
 ## L'identité : « le système Wakey »
 L'espace profond (`#050314`), trois lumières : le **plasma** `#62e4ff` (liens, repères), la **nébuleuse** `#ff4fd8` (accents),

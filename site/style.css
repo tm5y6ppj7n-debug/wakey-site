@@ -98,27 +98,51 @@ kbd{white-space:nowrap;font-family:var(--mono);font-size:.72rem;color:var(--mute
 .btn.outline{background:rgba(22,8,15,.86);color:var(--hi)}.btn.outline:hover{transform:translateY(-2px);background:var(--ink)}
 .btn:active{transform:translateY(0)}
 
-/* ===== Le départ : plein écran, « Maintenir pour décoller » ===== */
+/* ===== Le départ : plein écran, puis le décollage automatique (espace.js : VOL) ===== */
 .launch{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:120px 24px clamp(40px,8vh,90px);gap:22px}
 .launch-logo{width:68px;height:68px;border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.18),0 0 60px rgba(255,178,36,.35)}
-.launch h1{font-size:clamp(3.1rem,9.4vw,9rem);line-height:.92;letter-spacing:-.045em;max-width:12ch;text-wrap:balance;color:var(--hi);text-shadow:0 4px 60px rgba(5,3,20,.6)}
+.launch h1{font-size:clamp(2.6rem,min(9.4vw,13.4vh),9rem);line-height:.92;letter-spacing:-.045em;max-width:12ch;text-wrap:balance;color:var(--hi);text-shadow:0 4px 60px rgba(5,3,20,.6)}
+.launch .mot{display:inline-block}
 .launch-lead{max-width:46ch;font-size:clamp(1.05rem,1.6vw,1.22rem);color:var(--text-2);text-shadow:0 1px 18px rgba(5,3,20,.9)}
-.launch-hold{--p:0;position:relative;width:138px;height:138px;margin-top:10px;border:0;border-radius:50%;background:rgba(var(--deep),.35);color:var(--hi);font:600 .82rem/1.2 var(--body);letter-spacing:.01em;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:transform .25s cubic-bezier(.3,1.4,.5,1),background .25s}
-.launch-hold svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
-.launch-hold circle{fill:none;stroke:rgba(255,255,255,.28);stroke-width:1.2}
-.launch-hold circle.p{stroke:var(--plasma);stroke-width:3;stroke-linecap:round;stroke-dasharray:289.03;stroke-dashoffset:calc(289.03 * (1 - var(--p)));filter:drop-shadow(0 0 6px rgba(98,228,255,.8))}
-.launch-hold::before{content:"";position:absolute;inset:-14px;border-radius:50%;border:1px solid rgba(98,228,255,.25);animation:orbit-pulse 2.6s ease-out infinite}
-.launch-hold:hover{background:rgba(var(--deep),.55)}
-.launch-hold.charging{transform:scale(.94);background:rgba(98,228,255,.12);animation:rumble .09s linear infinite}
-.launch-hold.charging::before{animation:none;opacity:0}
-.launch-alt{font-size:.92rem;color:var(--muted)}
-.launch-alt a{color:var(--plasma);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(98,228,255,.4)}
-.launch-alt a:hover{text-decoration-color:currentColor}
-body.launched .launch>*{animation:lift-off 1.1s cubic-bezier(.6,0,.4,1) both}
-@keyframes orbit-pulse{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.35);opacity:0}}
-@keyframes rumble{25%{translate:-1px .5px}50%{translate:1px -.5px}75%{translate:-.5px -1px}}
-@keyframes lift-off{40%{opacity:1}to{opacity:0;transform:scale(1.12);filter:blur(6px)}}
-html.calme .launch-hold::before,html.calme .launch-hold.charging{animation:none}html.calme body.launched .launch>*{animation:none}
+.launch-foot{display:grid;place-items:center;min-height:148px;margin-top:4px}
+.launch-foot>*{grid-area:1/1}
+.launch-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.launch-cta .btn.ghost{background:rgba(var(--deep),.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+/* le compte à rebours : l'anneau se remplit, une onde à chaque chiffre ; il n'existe que pendant le décollage */
+.launch-count{display:none;position:relative;width:132px;height:132px;place-items:center;border-radius:50%;background:radial-gradient(circle,rgba(var(--deep),.62) 55%,rgba(var(--deep),.2));font:700 3.6rem/1 var(--poster);letter-spacing:-.04em;color:var(--hi)}
+.launch-count svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
+.launch-count circle{fill:none;stroke:rgba(255,255,255,.22);stroke-width:1.2}
+.launch-count circle.p{stroke:var(--soleil);stroke-width:3.4;stroke-linecap:round;stroke-dasharray:289.03;stroke-dashoffset:289.03}
+.launch-count b{grid-area:1/1;opacity:0;text-shadow:0 0 34px rgba(255,178,36,.75)}
+.launch-count i{position:absolute;inset:4%;border-radius:50%;border:2px solid var(--soleil);opacity:0}
+html.decollage .launch-count{display:grid}
+html.decollage:not(.escale) .launch{height:100vh;height:100svh;min-height:0;justify-content:center;padding:calc(8.5vh + 10px) 24px calc(8.5vh + 30px);gap:clamp(10px,2vh,22px)}
+html.decollage .launch{overflow:hidden;overflow:clip}                    /* les mots qui filent hors de l'écran n'élargissent pas la page */
+@media(max-height:820px){
+  html.decollage:not(.escale) .launch-logo{width:50px;height:50px}
+  html.decollage:not(.escale) .launch-count{width:104px;height:104px;font-size:2.8rem}
+  html.decollage:not(.escale) .launch-foot{min-height:108px}
+}
+@media(max-height:700px){html.decollage:not(.escale) .launch h1{font-size:min(9.4vw,11.4vh)}}
+@media(max-height:560px){html.decollage:not(.escale) :is(.launch-logo,.launch-lead){display:none}}
+html.decollage .launch-cta{visibility:hidden}
+
+/* pendant le vol : l'écran entier est à la scène, rien d'autre n'est là ni ne se clique, et la page ne défile pas */
+html.decollage{scrollbar-width:none;overscroll-behavior:none}
+html.decollage::-webkit-scrollbar{display:none}
+html.decollage body{touch-action:none;-webkit-user-select:none;user-select:none}
+html.decollage :is(.nav,.route,.footer,.ticker,.toast,.effets-btn,main>:not(.launch)){visibility:hidden}
+html.decollage #sky{opacity:0}html.decollage.has-sky #sky{opacity:1}
+html.decollage .launch :is(.launch-logo,h1,.launch-lead,.launch-count){opacity:0}
+html.decollage .launch h1:has(.mot){opacity:1}html.decollage .launch .mot{opacity:0;will-change:transform,opacity}
+html.decollage .sound{z-index:460}
+/* l'escale : le contenu de la première étape est là, il s'assemble pendant que la planète freine */
+html.decollage.escale{scrollbar-width:auto}html.decollage.escale::-webkit-scrollbar{display:block}
+html.decollage.escale :is(.nav,main>.hero){visibility:visible}html.decollage.escale .launch{visibility:hidden}
+html.decollage.escale main>.hero{pointer-events:none}
+.vol-bande{position:fixed;left:0;right:0;height:8.5vh;z-index:450;background:#020109;pointer-events:none;visibility:hidden}
+.vol-bande.haut{top:0}.vol-bande.bas{bottom:0}
+html.decollage .vol-bande{visibility:visible}
 
 /* ===== Le poste de bord : la démo en direct ===== */
 .hero{position:relative;overflow-x:clip;max-width:1240px;margin:0 auto;padding:clamp(120px,46vh,520px) 24px 72px;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:56px;align-items:center}
@@ -1055,7 +1079,5 @@ html.curseur .curseur-point,html.curseur .curseur-anneau{opacity:1}
 .curseur-anneau.vise{width:58px;height:58px;margin:-29px 0 0 -29px;border-color:var(--plasma);background:rgba(98,228,255,.08);box-shadow:0 0 22px -4px rgba(98,228,255,.7)}
 .curseur-anneau.presse{width:24px;height:24px;margin:-12px 0 0 -12px;border-color:#fff}
 .curseur-anneau.vise.presse{width:44px;height:44px;margin:-22px 0 0 -22px}
-.curseur-anneau.charge{width:96px;height:96px;margin:-48px 0 0 -48px;border-style:dashed;border-color:var(--plasma);animation:curseur-tourne 1.2s linear infinite}
 html.curseur-texte .curseur-point,html.curseur-texte .curseur-anneau,html.curseur-dehors .curseur-point,html.curseur-dehors .curseur-anneau{opacity:0}
-@keyframes curseur-tourne{to{rotate:360deg}}
 html.calme .curseur-point,html.calme .curseur-anneau,html.calme .curseur-poussiere{display:none}@media(hover:none){.curseur-point,.curseur-anneau,.curseur-poussiere{display:none}}

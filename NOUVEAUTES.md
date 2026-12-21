@@ -1,5 +1,4 @@
-- Site : le voyage dans l'espace reste complet même quand l'appareil demande de réduire les animations (bouton ✨ Effets en bas à gauche pour le rallumer)
-- Site : plus de publicité automatique sur l'accueil, qui cassait le trajet dans l'espace
-- Politique au 21 décembre : budgets 2027 définitivement adoptés le 18 décembre, décision attendue sur les dates de la présidentielle, Gabriel Attal renonce à la primaire
-- Guides : Fortnite (Sprite gelé le 24 décembre, mise à jour 44.20 le 8 janvier) et Modern Warfare 4 (Saison 2 attendue début janvier)
-- Cours d'EMC : la fin du parcours des budgets 2027 et le rôle du Conseil constitutionnel
+- Le site décolle tout seul à l'ouverture : lever de soleil, compte à rebours, mise à feu, tunnel d'hyperespace, puis arrivée devant la première planète
+- Image en Full HD au minimum (jusqu'à la 4K), sur PC comme sur téléphone, et plus fluide
+- Planètes plus détaillées : vents, tempête, rotation lente
+- Nouveau son du décollage (bouton en bas à gauche)
