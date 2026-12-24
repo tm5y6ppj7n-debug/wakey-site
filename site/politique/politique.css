@@ -122,3 +122,5 @@
 .po-avg th,.po-avg td{color:var(--muted)!important}
 @media (max-width:600px){.po-hist li{grid-template-columns:1fr}}
 .po-date{white-space:nowrap;color:var(--muted);font-size:.88rem}
+/* téléphone : les tableaux tiennent dans l'écran, sans couper les chiffres (la barre, qui répète le nombre, disparaît) */
+@media (max-width:600px){.po-table{min-width:0;font-size:.82rem}.po-table th,.po-table td{padding:8px 5px}.po-table thead .n{white-space:normal}.po-table .po-col-bar{display:none}}

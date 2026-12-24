@@ -1,4 +1,5 @@
-- Le site décolle tout seul à l'ouverture : lever de soleil, compte à rebours, mise à feu, tunnel d'hyperespace, puis arrivée devant la première planète
-- Image en Full HD au minimum (jusqu'à la 4K), sur PC comme sur téléphone, et plus fluide
-- Planètes plus détaillées : vents, tempête, rotation lente
-- Nouveau son du décollage (bouton en bas à gauche)
+- Politique : la présidentielle est avancée aux 11 et 25 avril 2027, avec le nouveau calendrier (inscription sur les listes jusqu'au 5 mars)
+- Politique : les recours sur les budgets 2027 au Conseil constitutionnel, et le dernier sondage
+- Guides : Sprites gelés de Fortnite, Verdansk repoussé à la Saison 2 de Warzone, Noël dans GTA Online, dernier correctif de Minecraft Bedrock
+- Cours d'EMC à jour des nouvelles dates de l'élection
+- Sur téléphone, les tableaux de la page Politique ne coupent plus les chiffres
