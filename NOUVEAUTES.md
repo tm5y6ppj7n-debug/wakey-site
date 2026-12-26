@@ -1,5 +1,5 @@
-- Politique : la présidentielle est avancée aux 11 et 25 avril 2027, avec le nouveau calendrier (inscription sur les listes jusqu'au 5 mars)
-- Politique : les recours sur les budgets 2027 au Conseil constitutionnel, et le dernier sondage
-- Guides : Sprites gelés de Fortnite, Verdansk repoussé à la Saison 2 de Warzone, Noël dans GTA Online, dernier correctif de Minecraft Bedrock
-- Cours d'EMC à jour des nouvelles dates de l'élection
-- Sur téléphone, les tableaux de la page Politique ne coupent plus les chiffres
+- Politique au 26 décembre : les nouveaux recours sur les budgets 2027 devant le Conseil constitutionnel, et les crédits des ministères mis en réserve
+- Heartopia : Whimsy Business Wave (gérer son complexe de vacances) et les fêtes, jusqu'au compte à rebours du Nouvel An
+- Once Human, Satisfactory, GTA VI et Call of Duty : les derniers correctifs et ce qui est vraiment annoncé
+- Minecraft : Deep Freeze (26.4) partout, et comment lire les numéros de version
+- Tous les guides et cours revérifiés
