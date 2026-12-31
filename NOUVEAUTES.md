@@ -1,2 +1,4 @@
-- Page Politique : les deux budgets 2027 sont validés pour l'essentiel par le Conseil constitutionnel (30 décembre) et publiés au Journal officiel (31 décembre) ; la « taxe lapin » est censurée
-- Cours d'EMC : l'exemple sur le 49.3 et le Conseil constitutionnel est complété
+- Guides de jeux revérifiés le 31 décembre : Cyberpunk 2077 (correctif 2.51), House Flipper 2, Supermarket Together, Green Hell, Outlast Trials, Satisfactory, Sons of the Forest, Saints Row et It Takes Two
+- House Flipper 2 : le DLC Animaux est repoussé au 11 février 2027, la page est corrigée
+- Supermarket Together : une nouvelle page pour les mises à jour (The Big One, Tiny, événement d'hiver)
+- Les fiches de cours et les pages d'information affichent maintenant la vraie date de leur dernière modification
