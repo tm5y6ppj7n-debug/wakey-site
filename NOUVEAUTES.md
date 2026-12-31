@@ -1,8 +1,2 @@
-- Page Politique au 30 décembre : onze recours sur les budgets 2027, décision du Conseil constitutionnel attendue ce jour, et les prochains rendez-vous des candidats en janvier
-- Fortnite : Sauron et l'Anneau unique le 31 décembre, et le spectacle du Nouvel An
-- GTA Online : la dernière semaine des fêtes, jusqu'au 6 janvier ; GTA VI : le point sur les correctifs
-- Modern Warfare 4 et Warzone : Saison 2 attendue le 6 ou le 7 janvier
-- Minecraft : le premier drop de 2027 (disque à lancer) et Dungeons sur iPhone et iPad
-- Heartopia, Once Human, Les Sims 4 et Valheim : les nouveautés de fin d'année
-- Cours : le SMIC au 1er janvier 2027 et le nouveau bulletin de paie
-- Chaque guide affiche maintenant sa propre date de vérification
+- Page Politique : les deux budgets 2027 sont validés pour l'essentiel par le Conseil constitutionnel (30 décembre) et publiés au Journal officiel (31 décembre) ; la « taxe lapin » est censurée
+- Cours d'EMC : l'exemple sur le 49.3 et le Conseil constitutionnel est complété
