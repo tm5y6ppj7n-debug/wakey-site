@@ -1,4 +1,3 @@
-- Guides de jeux revérifiés le 31 décembre : Cyberpunk 2077 (correctif 2.51), House Flipper 2, Supermarket Together, Green Hell, Outlast Trials, Satisfactory, Sons of the Forest, Saints Row et It Takes Two
-- House Flipper 2 : le DLC Animaux est repoussé au 11 février 2027, la page est corrigée
-- Supermarket Together : une nouvelle page pour les mises à jour (The Big One, Tiny, événement d'hiver)
-- Les fiches de cours et les pages d'information affichent maintenant la vraie date de leur dernière modification
+- Site : les effets sont complets pour tout le monde, sans rien à régler
+- Site : le son est activé par défaut et part à ton premier geste ; le bouton en bas à gauche le coupe pour de bon, et il se tait quand la page est cachée
+- Site : sur téléphone, le bouton qui coupe les effets est de nouveau lisible

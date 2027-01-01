@@ -17,10 +17,10 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/fira-400.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="fonts/orbite-700.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="style.css?v=41798152">
+<link rel="stylesheet" href="style.css?v=7965f40d">
 <script>/* le décollage automatique (espace.js) se décide avant le premier affichage, pour que la page n'apparaisse pas avant lui */
-(function(){var h=document.documentElement,r=matchMedia("(prefers-reduced-motion: reduce)").matches,n=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0],m="long";
-try{if(localStorage.getItem("wakey-effets")==="1")r=false;if(sessionStorage.getItem("wakey-saut")==="1")m="court"}catch(e){}
+(function(){var h=document.documentElement,r=false,n=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0],m="long";
+try{r=localStorage.getItem("wakey-effets")==="0";if(sessionStorage.getItem("wakey-saut")==="1")m="court"}catch(e){}
 if(r||!/^(#(top)?)?$/.test(location.hash)||(n&&n.type==="back_forward"))m="";
 window.WAKEY_DECOLLAGE=m;if(m){h.classList.add("decollage");setTimeout(function(){if(!window.WAKEY_VOL)h.classList.remove("decollage")},8000)}})()</script>
 <!--ADSENSE--><!--/ADSENSE-->
@@ -515,8 +515,8 @@ window.WAKEY_DECOLLAGE=m;if(m){h.classList.add("decollage");setTimeout(function(
   </div>
   <p class="legal">© <span id="year"></span> <span data-bot-name>Wakey</span> · Non affilié à Discord Inc.</p>
 </footer>
-<script src="data.js?v=41798152"></script>
-<script src="espace.js?v=41798152"></script>
-<script src="script.js?v=41798152"></script>
+<script src="data.js?v=7965f40d"></script>
+<script src="espace.js?v=7965f40d"></script>
+<script src="script.js?v=7965f40d"></script>
 </body>
 </html>

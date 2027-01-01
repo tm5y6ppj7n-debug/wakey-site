@@ -192,8 +192,9 @@ Le site et les applis partagent la même identité : **le système Wakey**, un v
 une scène 3D (WebGL écrit à la main, dans `site/espace.js`) fait avancer une caméra d'un astre à l'autre au fil du
 défilement : chaque partie du site est une escale (planète gazeuse, planète à anneaux, station, soleil Wakey, nébuleuse,
 amas d'étoiles, lune de glace, trou noir). À l'ouverture, le décollage part tout seul (lever de
-soleil, compte à rebours, tunnel d'hyperespace, environ 7 secondes), en Full HD au minimum ; il ne se joue pas quand
-l'appareil demande de réduire les animations. Les autres
+soleil, compte à rebours, tunnel d'hyperespace, environ 7 secondes), en Full HD au minimum. Les effets
+sont complets et le son est activé par défaut (il part au premier geste, comme les navigateurs l'exigent) : un bouton coupe
+le son, et un autre coupe les effets si l'appareil demande de réduire les animations. Les autres
 pages sont sous le même ciel étoilé, chaque rubrique avec sa lumière. Les polices (Wakey Orbite, dérivée de TeX Gyre
 Adventor sous licence GUST, et Fira Sans sous licence SIL Open Font License) sont **hébergées avec le site et les applis**
 (`site/fonts/`, `windows/fonts/`, `android/…/res/font/`) : aucune requête vers Google Fonts. L'appli Linux embarque

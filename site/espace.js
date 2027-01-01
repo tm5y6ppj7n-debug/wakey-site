@@ -6,21 +6,21 @@
  * - Toutes les autres pages : le même ciel étoilé, qui glisse doucement avec la lecture.
  * Rendu : l'image fait au moins 1920 pixels de long (Full HD), jusqu'à la 4K selon l'écran. Les étoiles, les traits de vitesse et
  * les effets sont toujours dessinés à cette taille ; seul le fond (ciel, astres) peut être calculé un peu plus petit puis
- * reprécisé, quand la carte graphique ne tient pas 60 images par seconde. Sans WebGL, le ciel de secours en CSS reste affiché. « Réduire les animations » : rien ne
- * bouge tout seul, la caméra suit seulement le défilement, sans warp. Le son est synthétisé (aucun fichier) et coupé par défaut. */
+ * reprécisé, quand la carte graphique ne tient pas 60 images par seconde. Sans WebGL, le ciel de secours en CSS reste affiché. Effets coupés (bouton) : rien ne
+ * bouge tout seul, la caméra suit seulement le défilement, sans warp. Le son est synthétisé (aucun fichier) et activé par défaut :
+ * il part au premier geste, comme les navigateurs l'exigent, et un bouton le coupe pour de bon. */
 /* ---------- Entrée et passage d'une page à l'autre ----------
  * Chaque page arrive en sortant de l'hyperespace : les étoiles freinent, le contenu se pose (CSS : html.arrive).
  * Un lien vers une autre page du site : le contenu file vers toi, les étoiles s'étirent, un éclair, et la page suivante
- * arrive à son tour en pleine vitesse (html.arrive.jump). Rien de tout ça avec « réduire les animations ». */
-/* « Réduire les animations » de l'appareil (Windows : effets d'animation coupés, iPhone : réduire les animations) : le voyage
- * devient sobre. Le bouton « ✨ Effets » (en bas à gauche, montré seulement dans ce cas) remet le voyage complet sur ce
- * navigateur (localStorage wakey-effets) ; il se recoupe d'un clic. */
+ * arrive à son tour en pleine vitesse (html.arrive.jump). Rien de tout ça quand les effets sont coupés. */
+/* Les effets sont complets par défaut, sur tous les appareils. Si l'appareil demande de réduire les animations (Windows : effets
+ * d'animation coupés, iPhone : réduire les animations), un bouton « Couper les effets » est montré en bas à gauche : le voyage
+ * devient sobre sur ce navigateur (localStorage wakey-effets = 0), et le même bouton les remet. */
 window.WAKEY_CALME = (function () {
-  let force = false; try { force = localStorage.getItem("wakey-effets") === "1"; } catch (e) { /* stockage indisponible */ }
+  let reduced = false; try { reduced = localStorage.getItem("wakey-effets") === "0"; } catch (e) { /* stockage indisponible */ }
   const sys = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const reduced = sys && !force;
   document.documentElement.classList.add(reduced ? "calme" : "mouvement");
-  return { sys, force, reduced };
+  return { sys, reduced };
 })();
 window.WAKEY_WARP = (function () {
   "use strict";
@@ -802,7 +802,7 @@ void main(){float a=va;if(uLine<.5){vec2 q=gl_PointCoord-.5;float d=length(q);a*
   }
   requestAnimationFrame(frame);
 
-  /* ---------- le son : un bourdonnement d'espace et le souffle de la vitesse (synthétisés, coupés par défaut) ---------- */
+  /* ---------- le son : un bourdonnement d'espace et le souffle de la vitesse (synthétisés, activés par défaut) ---------- */
   const Sound = (() => {
     let ctx = null, master = null, wind = null, windF = null, on = false;
     function build() {
@@ -848,16 +848,18 @@ void main(){float a=va;if(uLine<.5){vec2 q=gl_PointCoord-.5;float d=length(q);a*
       g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.8 * k, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.5);
       o.connect(g).connect(master); o.start(t); o.stop(t + 1.6);
     }
-    return { set, speed, whoosh, bip, boum, get on() { return on; } };
+    /* page cachée (autre onglet, téléphone verrouillé) : silence, et ça reprend au retour */
+    document.addEventListener("visibilitychange", () => { if (!ctx) return; if (document.hidden) ctx.suspend(); else if (on) ctx.resume(); });
+    return { set, speed, whoosh, bip, boum, get on() { return on; }, get live() { return Boolean(ctx) && ctx.state === "running"; } };
   })();
   onTick.push(e => Sound.speed(clamp(Math.abs(e.v) * 0.9 + e.charge * 0.6 + e.boost, 0, 1)));
-  if (window.WAKEY_CALME.sys) {          // l'appareil demande moins d'animations : on propose de remettre le voyage complet
+  if (window.WAKEY_CALME.sys || REDUCED) {          // l'appareil demande moins d'animations : les effets se coupent d'un clic (et se remettent)
     const fx = document.createElement("button");
-    fx.type = "button"; fx.className = "sound effets-btn"; fx.setAttribute("aria-pressed", String(window.WAKEY_CALME.force));
+    fx.type = "button"; fx.className = "sound effets-btn"; fx.setAttribute("aria-pressed", String(!REDUCED));
     fx.innerHTML = '<span aria-hidden="true" class="fx-ico">✨</span><span class="fx-txt"></span>';
-    fx.querySelector(".fx-txt").textContent = window.WAKEY_CALME.force ? "Effets complets" : "Activer les effets";
-    fx.title = window.WAKEY_CALME.force ? "Revenir au voyage sobre (réglage « réduire les animations » de l'appareil)" : "Ton appareil demande de réduire les animations : touche pour retrouver le voyage complet";
-    fx.addEventListener("click", () => { store.set("wakey-effets", window.WAKEY_CALME.force ? "0" : "1"); location.reload(); });
+    fx.querySelector(".fx-txt").textContent = REDUCED ? "Activer les effets" : "Couper les effets";
+    fx.title = REDUCED ? "Retrouver le voyage complet" : "Passer au voyage sobre, presque sans mouvement"; fx.setAttribute("aria-label", "Effets visuels complets");
+    fx.addEventListener("click", () => { store.set("wakey-effets", REDUCED ? "1" : "0"); location.reload(); });
     document.body.append(fx);
   }
   const sndBtn = $("#sound");
@@ -865,11 +867,13 @@ void main(){float a=va;if(uLine<.5){vec2 q=gl_PointCoord-.5;float d=length(q);a*
     const show = () => { sndBtn.setAttribute("aria-pressed", String(Sound.on)); sndBtn.querySelector("span").textContent = Sound.on ? "Son activé" : "Son coupé"; };
     sndBtn.hidden = false;
     sndBtn.addEventListener("click", () => { Sound.set(!Sound.on); store.set("wakey-son", Sound.on ? "1" : "0"); show(); });
-    /* le son choisi à la dernière visite revient ; les navigateurs ne le laissent partir qu'au premier geste (clic, touche) */
-    if (store.get("wakey-son") === "1" && HOME && !REDUCED) {
-      Sound.set(true);
-      const geste = () => { if (Sound.on) Sound.set(true); };
-      addEventListener("pointerdown", geste, { once: true, passive: true }); addEventListener("keydown", geste, { once: true });
+    /* activé par défaut, sauf si tu l'as coupé (ou si les effets sont coupés). Les navigateurs ne le laissent partir qu'au premier
+     * geste : on essaie à chaque clic, doigt levé ou touche jusqu'à ce qu'il parte. Le bouton du son, lui, ne fait que le couper. */
+    const son = store.get("wakey-son");
+    if (HOME && (son === "1" || (son !== "0" && !REDUCED)) && Sound.set(true)) {
+      const GESTES = ["pointerdown", "pointerup", "touchend", "click", "keydown"], fini = () => { for (const g of GESTES) removeEventListener(g, geste, true); };
+      const geste = e => { if (!Sound.on || Sound.live) { fini(); return; } if (e.target instanceof Node && sndBtn.contains(e.target)) return; Sound.set(true); };
+      for (const g of GESTES) addEventListener(g, geste, { capture: true, passive: true });
     }
     show();
   }
@@ -892,7 +896,7 @@ void main(){float a=va;if(uLine<.5){vec2 q=gl_PointCoord-.5;float d=length(q);a*
    * d'hyperespace, puis l'arrivée devant la première escale. Rien à toucher, et rien d'autre à faire pendant ces 7 secondes : la
    * page est masquée et le défilement tenu (seul le bouton du son répond). En venant d'une autre page du site, on arrive déjà en
    * hyperespace : 2,5 secondes. Pas de décollage pour un lien vers une partie de la page (/#jeux), un retour en arrière, ou
-   * avec « réduire les animations ».
+   * quand les effets sont coupés.
    * Une seule horloge (t) : la 3D (fx) et les textes (WAAPI, en pause, calés sur t) avancent ensemble, à toute cadence d'image. */
   const VOL = (() => {
     const K = { titre: 0.45, compte: 1.3, pas: 0.7, feu: 3.4, tunnel: 4.05, saut: 4.9, sortie: 5.75, fin: 7.5 };
@@ -1046,7 +1050,7 @@ void main(){float a=va;if(uLine<.5){vec2 q=gl_PointCoord-.5;float d=length(q);a*
     if ("scrollRestoration" in history) { history.scrollRestoration = "manual"; addEventListener("pagehide", () => { history.scrollRestoration = "auto"; }); }
     if (!VOL.start(WARP.launch)) { sansVol(); draw(performance.now()); }
   }
-  /* « Revoir le décollage » ; avec « réduire les animations », le même bouton remet le voyage complet sur ce navigateur */
+  /* « Revoir le décollage » ; quand les effets sont coupés, le même bouton remet le voyage complet sur ce navigateur */
   const again = $("#launch");
   if (again && HOME) {
     if (REDUCED) again.textContent = "✨ Lancer le voyage complet";
