@@ -1,3 +1,4 @@
-- Site : les effets sont complets pour tout le monde, sans rien à régler
-- Site : le son est activé par défaut et part à ton premier geste ; le bouton en bas à gauche le coupe pour de bon, et il se tait quand la page est cachée
-- Site : sur téléphone, le bouton qui coupe les effets est de nouveau lisible
+- Politique au 2 janvier 2027 : derniers vœux d'Emmanuel Macron, nouveau projet de loi sur les réseaux sociaux avant 15 ans, calendrier de janvier
+- Guides : Sauron dans toutes les parties de Fortnite, Once Human 3.2.4 (Unknown Rift), packs gratuits des Sims 4, Heartopia, GTA VI, Saison 2 de Modern Warfare 4, Minecraft
+- Chaque série de guides affiche sa vraie date de vérification
+- Cours : réseaux sociaux et âge minimum (EMC), SMIC et bulletin de paie 2027

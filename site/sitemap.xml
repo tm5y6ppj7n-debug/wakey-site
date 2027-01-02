@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://wakey-bot.fr/</loc><lastmod>2027-01-01</lastmod><priority>1.0</priority></url>
-  <url><loc>https://wakey-bot.fr/cours/</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
-  <url><loc>https://wakey-bot.fr/cours/reseau/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/</loc><lastmod>2027-01-02</lastmod><priority>1.0</priority></url>
+  <url><loc>https://wakey-bot.fr/cours/</loc><lastmod>2027-01-02</lastmod><priority>0.9</priority></url>
+  <url><loc>https://wakey-bot.fr/cours/reseau/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/cours/reseau/reseau-intro.html</loc><lastmod>2026-11-02</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/reseau/topologies.html</loc><lastmod>2026-11-02</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/reseau/debit-latence.html</loc><lastmod>2026-11-02</lastmod><priority>0.6</priority></url>
@@ -38,7 +38,7 @@
   <url><loc>https://wakey-bot.fr/cours/reseau/vpn.html</loc><lastmod>2026-11-02</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/reseau/proxy.html</loc><lastmod>2026-11-02</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/reseau/diagnostic.html</loc><lastmod>2026-11-02</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/cours/systeme/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/cours/systeme/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/cours/systeme/linux.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/systeme/arborescence.html</loc><lastmod>2026-11-02</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/systeme/permissions.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
@@ -51,7 +51,7 @@
   <url><loc>https://wakey-bot.fr/cours/systeme/apt.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/systeme/pipes.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/systeme/powershell.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/cours/securite/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/cours/securite/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/cours/securite/cia.html</loc><lastmod>2026-11-02</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/securite/moindre-privilege.html</loc><lastmod>2026-11-02</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/securite/chiffrement.html</loc><lastmod>2026-11-02</lastmod><priority>0.6</priority></url>
@@ -64,7 +64,7 @@
   <url><loc>https://wakey-bot.fr/cours/securite/phishing.html</loc><lastmod>2026-11-02</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/securite/malware.html</loc><lastmod>2026-11-02</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/securite/sauvegarde-321.html</loc><lastmod>2026-11-02</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/cours/dev/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/cours/dev/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/cours/dev/binaire.html</loc><lastmod>2026-11-02</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/dev/variables-types.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/dev/structures-donnees.html</loc><lastmod>2026-11-02</lastmod><priority>0.6</priority></url>
@@ -77,7 +77,7 @@
   <url><loc>https://wakey-bot.fr/cours/dev/api-rest.html</loc><lastmod>2026-11-02</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/dev/json.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/dev/sql.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/cours/materiel/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/cours/materiel/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/cours/materiel/cpu.html</loc><lastmod>2026-11-02</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/materiel/ram.html</loc><lastmod>2026-11-02</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/materiel/gpu.html</loc><lastmod>2026-11-02</lastmod><priority>0.6</priority></url>
@@ -88,7 +88,7 @@
   <url><loc>https://wakey-bot.fr/cours/materiel/alimentation.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/materiel/refroidissement.html</loc><lastmod>2026-11-02</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/materiel/ecran-hz.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/cours/maths/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/cours/maths/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/cours/maths/ensembles-intervalles.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/maths/identites-remarquables.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/maths/puissances-racines.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
@@ -137,7 +137,7 @@
   <url><loc>https://wakey-bot.fr/cours/maths/pgcd-bezout-gauss.html</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/maths/matrices-graphes.html</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/maths/statistiques-deux-variables.html</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/cours/physique/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/cours/physique/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/cours/physique/constitution-matiere.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/physique/mole-quantite-matiere.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/physique/concentration-dilution.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
@@ -167,7 +167,7 @@
   <url><loc>https://wakey-bot.fr/cours/physique/energie-conversion-thermique.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/physique/photon-niveaux-energie.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/physique/radioactivite.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/cours/svt/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/cours/svt/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/cours/svt/cellule-vivant.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/svt/adn-genes-chromosomes.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/svt/expression-genetique.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
@@ -185,7 +185,7 @@
   <url><loc>https://wakey-bot.fr/cours/svt/climat-passe-futur.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/svt/ecosysteme-services.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/svt/plante-domestiquee.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/cours/francais/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/cours/francais/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/cours/francais/classes-fonctions.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/francais/phrase-complexe.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/francais/conjugaison.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
@@ -203,7 +203,7 @@
   <url><loc>https://wakey-bot.fr/cours/francais/commentaire-compose.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/francais/dissertation-litteraire.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/francais/explication-lineaire-oral.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/cours/histgeo/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/cours/histgeo/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/cours/histgeo/antiquite-athenes-rome.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/histgeo/moyen-age-mediterranee.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/histgeo/renaissance-decouvertes.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
@@ -229,7 +229,7 @@
   <url><loc>https://wakey-bot.fr/cours/histgeo/mers-oceans-mondialisation.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/histgeo/puissances-territoires-tensions.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/histgeo/union-europeenne-geo.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/cours/philo/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/cours/philo/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/cours/philo/conscience-inconscient.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/philo/autrui-desir.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/philo/existence-temps.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
@@ -253,7 +253,7 @@
   <url><loc>https://wakey-bot.fr/cours/philo/explication-texte-philo.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/philo/reperes-philo.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/philo/auteurs-chronologie.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/cours/anglais/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/cours/anglais/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/cours/anglais/present-simple-continu.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/anglais/preterit-present-perfect.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/anglais/futur-formes.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
@@ -278,7 +278,7 @@
   <url><loc>https://wakey-bot.fr/cours/anglais/llcer-anglais.html</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/anglais/amc-anglais-monde-contemporain.html</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/anglais/epreuves-specialites-anglais.html</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/cours/espagnollv/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/cours/espagnollv/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/cours/espagnollv/raconter-au-passe.html</loc><lastmod>2026-12-13</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/espagnollv/subjonctif-emplois.html</loc><lastmod>2026-12-13</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/espagnollv/hypothese-concordance.html</loc><lastmod>2026-12-13</lastmod><priority>0.6</priority></url>
@@ -288,7 +288,7 @@
   <url><loc>https://wakey-bot.fr/cours/espagnollv/vocabulaire-themes-espagnol.html</loc><lastmod>2026-12-13</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/espagnollv/argumenter-espagnol.html</loc><lastmod>2026-12-13</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/espagnollv/methode-espagnol-lycee.html</loc><lastmod>2026-12-13</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/cours/allemandlv/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/cours/allemandlv/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/cours/allemandlv/subordonnees.html</loc><lastmod>2026-12-13</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/allemandlv/raconter-au-passe-allemand.html</loc><lastmod>2026-12-13</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/allemandlv/relatives.html</loc><lastmod>2026-12-13</lastmod><priority>0.6</priority></url>
@@ -300,7 +300,7 @@
   <url><loc>https://wakey-bot.fr/cours/allemandlv/vocabulaire-themes-allemand.html</loc><lastmod>2026-12-13</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/allemandlv/argumenter-allemand.html</loc><lastmod>2026-12-13</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/allemandlv/methode-allemand-lycee.html</loc><lastmod>2026-12-13</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/cours/ses/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/cours/ses/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/cours/ses/production-entreprise.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/ses/revenus-consommation.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/ses/marche-prix.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
@@ -322,7 +322,7 @@
   <url><loc>https://wakey-bot.fr/cours/ses/democratie-vote.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/ses/engagement-politique.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/ses/outils-statistiques-ses.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/cours/methodes/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/cours/methodes/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/cours/methodes/organiser-revisions.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/methodes/memoire-techniques.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/methodes/prise-notes-lecture.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
@@ -338,7 +338,7 @@
   <url><loc>https://wakey-bot.fr/cours/methodes/methodes-maths-redaction.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/methodes/methodes-histoire-geo.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/methodes/methodes-ses-bac.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/cours/ensci/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/cours/ensci/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/cours/ensci/elements-chimiques-nucleosynthese.html</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/ensci/cristaux-cellule.html</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/ensci/rayonnement-solaire.html</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
@@ -350,7 +350,7 @@
   <url><loc>https://wakey-bot.fr/cours/ensci/energies-electricite.html</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/ensci/biodiversite-evolution-populations.html</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/ensci/evolution-humaine-ia.html</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/cours/emc/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/cours/emc/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/cours/emc/principes-republique.html</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/emc/laicite.html</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/emc/democratie-institutions.html</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
@@ -358,10 +358,10 @@
   <url><loc>https://wakey-bot.fr/cours/emc/justice.html</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/emc/citoyennete-vote.html</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/emc/discriminations-egalite.html</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/cours/emc/information-esprit-critique.html</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
+  <url><loc>https://wakey-bot.fr/cours/emc/information-esprit-critique.html</loc><lastmod>2027-01-02</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/emc/union-europeenne.html</loc><lastmod>2026-12-08</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/cours/emc/vie-politique-2027.html</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/cours/nsi/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/cours/emc/vie-politique-2027.html</loc><lastmod>2027-01-02</lastmod><priority>0.6</priority></url>
+  <url><loc>https://wakey-bot.fr/cours/nsi/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/cours/nsi/representation-nombres.html</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/nsi/texte-booleens.html</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/nsi/types-construits.html</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
@@ -381,7 +381,7 @@
   <url><loc>https://wakey-bot.fr/cours/nsi/diviser-pour-regner.html</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/nsi/programmation-dynamique.html</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/nsi/bac-nsi.html</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/cours/hggsp/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/cours/hggsp/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/cours/hggsp/democratie.html</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/hggsp/puissances.html</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/hggsp/frontieres.html</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
@@ -394,7 +394,7 @@
   <url><loc>https://wakey-bot.fr/cours/hggsp/environnement.html</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/hggsp/connaissance.html</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/hggsp/methode-hggsp.html</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/cours/hlp/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/cours/hlp/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/cours/hlp/art-de-la-parole.html</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/hlp/autorite-parole.html</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/hlp/decouverte-monde.html</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
@@ -403,7 +403,7 @@
   <url><loc>https://wakey-bot.fr/cours/hlp/expressions-sensibilite.html</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/hlp/humanite-en-question.html</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/hlp/methode-hlp.html</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/cours/si/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/cours/si/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/cours/si/demarche-ingenieur.html</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/si/sysml.html</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/si/chaines-puissance-information.html</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
@@ -412,27 +412,27 @@
   <url><loc>https://wakey-bot.fr/cours/si/signaux-numeriques.html</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/si/programmation-microcontroleur.html</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/si/methode-si.html</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/cours/arts/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/cours/arts/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/cours/arts/enseignements-arts.html</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/arts/analyser-oeuvre.html</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/arts/courants-artistiques.html</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/arts/arts-plastiques-pratique.html</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/arts/musique-cinema-theatre.html</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/arts/epreuve-arts.html</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/cours/eppcs/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/cours/eppcs/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/cours/eppcs/presentation-eppcs.html</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/eppcs/filieres-energetiques.html</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/eppcs/entrainement.html</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/eppcs/sport-sante.html</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/eppcs/sport-societe.html</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/cours/lca/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/cours/lca/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/cours/lca/pourquoi-lca.html</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/lca/etymologie.html</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/lca/declinaisons-latines.html</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/lca/verbes-latins.html</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/lca/mythologie.html</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/lca/cites-antiques.html</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/cours/espagnol/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/cours/espagnol/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/cours/espagnol/prononciation.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/espagnol/saluer-presenter.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/espagnol/nombres-heure-dates.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
@@ -454,7 +454,7 @@
   <url><loc>https://wakey-bot.fr/cours/espagnol/communiquer-quotidien.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/espagnol/faux-amis.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/espagnol/methode-apprendre.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/cours/allemand/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/cours/allemand/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/cours/allemand/prononciation.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/allemand/saluer-presenter.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/allemand/nombres-heure-dates.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
@@ -475,7 +475,7 @@
   <url><loc>https://wakey-bot.fr/cours/allemand/communiquer-quotidien.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/allemand/faux-amis.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/allemand/methode-apprendre.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/cours/colfrancais/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/cours/colfrancais/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/cours/colfrancais/classes-mots.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/colfrancais/fonctions-phrase.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/colfrancais/temps-verbes.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
@@ -483,7 +483,7 @@
   <url><loc>https://wakey-bot.fr/cours/colfrancais/figures-style.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/colfrancais/comprendre-texte.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/colfrancais/redaction.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/cours/colmaths/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/cours/colmaths/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/cours/colmaths/relatifs.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/colmaths/priorites-fractions.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/colmaths/puissances.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
@@ -494,7 +494,7 @@
   <url><loc>https://wakey-bot.fr/cours/colmaths/thales-trigo.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/colmaths/stats-probas.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/colmaths/fonctions.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/cours/colhistgeo/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/cours/colhistgeo/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/cours/colhistgeo/revolution-empire.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/colhistgeo/premiere-guerre.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/colhistgeo/totalitarismes.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
@@ -502,7 +502,7 @@
   <url><loc>https://wakey-bot.fr/cours/colhistgeo/guerre-froide.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/colhistgeo/espaces-urbains.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/colhistgeo/republique-valeurs.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/cours/colsciences/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/cours/colsciences/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/cours/colsciences/etats-matiere.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/colsciences/atomes-reactions.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/colsciences/energie-electricite.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
@@ -511,32 +511,32 @@
   <url><loc>https://wakey-bot.fr/cours/colsciences/corps-sante.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/colsciences/evolution-geologie.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/colsciences/techno-projet.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/cours/colanglais/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/cours/colanglais/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/cours/colanglais/present-simple-be-ing.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/colanglais/preterit.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/colanglais/futur-modaux.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/colanglais/comparer-decrire.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/colanglais/oral-ecrit-anglais.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/cours/colespagnol/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/cours/colespagnol/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/cours/colespagnol/se-presenter.html</loc><lastmod>2026-12-13</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/colespagnol/present-gustar.html</loc><lastmod>2026-12-13</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/colespagnol/ser-estar-hay.html</loc><lastmod>2026-12-13</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/colespagnol/diphtongues-irreguliers.html</loc><lastmod>2026-12-13</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/colespagnol/futur-obligation.html</loc><lastmod>2026-12-13</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/colespagnol/passe-indefinido.html</loc><lastmod>2026-12-13</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/cours/colallemand/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/cours/colallemand/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/cours/colallemand/se-presenter.html</loc><lastmod>2026-12-13</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/colallemand/genre-articles.html</loc><lastmod>2026-12-13</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/colallemand/present-verbe-deuxieme.html</loc><lastmod>2026-12-13</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/colallemand/accusatif-possessifs.html</loc><lastmod>2026-12-13</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/colallemand/modaux.html</loc><lastmod>2026-12-13</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/colallemand/parfait.html</loc><lastmod>2026-12-13</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/cours/brevet/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/cours/brevet/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/cours/brevet/brevet-regles.html</loc><lastmod>2026-12-01</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/brevet/brevet-oral.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/brevet/reviser-brevet.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/brevet/apres-3e.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/cours/stmg/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/cours/stmg/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/cours/stmg/serie-stmg.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/stmg/organisation-finalites.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/stmg/decision-strategie.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
@@ -545,26 +545,26 @@
   <url><loc>https://wakey-bot.fr/cours/stmg/droit-sources-contrat.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/stmg/economie-marche.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/stmg/specifiques-terminale.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/cours/sti2d/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/cours/sti2d/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/cours/sti2d/serie-sti2d.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/sti2d/demarche-projet.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/sti2d/developpement-durable-acv.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/sti2d/chaines-energie-information.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/sti2d/materiaux-structures.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/sti2d/enseignements-specifiques-sti2d.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/cours/st2s/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/cours/st2s/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/cours/st2s/serie-st2s.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/st2s/sante-publique-indicateurs.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/st2s/protection-sociale.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/st2s/demarche-etude-stss.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/st2s/physiopathologie-bases.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/cours/stl/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/cours/stl/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/cours/stl/serie-stl.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/stl/biomolecules-enzymes.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/stl/microbiologie-securite.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/stl/mesure-incertitudes.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/stl/dosages-titrages.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/cours/techno/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/cours/techno/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/cours/techno/serie-std2a.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/techno/demarche-design.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/techno/serie-sthr.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
@@ -573,7 +573,7 @@
   <url><loc>https://wakey-bot.fr/cours/techno/agroecologie.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/techno/serie-s2tmd.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/techno/spectacle-vivant.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/cours/commerce/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/cours/commerce/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/cours/commerce/etapes-vente.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/commerce/besoins-motivations.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/commerce/argumentation.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
@@ -589,7 +589,7 @@
   <url><loc>https://wakey-bot.fr/cours/commerce/commerce-omnicanal.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/commerce/droit-consommation.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/commerce/metiers-formations.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/cours/melec/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/cours/melec/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/cours/melec/grandeurs-electriques.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/melec/courant-alternatif.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/melec/mesures.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
@@ -606,46 +606,46 @@
   <url><loc>https://wakey-bot.fr/cours/melec/energies-renouvelables-irve.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/melec/reseaux-communicants.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/melec/metier-formations.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/cours/pse/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/cours/pse/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/cours/pse/pse-epreuve.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/pse/risques-professionnels.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/pse/accident-travail-secours.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/pse/sante-hygiene-vie.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/pse/environnement-consommation.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/cours/ecogestion/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/cours/ecogestion/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/cours/ecogestion/entreprise-environnement.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/ecogestion/contrat-travail.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/cours/ecogestion/remuneration-paie.html</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://wakey-bot.fr/cours/ecogestion/remuneration-paie.html</loc><lastmod>2027-01-02</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/ecogestion/representation-salaries.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/ecogestion/creer-entreprise.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/cours/agora/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/cours/agora/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/cours/agora/agora-metier.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/agora/devis-facture-tva.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/agora/courrier-archivage.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/cours/agora/paie-administration.html</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/cours/assp/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/cours/agora/paie-administration.html</loc><lastmod>2027-01-02</lastmod><priority>0.6</priority></url>
+  <url><loc>https://wakey-bot.fr/cours/assp/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/cours/assp/assp-metier.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/assp/besoins-personne.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/assp/hygiene-prevention-infections.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/assp/alimentation-animation.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/cours/cuisine/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/cours/cuisine/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/cours/cuisine/haccp-hygiene.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/cuisine/taillages-cuissons.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/cuisine/brigade-organisation.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/cuisine/service-salle.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/cours/auto/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/cours/auto/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/cours/auto/atelier-securite-entretien.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/auto/moteur-quatre-temps.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/auto/freinage.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/auto/electricite-diagnostic.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/cours/etudessup/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/cours/etudessup/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/cours/etudessup/apres-bac-filieres.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/etudessup/reussir-premiere-annee.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/etudessup/ects-semestres.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/etudessup/notes-partiels.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/etudessup/stage-alternance-cv.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/etudessup/memoire-rapport.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/cours/supmaths/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/cours/supmaths/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/cours/supmaths/logique-raisonnements.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/supmaths/ensembles-applications.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/supmaths/complexes.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
@@ -654,43 +654,43 @@
   <url><loc>https://wakey-bot.fr/cours/supmaths/equations-differentielles.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/supmaths/matrices-systemes.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/supmaths/algebre-lineaire.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/cours/compta/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/cours/compta/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/cours/compta/bilan.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/compta/compte-resultat.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/compta/partie-double.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/compta/tva.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/compta/amortissements.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/compta/sig-seuil.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/cours/droit/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/cours/droit/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/cours/droit/hierarchie-normes.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/droit/organisation-juridictionnelle.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/droit/contrat.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/droit/responsabilite-civile.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/cours/droit/cas-pratique.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/cours/seconde.html</loc><lastmod>2027-01-01</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/cours/premiere.html</loc><lastmod>2027-01-01</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/cours/terminale.html</loc><lastmod>2027-01-01</lastmod><priority>0.6</priority></url>
+  <url><loc>https://wakey-bot.fr/cours/seconde.html</loc><lastmod>2027-01-02</lastmod><priority>0.6</priority></url>
+  <url><loc>https://wakey-bot.fr/cours/premiere.html</loc><lastmod>2027-01-02</lastmod><priority>0.6</priority></url>
+  <url><loc>https://wakey-bot.fr/cours/terminale.html</loc><lastmod>2027-01-02</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/a-propos.html</loc><lastmod>2026-11-26</lastmod><priority>0.3</priority></url>
   <url><loc>https://wakey-bot.fr/contact.html</loc><lastmod>2026-11-18</lastmod><priority>0.3</priority></url>
   <url><loc>https://wakey-bot.fr/methode.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/privacy.html</loc><lastmod>2027-01-01</lastmod><priority>0.3</priority></url>
-  <url><loc>https://wakey-bot.fr/politique/</loc><lastmod>2026-12-31</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wakey-bot.fr/politique/rn/</loc><lastmod>2026-12-31</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wakey-bot.fr/politique/renaissance/</loc><lastmod>2026-12-31</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wakey-bot.fr/politique/modem/</loc><lastmod>2026-12-31</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wakey-bot.fr/politique/lfi/</loc><lastmod>2026-12-31</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wakey-bot.fr/politique/ps/</loc><lastmod>2026-12-31</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wakey-bot.fr/politique/lr/</loc><lastmod>2026-12-31</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wakey-bot.fr/politique/horizons/</loc><lastmod>2026-12-31</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wakey-bot.fr/politique/ecologistes/</loc><lastmod>2026-12-31</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wakey-bot.fr/politique/udr/</loc><lastmod>2026-12-31</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wakey-bot.fr/politique/pcf/</loc><lastmod>2026-12-31</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wakey-bot.fr/politique/udi/</loc><lastmod>2026-12-31</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wakey-bot.fr/politique/dlf/</loc><lastmod>2026-12-31</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wakey-bot.fr/politique/lo/</loc><lastmod>2026-12-31</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wakey-bot.fr/politique/ne/</loc><lastmod>2026-12-31</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wakey-bot.fr/politique/reconquete/</loc><lastmod>2026-12-31</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wakey-bot.fr/spotify/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/politique/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/politique/rn/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/politique/renaissance/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/politique/modem/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/politique/lfi/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/politique/ps/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/politique/lr/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/politique/horizons/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/politique/ecologistes/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/politique/udr/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/politique/pcf/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/politique/udi/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/politique/dlf/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/politique/lo/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/politique/ne/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/politique/reconquete/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/spotify/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/minecraft/</loc><lastmod>2026-12-01</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/terms.html</loc><lastmod>2026-11-02</lastmod><priority>0.3</priority></url>
   <url><loc>https://wakey-bot.fr/guides/call-of-duty/call-of-duty-2003/</loc><lastmod>2026-11-06</lastmod><priority>0.8</priority></url>
@@ -798,9 +798,9 @@
   <url><loc>https://wakey-bot.fr/guides/call-of-duty/modern-warfare-2019/campagne.html</loc><lastmod>2026-11-06</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/guides/call-of-duty/modern-warfare-2019/multijoueur.html</loc><lastmod>2026-11-06</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/guides/call-of-duty/call-of-duty-mobile/</loc><lastmod>2026-11-06</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wakey-bot.fr/guides/call-of-duty/warzone/</loc><lastmod>2026-12-30</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wakey-bot.fr/guides/call-of-duty/warzone/battle-royale.html</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/guides/call-of-duty/warzone/autres.html</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://wakey-bot.fr/guides/call-of-duty/warzone/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/guides/call-of-duty/warzone/battle-royale.html</loc><lastmod>2027-01-02</lastmod><priority>0.6</priority></url>
+  <url><loc>https://wakey-bot.fr/guides/call-of-duty/warzone/autres.html</loc><lastmod>2027-01-02</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/guides/call-of-duty/warzone/verdansk.html</loc><lastmod>2026-11-03</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/guides/call-of-duty/modern-warfare-2-campaign-remastered/</loc><lastmod>2026-11-06</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/guides/call-of-duty/black-ops-cold-war/campagne.html</loc><lastmod>2026-11-06</lastmod><priority>0.6</priority></url>
@@ -839,23 +839,23 @@
   <url><loc>https://wakey-bot.fr/guides/call-of-duty/black-ops-7/totenreich.html</loc><lastmod>2026-11-02</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/guides/call-of-duty/black-ops-7/kowakujo.html</loc><lastmod>2026-11-02</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/guides/call-of-duty/black-ops-7/rex-infernus.html</loc><lastmod>2026-11-02</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/guides/call-of-duty/modern-warfare-4/</loc><lastmod>2026-12-30</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wakey-bot.fr/guides/call-of-duty/modern-warfare-4/campagne.html</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/guides/call-of-duty/modern-warfare-4/dmz.html</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/guides/call-of-duty/modern-warfare-4/saisons.html</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/guides/call-of-duty/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wakey-bot.fr/guides/call-of-duty/zombies.html</loc><lastmod>2027-01-01</lastmod><priority>0.6</priority></url>
+  <url><loc>https://wakey-bot.fr/guides/call-of-duty/modern-warfare-4/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/guides/call-of-duty/modern-warfare-4/campagne.html</loc><lastmod>2027-01-02</lastmod><priority>0.6</priority></url>
+  <url><loc>https://wakey-bot.fr/guides/call-of-duty/modern-warfare-4/dmz.html</loc><lastmod>2027-01-02</lastmod><priority>0.6</priority></url>
+  <url><loc>https://wakey-bot.fr/guides/call-of-duty/modern-warfare-4/saisons.html</loc><lastmod>2027-01-02</lastmod><priority>0.6</priority></url>
+  <url><loc>https://wakey-bot.fr/guides/call-of-duty/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/guides/call-of-duty/zombies.html</loc><lastmod>2027-01-02</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/guides/minecraft/minecraft-classic/</loc><lastmod>2026-11-06</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/guides/minecraft/minecraft-classic/histoire.html</loc><lastmod>2026-11-06</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/guides/minecraft/minecraft/</loc><lastmod>2026-12-30</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wakey-bot.fr/guides/minecraft/minecraft/survie.html</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/guides/minecraft/minecraft/monde.html</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/guides/minecraft/minecraft/boss.html</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/guides/minecraft/minecraft/enchantement.html</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/guides/minecraft/minecraft/redstone.html</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/guides/minecraft/minecraft/multijoueur.html</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/guides/minecraft/minecraft/editions.html</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/guides/minecraft/minecraft/mises-a-jour.html</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://wakey-bot.fr/guides/minecraft/minecraft/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/guides/minecraft/minecraft/survie.html</loc><lastmod>2027-01-02</lastmod><priority>0.6</priority></url>
+  <url><loc>https://wakey-bot.fr/guides/minecraft/minecraft/monde.html</loc><lastmod>2027-01-02</lastmod><priority>0.6</priority></url>
+  <url><loc>https://wakey-bot.fr/guides/minecraft/minecraft/boss.html</loc><lastmod>2027-01-02</lastmod><priority>0.6</priority></url>
+  <url><loc>https://wakey-bot.fr/guides/minecraft/minecraft/enchantement.html</loc><lastmod>2027-01-02</lastmod><priority>0.6</priority></url>
+  <url><loc>https://wakey-bot.fr/guides/minecraft/minecraft/redstone.html</loc><lastmod>2027-01-02</lastmod><priority>0.6</priority></url>
+  <url><loc>https://wakey-bot.fr/guides/minecraft/minecraft/multijoueur.html</loc><lastmod>2027-01-02</lastmod><priority>0.6</priority></url>
+  <url><loc>https://wakey-bot.fr/guides/minecraft/minecraft/editions.html</loc><lastmod>2027-01-02</lastmod><priority>0.6</priority></url>
+  <url><loc>https://wakey-bot.fr/guides/minecraft/minecraft/mises-a-jour.html</loc><lastmod>2027-01-02</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/guides/minecraft/minecraft/village.html</loc><lastmod>2026-11-06</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/guides/minecraft/minecraft/avant-poste-pillard.html</loc><lastmod>2026-11-06</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/guides/minecraft/minecraft/manoir-des-bois.html</loc><lastmod>2026-11-06</lastmod><priority>0.6</priority></url>
@@ -905,7 +905,7 @@
   <url><loc>https://wakey-bot.fr/guides/minecraft/minecraft-dungeons-2/plaines-pluvieuses.html</loc><lastmod>2026-11-06</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/guides/minecraft/minecraft-dungeons-2/la-sift.html</loc><lastmod>2026-11-06</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/guides/minecraft/minecraft-dungeons-2/forteresse-des-illageois.html</loc><lastmod>2026-11-06</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/guides/minecraft/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/guides/minecraft/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/guides/cyberpunk/jeu-de-role/</loc><lastmod>2026-11-06</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/guides/cyberpunk/jeu-de-role/univers.html</loc><lastmod>2026-11-06</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/guides/cyberpunk/jeu-de-role/jouer.html</loc><lastmod>2026-11-06</lastmod><priority>0.6</priority></url>
@@ -950,7 +950,7 @@
   <url><loc>https://wakey-bot.fr/guides/cyberpunk/phantom-liberty/</loc><lastmod>2026-11-06</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/guides/cyberpunk/phantom-liberty/histoire.html</loc><lastmod>2026-11-06</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/guides/cyberpunk/cyberpunk-2/</loc><lastmod>2026-12-31</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wakey-bot.fr/guides/cyberpunk/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/guides/cyberpunk/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/guides/valheim/valheim/</loc><lastmod>2026-12-30</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/guides/valheim/valheim/debuter.html</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/guides/valheim/valheim/progression.html</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
@@ -989,7 +989,7 @@
   <url><loc>https://wakey-bot.fr/guides/valheim/valheim/forteresses-calcinees.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/guides/valheim/valheim/winding-tunnels.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/guides/valheim/valheim/morkhalla.html</loc><lastmod>2026-11-06</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/guides/valheim/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/guides/valheim/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/guides/satisfactory/satisfactory/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/guides/satisfactory/satisfactory/debuter.html</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/guides/satisfactory/satisfactory/progression.html</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
@@ -1020,7 +1020,7 @@
   <url><loc>https://wakey-bot.fr/guides/satisfactory/satisfactory/azote.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/guides/satisfactory/satisfactory/uranium.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/guides/satisfactory/satisfactory/sam.html</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/guides/satisfactory/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/guides/satisfactory/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/guides/gta/gta-v/</loc><lastmod>2026-11-19</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/guides/gta/gta-v/debuter.html</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/guides/gta/gta-v/histoire.html</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
@@ -1049,24 +1049,24 @@
   <url><loc>https://wakey-bot.fr/guides/gta/gta-online/cayo-perico.html</loc><lastmod>2026-11-06</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/guides/gta/gta-online/the-contract.html</loc><lastmod>2026-11-06</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/guides/gta/gta-online/kortz-center.html</loc><lastmod>2026-11-06</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/guides/gta/gta-vi/</loc><lastmod>2026-12-30</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wakey-bot.fr/guides/gta/gta-vi/annonce.html</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/guides/gta/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wakey-bot.fr/guides/fortnite/battle-royale/</loc><lastmod>2026-12-30</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wakey-bot.fr/guides/fortnite/battle-royale/saison-actuelle.html</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/guides/fortnite/battle-royale/a-venir.html</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/guides/fortnite/battle-royale/debuter.html</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/guides/fortnite/battle-royale/passe.html</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/guides/fortnite/battle-royale/modes.html</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/guides/fortnite/battle-royale/astuces.html</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/guides/fortnite/battle-royale/infinite.html</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/guides/fortnite/battle-royale/chapitre-7.html</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/guides/fortnite/battle-royale/chapitre-6.html</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/guides/fortnite/battle-royale/chapitre-5.html</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/guides/fortnite/battle-royale/chapitre-4.html</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/guides/fortnite/battle-royale/chapitre-3.html</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/guides/fortnite/battle-royale/chapitre-2.html</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/guides/fortnite/battle-royale/chapitre-1.html</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://wakey-bot.fr/guides/gta/gta-vi/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/guides/gta/gta-vi/annonce.html</loc><lastmod>2027-01-02</lastmod><priority>0.6</priority></url>
+  <url><loc>https://wakey-bot.fr/guides/gta/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/guides/fortnite/battle-royale/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/guides/fortnite/battle-royale/saison-actuelle.html</loc><lastmod>2027-01-02</lastmod><priority>0.6</priority></url>
+  <url><loc>https://wakey-bot.fr/guides/fortnite/battle-royale/a-venir.html</loc><lastmod>2027-01-02</lastmod><priority>0.6</priority></url>
+  <url><loc>https://wakey-bot.fr/guides/fortnite/battle-royale/debuter.html</loc><lastmod>2027-01-02</lastmod><priority>0.6</priority></url>
+  <url><loc>https://wakey-bot.fr/guides/fortnite/battle-royale/passe.html</loc><lastmod>2027-01-02</lastmod><priority>0.6</priority></url>
+  <url><loc>https://wakey-bot.fr/guides/fortnite/battle-royale/modes.html</loc><lastmod>2027-01-02</lastmod><priority>0.6</priority></url>
+  <url><loc>https://wakey-bot.fr/guides/fortnite/battle-royale/astuces.html</loc><lastmod>2027-01-02</lastmod><priority>0.6</priority></url>
+  <url><loc>https://wakey-bot.fr/guides/fortnite/battle-royale/infinite.html</loc><lastmod>2027-01-02</lastmod><priority>0.6</priority></url>
+  <url><loc>https://wakey-bot.fr/guides/fortnite/battle-royale/chapitre-7.html</loc><lastmod>2027-01-02</lastmod><priority>0.6</priority></url>
+  <url><loc>https://wakey-bot.fr/guides/fortnite/battle-royale/chapitre-6.html</loc><lastmod>2027-01-02</lastmod><priority>0.6</priority></url>
+  <url><loc>https://wakey-bot.fr/guides/fortnite/battle-royale/chapitre-5.html</loc><lastmod>2027-01-02</lastmod><priority>0.6</priority></url>
+  <url><loc>https://wakey-bot.fr/guides/fortnite/battle-royale/chapitre-4.html</loc><lastmod>2027-01-02</lastmod><priority>0.6</priority></url>
+  <url><loc>https://wakey-bot.fr/guides/fortnite/battle-royale/chapitre-3.html</loc><lastmod>2027-01-02</lastmod><priority>0.6</priority></url>
+  <url><loc>https://wakey-bot.fr/guides/fortnite/battle-royale/chapitre-2.html</loc><lastmod>2027-01-02</lastmod><priority>0.6</priority></url>
+  <url><loc>https://wakey-bot.fr/guides/fortnite/battle-royale/chapitre-1.html</loc><lastmod>2027-01-02</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/guides/fortnite/sauver-le-monde/</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/guides/fortnite/sauver-le-monde/debuter.html</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/guides/fortnite/sauver-le-monde/histoire.html</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url>
@@ -1074,7 +1074,7 @@
   <url><loc>https://wakey-bot.fr/guides/fortnite/sauver-le-monde/armes.html</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/guides/fortnite/sauver-le-monde/defense.html</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/guides/fortnite/sauver-le-monde/progression.html</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/guides/fortnite/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/guides/fortnite/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/guides/green-hell/green-hell/</loc><lastmod>2026-12-31</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/guides/green-hell/green-hell/debuter.html</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/guides/green-hell/green-hell/besoins.html</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
@@ -1085,7 +1085,7 @@
   <url><loc>https://wakey-bot.fr/guides/green-hell/green-hell/histoire.html</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/guides/green-hell/green-hell/amazonia.html</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/guides/green-hell/green-hell/mises-a-jour.html</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/guides/green-hell/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/guides/green-hell/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/guides/sons-of-the-forest/sons-of-the-forest/</loc><lastmod>2026-12-31</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/guides/sons-of-the-forest/sons-of-the-forest/debuter.html</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/guides/sons-of-the-forest/sons-of-the-forest/compagnons.html</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
@@ -1094,7 +1094,7 @@
   <url><loc>https://wakey-bot.fr/guides/sons-of-the-forest/sons-of-the-forest/base.html</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/guides/sons-of-the-forest/sons-of-the-forest/histoire.html</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/guides/sons-of-the-forest/sons-of-the-forest/mises-a-jour.html</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/guides/sons-of-the-forest/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/guides/sons-of-the-forest/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/guides/saints-row/saints-row/</loc><lastmod>2026-12-31</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/guides/saints-row/saints-row-2/</loc><lastmod>2026-11-25</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/guides/saints-row/saints-row-the-third/</loc><lastmod>2026-11-25</lastmod><priority>0.8</priority></url>
@@ -1104,41 +1104,41 @@
   <url><loc>https://wakey-bot.fr/guides/saints-row/saints-row-undercover/</loc><lastmod>2026-11-25</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/guides/saints-row/agents-of-mayhem/</loc><lastmod>2026-11-25</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/guides/saints-row/saints-row-2022/</loc><lastmod>2026-11-25</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wakey-bot.fr/guides/saints-row/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/guides/saints-row/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/guides/house-flipper/house-flipper/</loc><lastmod>2026-11-26</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/guides/house-flipper/house-flipper/debuter.html</loc><lastmod>2026-11-26</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/guides/house-flipper/house-flipper-2/</loc><lastmod>2026-12-31</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/guides/house-flipper/house-flipper-2/debuter.html</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/guides/house-flipper/house-flipper-2/dlc.html</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/guides/house-flipper/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wakey-bot.fr/guides/heartopia/heartopia/</loc><lastmod>2026-12-30</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wakey-bot.fr/guides/heartopia/heartopia/evenements.html</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/guides/heartopia/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/guides/house-flipper/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/guides/heartopia/heartopia/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/guides/heartopia/heartopia/evenements.html</loc><lastmod>2027-01-02</lastmod><priority>0.6</priority></url>
+  <url><loc>https://wakey-bot.fr/guides/heartopia/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/guides/it-takes-two/it-takes-two/</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/guides/it-takes-two/it-takes-two/debuter.html</loc><lastmod>2026-12-12</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/guides/it-takes-two/it-takes-two/histoire.html</loc><lastmod>2026-12-12</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/guides/it-takes-two/it-takes-two/suite.html</loc><lastmod>2026-12-12</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/guides/it-takes-two/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/guides/it-takes-two/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/guides/supermarket-together/supermarket-together/</loc><lastmod>2026-12-31</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/guides/supermarket-together/supermarket-together/mises-a-jour.html</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/guides/supermarket-together/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/guides/supermarket-together/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/guides/outlast/outlast/</loc><lastmod>2026-11-26</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/guides/outlast/whistleblower/</loc><lastmod>2026-11-26</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/guides/outlast/outlast-2/</loc><lastmod>2026-11-26</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/guides/outlast/the-outlast-trials/</loc><lastmod>2026-12-31</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/guides/outlast/the-outlast-trials/saisons.html</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/guides/outlast/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wakey-bot.fr/guides/once-human/once-human/</loc><lastmod>2026-12-30</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wakey-bot.fr/guides/once-human/once-human/scenarios.html</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/guides/once-human/once-human/mises-a-jour.html</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/guides/once-human/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/guides/outlast/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/guides/once-human/once-human/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/guides/once-human/once-human/scenarios.html</loc><lastmod>2027-01-02</lastmod><priority>0.6</priority></url>
+  <url><loc>https://wakey-bot.fr/guides/once-human/once-human/mises-a-jour.html</loc><lastmod>2027-01-02</lastmod><priority>0.6</priority></url>
+  <url><loc>https://wakey-bot.fr/guides/once-human/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/guides/les-sims/les-sims/</loc><lastmod>2026-11-26</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/guides/les-sims/les-sims-2/</loc><lastmod>2026-11-26</lastmod><priority>0.8</priority></url>
   <url><loc>https://wakey-bot.fr/guides/les-sims/les-sims-3/</loc><lastmod>2026-11-26</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wakey-bot.fr/guides/les-sims/les-sims-4/</loc><lastmod>2026-12-30</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wakey-bot.fr/guides/les-sims/les-sims-4/packs.html</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
-  <url><loc>https://wakey-bot.fr/guides/les-sims/les-sims-4/mises-a-jour.html</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://wakey-bot.fr/guides/les-sims/les-sims-4/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/guides/les-sims/les-sims-4/packs.html</loc><lastmod>2027-01-02</lastmod><priority>0.6</priority></url>
+  <url><loc>https://wakey-bot.fr/guides/les-sims/les-sims-4/mises-a-jour.html</loc><lastmod>2027-01-02</lastmod><priority>0.6</priority></url>
   <url><loc>https://wakey-bot.fr/guides/les-sims/project-rene/</loc><lastmod>2026-11-26</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wakey-bot.fr/guides/les-sims/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wakey-bot.fr/guides/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/guides/les-sims/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wakey-bot.fr/guides/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
 </urlset>
